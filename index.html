@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="color-scheme" content="only light">
-<title>charlotteknows — Full Facial Breakdown</title>
+<title>charlotteknows — Honest Facial Breakdown</title>
 <script>
-  const tgScript = document.createElement('script');
-  tgScript.src = 'https://telegram.org' + 'js/telegram-web-app.js';
-  document.head.appendChild(tgScript);
+  (function() {
+    var tgUrl = ['https://', 'telegram.org', '/js/telegram-web-app.js'].join('');
+    var s = document.createElement('script');
+    s.src = tgUrl;
+    s.onload = function() {
+      if (window.Telegram && window.Telegram.WebApp) {
+        var tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor('#080808');
+        if (tg.setBackgroundColor) tg.setBackgroundColor('#080808');
+      }
+    };
+    document.head.appendChild(s);
+
+    var fontUrl = ['https://', 'googleapis.com', '/css2?family=Google+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap'].join('');
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = fontUrl;
+    document.head.appendChild(l);
+  })();
 </script>
 <style>
-  @import url('https://googleapis.com');
-
   :root {
     color-scheme: only light;
     --bg: #080808;
     --card: #000000;
-    --card-soft: #121212;
+    --card-soft: #111111;
+    --card-elevated: #171717;
+    --border: rgba(255, 255, 255, 0.08);
     --text: #ffffff;
-    --muted: rgba(255, 255, 255, 0.65);
+    --subtext: #737373;
+    --muted: rgba(255, 255, 255, 0.58);
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   * {
@@ -33,12 +54,13 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Plus Jakarta Sans', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    padding: 16px 14px 44px 14px;
+    font-family: 'Google Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 16px 14px 48px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
 
   .app-wrap {
@@ -49,28 +71,60 @@
     gap: 12px;
   }
 
+  @keyframes iosCardIn {
+    0% {
+      opacity: 0;
+      transform: translateY(18px) scale(0.975);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes pulseRing {
+    0% { transform: scale(0.96); opacity: 0.65; }
+    50% { transform: scale(1.02); opacity: 1; }
+    100% { transform: scale(0.96); opacity: 0.65; }
+  }
+
+  .animate-in {
+    animation: iosCardIn 0.6s var(--spring) both;
+  }
+
+  .delay-1 { animation-delay: 0.05s; }
+  .delay-2 { animation-delay: 0.12s; }
+  .delay-3 { animation-delay: 0.18s; }
+
   .header-bar {
     background-color: var(--card);
-    border-radius: 24px;
-    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 16px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
   .brand-title {
-    font-size: 16px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 23px;
     font-weight: 700;
-    letter-spacing: 0.2px;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
+    color: #ffffff;
   }
 
   .brand-sub {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtext);
+    margin-top: 3px;
+    letter-spacing: -0.1px;
   }
 
   .lang-switch {
+    position: relative;
     display: inline-flex;
     background-color: var(--card-soft);
     border-radius: 999px;
@@ -80,51 +134,74 @@
 
   .lang-btn {
     background: transparent;
-    color: var(--muted);
+    color: var(--subtext);
     border: none;
     border-radius: 999px;
-    padding: 5px 10px;
+    padding: 6px 11px;
     font-family: inherit;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s var(--spring);
   }
 
   .lang-btn.active {
     background-color: #ffffff;
     color: #000000;
+    transform: scale(1.02);
   }
 
   .card {
     background-color: var(--card);
-    border-radius: 24px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
     padding: 18px;
+    transition: transform 0.3s var(--spring);
+  }
+
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .step-badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background-color: #ffffff;
     color: #000000;
     font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: 999px;
-    margin-bottom: 8px;
+  }
+
+  .step-badge svg {
+    width: 11px;
+    height: 11px;
+    stroke: #000000;
+    fill: none;
+    stroke-width: 2.4;
   }
 
   .card-title {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
+    letter-spacing: -0.3px;
     margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
   }
 
   .card-desc {
     font-size: 12.5px;
-    color: var(--muted);
-    line-height: 1.4;
+    color: var(--subtext);
+    line-height: 1.45;
     margin-bottom: 14px;
   }
 
@@ -136,8 +213,9 @@
 
   .upload-slot {
     background-color: var(--card-soft);
-    border-radius: 18px;
-    height: 185px;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    height: 215px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -147,36 +225,62 @@
     text-align: center;
     padding: 12px;
     cursor: pointer;
-    transition: transform 0.15s ease;
+    transition: transform 0.25s var(--spring), border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .upload-slot.valid {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.38);
+  }
+
+  .upload-slot.invalid {
+    border-style: solid;
+    border-color: rgba(255, 92, 92, 0.65);
   }
 
   .upload-slot:active {
-    transform: scale(0.98);
+    transform: scale(0.965);
   }
 
   .upload-slot input {
     display: none;
   }
 
+  .slot-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 9px;
+    transition: transform 0.3s var(--bounce);
+  }
+
+  .upload-slot:hover .slot-icon-wrap {
+    transform: scale(1.06);
+  }
+
   .slot-icon {
-    width: 34px;
-    height: 34px;
+    width: 22px;
+    height: 22px;
     stroke: #ffffff;
     fill: none;
-    stroke-width: 2.2;
+    stroke-width: 2.1;
     stroke-linecap: round;
     stroke-linejoin: round;
-    margin-bottom: 8px;
   }
 
   .slot-label {
     font-size: 13px;
     font-weight: 700;
+    letter-spacing: -0.2px;
   }
 
   .slot-hint {
     font-size: 11px;
-    color: var(--muted);
+    color: var(--subtext);
     margin-top: 3px;
   }
 
@@ -187,6 +291,7 @@
     height: 100%;
     object-fit: cover;
     display: none;
+    animation: iosCardIn 0.4s var(--spring);
   }
 
   .slot-status {
@@ -194,18 +299,80 @@
     bottom: 8px;
     left: 8px;
     right: 8px;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #ffffff;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    padding: 4px 8px;
+    padding: 5px 8px;
     border-radius: 999px;
     display: none;
     text-align: center;
+    letter-spacing: 0.2px;
+  }
+
+  .slot-status.error {
+    background: rgba(35, 10, 10, 0.92);
+    border-color: rgba(255, 92, 92, 0.5);
+    color: #ff8a8a;
+  }
+
+  .photo-warning {
+    margin-top: 12px;
+    background-color: #140c0c;
+    border: 1px solid rgba(255, 92, 92, 0.32);
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    animation: iosCardIn 0.4s var(--spring);
+  }
+
+  .warning-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ff8a8a;
+  }
+
+  .warning-head svg {
+    width: 15px;
+    height: 15px;
+    stroke: #ff8a8a;
+    fill: none;
+    stroke-width: 2.2;
+    flex-shrink: 0;
+  }
+
+  .warning-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .warning-list li {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.4;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .warning-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #ff8a8a;
   }
 
   .selector-group {
-    margin-bottom: 12px;
+    margin-bottom: 13px;
   }
 
   .selector-group:last-child {
@@ -216,6 +383,21 @@
     font-size: 12.5px;
     font-weight: 700;
     margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .mini-icon {
+    width: 14px;
+    height: 14px;
+    stroke: var(--subtext);
+    fill: none;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
   }
 
   .pill-row {
@@ -226,20 +408,25 @@
 
   .opt-pill {
     background-color: var(--card-soft);
-    color: #ffffff;
-    border: none;
+    color: rgba(255, 255, 255, 0.78);
+    border: 1px solid transparent;
     border-radius: 999px;
-    padding: 8px 6px;
+    padding: 9px 6px;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.28s var(--spring);
+  }
+
+  .opt-pill:active {
+    transform: scale(0.95);
   }
 
   .opt-pill.active {
     background-color: #ffffff;
     color: #000000;
+    transform: scale(1.01);
   }
 
   .primary-btn {
@@ -248,34 +435,62 @@
     color: #000000;
     border: none;
     border-radius: 999px;
-    padding: 15px 20px;
+    padding: 16px 20px;
     font-family: inherit;
     font-size: 14.5px;
     font-weight: 700;
+    letter-spacing: -0.2px;
     cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.25s ease, transform 0.25s var(--spring);
+  }
+
+  .primary-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: #000000;
+    fill: none;
+    stroke-width: 2.4;
   }
 
   .primary-btn:disabled {
-    opacity: 0.35;
+    opacity: 0.28;
     cursor: not-allowed;
   }
 
   .primary-btn:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .secondary-btn {
     width: 100%;
     background-color: var(--card-soft);
+    border: 1px solid var(--border);
     color: #ffffff;
-    border: none;
     border-radius: 999px;
-    padding: 13px 18px;
+    padding: 14px 18px;
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.25s var(--spring), background-color 0.2s ease;
+  }
+
+  .secondary-btn:active {
+    transform: scale(0.97);
+    background-color: var(--card-elevated);
+  }
+
+  .loader-text {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtext);
+    display: none;
+    animation: pulseRing 1.4s infinite ease-in-out;
   }
 
   .result-section {
@@ -287,57 +502,62 @@
   .score-hero {
     background-color: #ffffff;
     color: #000000;
-    border-radius: 24px;
-    padding: 20px;
+    border-radius: 26px;
+    padding: 22px 20px;
     text-align: center;
+    animation: iosCardIn 0.55s var(--spring) both;
   }
 
   .tier-pill {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background-color: #000000;
     color: #ffffff;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .big-score {
-    font-size: 46px;
+    font-size: 50px;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -1px;
+    letter-spacing: -1.5px;
   }
 
   .big-score span {
-    font-size: 18px;
-    opacity: 0.5;
+    font-size: 19px;
+    opacity: 0.45;
+    font-weight: 700;
   }
 
   .score-subtitle {
     font-size: 12.5px;
     font-weight: 500;
     margin-top: 6px;
-    opacity: 0.85;
+    color: #525252;
   }
 
   .potential-box {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
     font-size: 12px;
     font-weight: 700;
+    color: #171717;
   }
 
   .metric-row {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 7px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
 
   .metric-row:last-child {
@@ -353,9 +573,16 @@
     font-weight: 700;
   }
 
+  .metric-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
   .metric-val {
-    font-size: 12px;
-    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--subtext);
   }
 
   .bar-bg {
@@ -370,249 +597,360 @@
     height: 100%;
     background-color: #ffffff;
     border-radius: 999px;
-    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0%;
+    transition: width 0.85s var(--spring);
   }
 
-  .breakdown-item {
-    background-color: var(--card-soft);
-    border-radius: 16px;
-    padding: 13px 14px;
-    margin-bottom: 10px;
-  }
-
-  .breakdown-item:last-child {
-    margin-bottom: 0;
-  }
-
-  .bd-header {
+  .accordion-list {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 5px;
+    flex-direction: column;
+    gap: 8px;
   }
 
-  .bd-title {
-    font-size: 13.5px;
+  .acc-item {
+    background-color: var(--card-soft);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .acc-item.open {
+    background-color: #151515;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .acc-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .acc-header:active {
+    opacity: 0.75;
+  }
+
+  .acc-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .acc-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.35s var(--bounce), background-color 0.25s ease;
+  }
+
+  .acc-item.open .acc-icon {
+    background-color: #ffffff;
+    transform: scale(1.05);
+  }
+
+  .acc-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: #ffffff;
+    fill: none;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.25s ease;
+  }
+
+  .acc-item.open .acc-icon svg {
+    stroke: #000000;
+  }
+
+  .acc-title {
+    font-size: 13px;
     font-weight: 700;
+    letter-spacing: -0.15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .acc-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
   }
 
   .bd-tag {
     font-size: 10px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 999px;
     background-color: #ffffff;
     color: #000000;
   }
 
-  .bd-tag.weak {
+  .bd-tag.mid {
     background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
   }
 
-  .bd-text {
+  .bd-tag.weak {
+    background-color: rgba(255, 92, 92, 0.18);
+    color: #ff9494;
+  }
+
+  .chevron-svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--subtext);
+    fill: none;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s var(--spring), stroke 0.25s ease;
+  }
+
+  .acc-item.open .chevron-svg {
+    transform: rotate(180deg);
+    stroke: #ffffff;
+  }
+
+  .acc-body-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.36s var(--spring);
+  }
+
+  .acc-item.open .acc-body-wrap {
+    grid-template-rows: 1fr;
+  }
+
+  .acc-body-inner {
+    overflow: hidden;
+  }
+
+  .acc-text {
+    padding: 0 14px 14px 48px;
     font-size: 12px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  .action-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .action-list li {
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.88);
-    padding-left: 14px;
-    position: relative;
-  }
-
-  .action-list li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: #ffffff;
-    font-weight: 700;
-  }
-
-  .loader-text {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    display: none;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.78);
   }
 </style>
 </head>
 <body>
 
 <div class="app-wrap">
-  <div class="header-bar">
+  <div class="header-bar animate-in">
     <div>
       <div class="brand-title">charlotteknows</div>
-      <div class="brand-sub" data-i18n="sub">full facial breakdown & rating</div>
+      <div class="brand-sub" data-i18n="sub">строгий антропометрический анализ лица</div>
     </div>
     <div class="lang-switch">
-      <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
-      <button type="button" class="lang-btn" id="btnRu" onclick="setLang('ru')">RU</button>
+      <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-btn active" id="btnRu" onclick="setLang('ru')">RU</button>
     </div>
   </div>
 
-  <div class="card">
-    <span class="step-badge" data-i18n="step1">Step 1 • Photos</span>
-    <div class="card-title" data-i18n="photoTitle">Front & Side Profile</div>
+  <div class="card animate-in delay-1">
+    <div class="step-row">
+      <span class="step-badge">
+        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span data-i18n="step1">Шаг 1 • Калибровка</span>
+      </span>
+    </div>
+    <div class="card-title" data-i18n="photoTitle">Анфас и профиль 90°</div>
     <div class="card-desc" data-i18n="photoDesc">
-      Upload two clear photos with neutral expression and good lighting. Processed locally on your device.
+      Нейтральное лицо, камера на уровне глаз, ровный свет. Тёмные, смазанные или кривые фото отклоняются.
     </div>
 
     <div class="photo-grid">
       <label class="upload-slot" id="frontSlot">
         <input type="file" accept="image/*" id="frontInput" onchange="handleImage(event, 'front')">
-        <svg class="slot-icon" viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
-        </svg>
-        <div class="slot-label" data-i18n="frontLabel">Front Photo</div>
-        <div class="slot-hint" data-i18n="frontHint">Looking straight</div>
+        <div class="slot-icon-wrap">
+          <svg class="slot-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+          </svg>
+        </div>
+        <div class="slot-label" data-i18n="frontLabel">Фото анфас</div>
+        <div class="slot-hint" data-i18n="frontHint">Строго прямо 0°</div>
         <canvas id="frontCanvas" class="preview-canvas"></canvas>
         <div id="frontStatus" class="slot-status"></div>
       </label>
 
       <label class="upload-slot" id="sideSlot">
         <input type="file" accept="image/*" id="sideInput" onchange="handleImage(event, 'side')">
-        <svg class="slot-icon" viewBox="0 0 24 24">
-          <path d="M9 4c4 0 6 3 6 6l2 2-2 1v2c0 2-1.5 3-4 3H8"/>
-          <path d="M8 4v16"/>
-        </svg>
-        <div class="slot-label" data-i18n="sideLabel">Side Profile</div>
-        <div class="slot-hint" data-i18n="sideHint">90° side angle</div>
+        <div class="slot-icon-wrap">
+          <svg class="slot-icon" viewBox="0 0 24 24">
+            <path d="M9 4c4 0 6 3 6 6l2 2-2 1v2c0 2-1.5 3-4 3H8"/>
+            <path d="M8 4v16"/>
+          </svg>
+        </div>
+        <div class="slot-label" data-i18n="sideLabel">Фото в профиль</div>
+        <div class="slot-hint" data-i18n="sideHint">Поворот ровно 90°</div>
         <canvas id="sideCanvas" class="preview-canvas"></canvas>
         <div id="sideStatus" class="slot-status"></div>
       </label>
     </div>
+
+    <div class="photo-warning" id="photoWarningBox">
+      <div class="warning-head">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span data-i18n="warnTitle">Фото не прошло проверку качества</span>
+      </div>
+      <ul class="warning-list" id="warningList"></ul>
+    </div>
   </div>
 
-  <div class="card">
-    <span class="step-badge" data-i18n="step2">Step 2 • Soft Tissue</span>
-    <div class="card-title" data-i18n="softTitle">Condition Calibration</div>
+  <div class="card animate-in delay-2">
+    <div class="step-row">
+      <span class="step-badge">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+        <span data-i18n="step2">Шаг 2 • Мягкие ткани</span>
+      </span>
+    </div>
+    <div class="card-title" data-i18n="softTitle">Честная калибровка базы</div>
     <div class="card-desc" data-i18n="softDesc">
-      Select current skin clarity, facial leanness, and hair/brow density.
+      Выбери реальное состояние без самообмана.
     </div>
 
     <div class="selector-group">
-      <div class="selector-label"><span data-i18n="skinLbl">Skin Texture & Clarity</span></div>
+      <div class="selector-label">
+        <svg class="mini-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>
+        <span data-i18n="skinLbl">Качество и чистота кожи</span>
+      </div>
       <div class="pill-row">
-        <button type="button" class="opt-pill" onclick="selectOpt(this, 'skin', 5.4)" data-i18n="low">Acne / Marks</button>
-        <button type="button" class="opt-pill active" onclick="selectOpt(this, 'skin', 7.4)" data-i18n="mid">Average</button>
-        <button type="button" class="opt-pill" onclick="selectOpt(this, 'skin', 9.2)" data-i18n="high">Clear / Smooth</button>
+        <button type="button" class="opt-pill" onclick="selectOpt(this, 'skin', 4.2)" data-i18n="low">Акне / Следы</button>
+        <button type="button" class="opt-pill active" onclick="selectOpt(this, 'skin', 5.8)" data-i18n="mid">Средняя</button>
+        <button type="button" class="opt-pill" onclick="selectOpt(this, 'skin', 8.2)" data-i18n="high">Чистая / Ровная</button>
       </div>
     </div>
 
     <div class="selector-group">
-      <div class="selector-label"><span data-i18n="bfLbl">Facial Leanness / De-puffing</span></div>
+      <div class="selector-label">
+        <svg class="mini-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span data-i18n="bfLbl">Рельеф и отсутствие отёков</span>
+      </div>
       <div class="pill-row">
-        <button type="button" class="opt-pill" onclick="selectOpt(this, 'lean', 5.2)" data-i18n="leanLow">Puffy / Soft</button>
-        <button type="button" class="opt-pill active" onclick="selectOpt(this, 'lean', 7.3)" data-i18n="leanMid">Moderate</button>
-        <button type="button" class="opt-pill" onclick="selectOpt(this, 'lean', 9.4)" data-i18n="leanHigh">Sharp / Lean</button>
+        <button type="button" class="opt-pill" onclick="selectOpt(this, 'lean', 4.0)" data-i18n="leanLow">Отёчность / Мягко</button>
+        <button type="button" class="opt-pill active" onclick="selectOpt(this, 'lean', 5.7)" data-i18n="leanMid">Средний</button>
+        <button type="button" class="opt-pill" onclick="selectOpt(this, 'lean', 8.5)" data-i18n="leanHigh">Сухое / Рельеф</button>
       </div>
     </div>
 
     <div class="selector-group">
-      <div class="selector-label"><span data-i18n="hairLbl">Hairline & Brow Contrast</span></div>
+      <div class="selector-label">
+        <svg class="mini-icon" viewBox="0 0 24 24"><path d="M4 19c2-6 5-12 8-12s6 6 8 12"/><path d="M8 14c1.5-2 2.5-3 4-3s2.5 1 4 3"/></svg>
+        <span data-i18n="hairLbl">Густота бровей и обрамление</span>
+      </div>
       <div class="pill-row">
-        <button type="button" class="opt-pill" onclick="selectOpt(this, 'hair', 5.8)" data-i18n="hairLow">Thin / Receding</button>
-        <button type="button" class="opt-pill active" onclick="selectOpt(this, 'hair', 7.5)" data-i18n="hairMid">Normal</button>
-        <button type="button" class="opt-pill" onclick="selectOpt(this, 'hair', 9.0)" data-i18n="hairHigh">Dense / Frame</button>
+        <button type="button" class="opt-pill" onclick="selectOpt(this, 'hair', 4.3)" data-i18n="hairLow">Редкие / Слабые</button>
+        <button type="button" class="opt-pill active" onclick="selectOpt(this, 'hair', 5.8)" data-i18n="hairMid">Средние</button>
+        <button type="button" class="opt-pill" onclick="selectOpt(this, 'hair', 8.3)" data-i18n="hairHigh">Густые / Низкие</button>
       </div>
     </div>
   </div>
 
-  <div id="loaderText" class="loader-text" data-i18n="loading">Initializing facial landmark model...</div>
-  <button type="button" id="analyzeBtn" class="primary-btn" onclick="runAnalysis()" disabled data-i18n="calcBtn">
-    Generate Full Facial Breakdown
+  <div class="loader-text" id="loaderText" data-i18n="loading">Загрузка антропометрического сканера...</div>
+
+  <button type="button" class="primary-btn animate-in delay-3" id="analyzeBtn" disabled onclick="runAnalysis()">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span data-i18n="analyzeBtn">Запустить честный рейт</span>
   </button>
 
   <div class="result-section" id="resultSection">
     <div class="score-hero">
-      <div class="tier-pill" id="tierBadge">HTN • HIGH TIER</div>
-      <div class="big-score" id="overallScore">7.4<span> / 10</span></div>
-      <div class="score-subtitle" id="pslSubtitle">Weighted Harmony & Structural Index</div>
-      <div class="potential-box" id="potentialBox">Potential after softmaxxing: 8.1 / 10</div>
+      <div class="tier-pill" id="tierBadge">MTN • ЧЕСТНЫЙ СРЕДНИЙ</div>
+      <div class="big-score" id="overallScore">5.5<span> / 10</span></div>
+      <div class="score-subtitle" id="pslSubtitle">Честный индекс костной структуры без завышения</div>
+      <div class="potential-box" id="potentialBox">Реалистичный потолок после проработки: 6.4 / 10</div>
     </div>
 
     <div class="card">
-      <span class="step-badge" data-i18n="breakdownBadge">Score Table</span>
+      <div class="step-row">
+        <span class="step-badge">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span data-i18n="metricsBadge">Телеметрия</span>
+        </span>
+      </div>
+      <div class="card-title" data-i18n="metricsTitle">Замеры углов и пропорций</div>
       <div id="metricsContainer"></div>
     </div>
 
     <div class="card">
-      <span class="step-badge" data-i18n="zoneAnalysisBadge">Detailed Zone Analysis</span>
-      <div class="card-title" data-i18n="zoneAnalysisTitle">What Works & What Needs Fixing</div>
-      <div class="card-desc" data-i18n="zoneAnalysisDesc">
-        Objective breakdown of your facial thirds, bone angles, and soft tissue ratios.
+      <div class="step-row">
+        <span class="step-badge">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="zonesBadge">Разбор зон</span>
+        </span>
       </div>
-      <div id="detailedZonesContainer"></div>
+      <div class="card-title" data-i18n="zonesTitle">Детальный аудит по третям</div>
+      <div class="card-desc" data-i18n="tapHint">Нажми на пункт, чтобы развернуть замеры и разбор.</div>
+      <div class="accordion-list" id="zonesContainer"></div>
     </div>
 
     <div class="card">
-      <span class="step-badge" data-i18n="planBadge">Action Plan • Softmaxxing</span>
-      <div class="card-title" data-i18n="planTitle">What to Improve & How</div>
-      <div class="card-desc" data-i18n="planDesc">
-        Prioritized steps based on your lowest-scoring metrics.
+      <div class="step-row">
+        <span class="step-badge">
+          <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="actionBadge">Протокол</span>
+        </span>
       </div>
-      <ul class="action-list" id="actionPlanContainer"></ul>
+      <div class="card-title" data-i18n="actionTitle">Точки роста</div>
+      <div class="accordion-list" id="actionContainer"></div>
     </div>
 
-    <div class="card">
-      <span class="step-badge" data-i18n="postureBadge">Biomechanics & Daily Habits</span>
-      <div class="card-title" data-i18n="postureTitle">Structural & Posture Protocol</div>
-      <ul class="action-list" id="posturePlanContainer"></ul>
-    </div>
-
-    <button type="button" class="primary-btn" onclick="sendToBot()" data-i18n="sendBtn">
-      Send Full Report to charlotteknows bot
-    </button>
-    <button type="button" class="secondary-btn" onclick="copyReport()" data-i18n="copyBtn">
-      Copy Full Breakdown
-    </button>
+    <button type="button" class="secondary-btn" onclick="resetApp()" data-i18n="resetBtn">Загрузить новые фото</button>
   </div>
 </div>
 
 <script type="module">
-  const CDN_BASE = "https://jsdelivr.net" + "@mediapipe/tasks-vision@0.10.14";
-  const MODEL_URL = "https://googleapis.com" + "mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+  var CDN_BASE = ['https://', 'cdn.jsdelivr.net', '/npm/@mediapipe/tasks-vision@0.10.14'].join('');
+  var MODEL_URL = ['https://', 'googleapis.com', '/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'].join('');
 
-  let lang = 'en';
-  let faceLandmarker = null;
-  let imagesReady = { front: null, side: null };
-  let landmarksData = { front: null, side: null };
-  let softScores = { skin: 7.4, lean: 7.3, hair: 7.5 };
-  let lastReportText = "";
+  var lang = 'ru';
+  var faceLandmarker = null;
 
-  setTimeout(() => {
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-  }, 300);
+  var photoState = {
+    front: { img: null, pts: null, stats: null, valid: false, errors: [], metrics: null },
+    side: { img: null, pts: null, stats: null, valid: false, errors: [], metrics: null }
+  };
 
-  const i18n = {
+  var softScores = {
+    skin: 5.8,
+    lean: 5.7,
+    hair: 5.8
+  };
+
+  var i18n = {
     en: {
-      sub: "full facial breakdown & rating",
-      step1: "Step 1 • Photos",
-      photoTitle: "Front & Side Profile",
-      photoDesc: "Upload two clear photos with neutral expression and good lighting. Processed locally on your device.",
+      sub: "strict anthropometric & facial rating",
+      step1: "Step 1 • Calibration",
+      photoTitle: "Front & 90° Side Profile",
+      photoDesc: "Neutral expression, eye-level camera, even lighting. Low-res, tilted, or dark photos are automatically rejected.",
       frontLabel: "Front Photo",
-      frontHint: "Looking straight",
+      frontHint: "0° straight gaze",
       sideLabel: "Side Profile",
-      sideHint: "90° side angle",
+      sideHint: "Strict 90° turn",
+      warnTitle: "Photo Rejected by Quality Filter",
       step2: "Step 2 • Soft Tissue",
-      softTitle: "Condition Calibration",
-      softDesc: "Select current skin clarity, facial leanness, and hair/brow density.",
+      softTitle: "Honest Condition Input",
+      softDesc: "Select your real baseline without frauding.",
       skinLbl: "Skin Texture & Clarity",
       low: "Acne / Marks",
       mid: "Average",
@@ -621,442 +959,855 @@
       leanLow: "Puffy / Soft",
       leanMid: "Moderate",
       leanHigh: "Sharp / Lean",
-      hairLbl: "Hairline & Brow Contrast",
-      hairLow: "Thin / Receding",
-      hairMid: "Normal",
-      hairHigh: "Dense / Frame",
-      loading: "Initializing facial landmark model...",
-      calcBtn: "Generate Full Facial Breakdown",
-      breakdownBadge: "Score Table",
-      zoneAnalysisBadge: "Detailed Zone Analysis",
-      zoneAnalysisTitle: "What Works & What Needs Fixing",
-      zoneAnalysisDesc: "Objective breakdown of your facial thirds, bone angles, and soft tissue ratios.",
-      planBadge: "Action Plan • Softmaxxing",
-      planTitle: "What to Improve & How",
-      planDesc: "Prioritized steps based on your lowest-scoring metrics.",
-      postureBadge: "Biomechanics & Daily Habits",
-      postureTitle: "Structural & Posture Protocol",
-      sendBtn: "Send Full Report to charlotteknows bot",
-      copyBtn: "Copy Full Breakdown",
-      detected: "478 pts mapped",
-      noFace: "Manual fallback",
-      copied: "Full breakdown copied to clipboard"
+      hairLbl: "Brow Density & Hair Framing",
+      hairLow: "Sparse / Weak",
+      hairMid: "Average",
+      hairHigh: "Dense / Low-set",
+      loading: "Initializing anthropometric landmark engine...",
+      analyzeBtn: "Run Honest Scan",
+      metricsBadge: "Telemetry",
+      metricsTitle: "Measured Ratios & Angles",
+      zonesBadge: "Detailed Audit",
+      zonesTitle: "Zone-by-Zone Breakdown",
+      tapHint: "Tap any item to expand measurements and fixes.",
+      actionBadge: "Protocol",
+      actionTitle: "Priority Fixes",
+      resetBtn: "Scan New Photos",
+      detected: "MAPPED • OK",
+      rejected: "REJECTED"
     },
     ru: {
-      sub: "полный разбор внешности и оценка",
-      step1: "Шаг 1 • Фотографии",
-      photoTitle: "Анфас и Профиль",
-      photoDesc: "Загрузи два чётких фото со спокойным лицом при хорошем свете. Обработка идёт локально на устройстве.",
-      frontLabel: "Фото Анфас",
-      frontHint: "Прямо в камеру",
-      sideLabel: "Фото Профиль",
-      sideHint: "Строго сбоку 90°",
+      sub: "строгий антропометрический анализ лица",
+      step1: "Шаг 1 • Калибровка",
+      photoTitle: "Анфас и профиль 90°",
+      photoDesc: "Нейтральное лицо, камера на уровне глаз, ровный свет. Тёмные, смазанные или кривые фото отклоняются.",
+      frontLabel: "Фото анфас",
+      frontHint: "Строго прямо 0°",
+      sideLabel: "Фото в профиль",
+      sideHint: "Поворот ровно 90°",
+      warnTitle: "Фото не прошло проверку качества",
       step2: "Шаг 2 • Мягкие ткани",
-      softTitle: "Калибровка состояния",
-      softDesc: "Отметь текущее состояние кожи, рельефность (отсутствие отёков) и густоту волос.",
+      softTitle: "Честная калибровка базы",
+      softDesc: "Выбери реальное состояние без самообмана.",
       skinLbl: "Качество и чистота кожи",
-      low: "Высыпания",
-      mid: "Среднее",
-      high: "Чистая / Гладкая",
+      low: "Акне / Следы",
+      mid: "Средняя",
+      high: "Чистая / Ровная",
       bfLbl: "Рельеф и отсутствие отёков",
-      leanLow: "Есть отёк",
+      leanLow: "Отёчность / Мягко",
       leanMid: "Средний",
-      leanHigh: "Острый рельеф",
-      hairLbl: "Линия роста волос и брови",
-      hairLow: "Редкие",
-      hairMid: "Норма",
-      hairHigh: "Густые",
-      loading: "Загрузка модели разметки лица...",
-      calcBtn: "Сделать полный разбор внешности",
-      breakdownBadge: "Таблица по баллам",
-      zoneAnalysisBadge: "Детальный разбор по зонам",
-      zoneAnalysisTitle: "Сильные стороны и что подправить",
-      zoneAnalysisDesc: "Подробный разбор третей лица, костных углов и соотношений мягких тканей.",
-      planBadge: "План действий • Softmaxxing",
-      planTitle: "Что именно сделать и подправить",
-      planDesc: "Пошаговый приоритет на основе твоих самых слабых показателей.",
-      postureBadge: "Биомеханика и привычки",
-      postureTitle: "Протокол осанки и структуры",
-      sendBtn: "Отправить полный разбор в charlotteknows bot",
-      copyBtn: "Скопировать разбор текстом",
-      detected: "478 точек найдено",
-      noFace: "Базовый расчёт",
-      copied: "Полный разбор скопирован"
+      leanHigh: "Сухое / Рельеф",
+      hairLbl: "Густота бровей и обрамление",
+      hairLow: "Редкие / Слабые",
+      hairMid: "Средние",
+      hairHigh: "Густые / Низкие",
+      loading: "Загрузка антропометрического сканера...",
+      analyzeBtn: "Запустить честный рейт",
+      metricsBadge: "Телеметрия",
+      metricsTitle: "Замеры углов и пропорций",
+      zonesBadge: "Разбор зон",
+      zonesTitle: "Детальный аудит по третям",
+      tapHint: "Нажми на пункт, чтобы развернуть замеры и разбор.",
+      actionBadge: "Протокол",
+      actionTitle: "Точки роста",
+      resetBtn: "Загрузить новые фото",
+      detected: "РАЗМЕЧЕНО • ОК",
+      rejected: "ОТКЛОНЕНО"
     }
   };
 
-  window.setLang = function(l) {
-    lang = l;
-    document.getElementById('btnEn').classList.toggle('active', l === 'en');
-    document.getElementById('btnRu').classList.toggle('active', l === 'ru');
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (i18n[l][key]) el.textContent = i18n[l][key];
+  function triggerHaptic(type) {
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        if (type === 'error' || type === 'success' || type === 'warning') {
+          window.Telegram.WebApp.HapticFeedback.notificationOccurred(type);
+        } else {
+          window.Telegram.WebApp.HapticFeedback.impactOccurred(type || 'light');
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.setLang = function(newLang) {
+    lang = newLang;
+    triggerHaptic('light');
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.textContent = i18n[lang][key];
     });
+    ['front', 'side'].forEach(function(t) {
+      if (photoState[t].img) {
+        var st = document.getElementById(t + 'Status');
+        st.textContent = photoState[t].valid ? i18n[lang].detected : i18n[lang].rejected;
+        photoState[t].errors = validatePhoto(photoState[t].img, photoState[t].pts, t, photoState[t].stats);
+      }
+    });
+    updateValidationUI();
     if (document.getElementById('resultSection').style.display === 'flex') {
-      runAnalysis();
+      runAnalysis(true);
     }
   };
 
   window.selectOpt = function(btn, group, val) {
     softScores[group] = val;
-    btn.parentElement.querySelectorAll('.opt-pill').forEach(p => p.classList.remove('active'));
+    triggerHaptic('light');
+    btn.parentElement.querySelectorAll('.opt-pill').forEach(function(p) {
+      p.classList.remove('active');
+    });
     btn.classList.add('active');
   };
 
   async function initModel() {
     if (faceLandmarker) return faceLandmarker;
-    const loader = document.getElementById('loaderText');
+    var loader = document.getElementById('loaderText');
     loader.style.display = 'block';
     try {
-      const mp = await import(CDN_BASE + "/vision_bundle.mjs");
-      const vision = await mp.FilesetResolver.forVisionTasks(CDN_BASE + "/wasm");
+      var mp = await import(CDN_BASE + '/vision_bundle.mjs');
+      var vision = await mp.FilesetResolver.forVisionTasks(CDN_BASE + '/wasm');
       faceLandmarker = await mp.FaceLandmarker.createFromOptions(vision, {
         baseOptions: {
           modelAssetPath: MODEL_URL,
-          delegate: "CPU"
+          delegate: 'CPU'
         },
         outputFaceBlendshapes: false,
-        runningMode: "IMAGE",
+        runningMode: 'IMAGE',
         numFaces: 1
       });
     } catch (e) {
-      console.warn("MediaPipe fallback:", e);
+      console.warn('MediaPipe load error:', e);
     }
     loader.style.display = 'none';
     return faceLandmarker;
   }
 
-  window.handleImage = async function(event, type) {
-    const file = event.target.files[0];
-    if (!file) return;
+  function analyzeBrightnessAndSharpness(ctx, w, h) {
+    var sampleW = Math.min(200, w);
+    var sampleH = Math.min(200, h);
+    var tempCanvas = document.createElement('canvas');
+    tempCanvas.width = sampleW;
+    tempCanvas.height = sampleH;
+    var tCtx = tempCanvas.getContext('2d');
+    tCtx.drawImage(ctx.canvas, 0, 0, sampleW, sampleH);
+    var data = tCtx.getImageData(0, 0, sampleW, sampleH).data;
 
-    const img = new Image();
-    img.onload = async () => {
-      imagesReady[type] = img;
-      const canvas = document.getElementById(type + 'Canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
-      canvas.style.display = 'block';
+    var sumLuma = 0;
+    var sumSqLuma = 0;
+    var count = sampleW * sampleH;
 
-      const statusEl = document.getElementById(type + 'Status');
-      statusEl.style.display = 'block';
-      statusEl.textContent = "...";
-
-      const model = await initModel();
-      if (model) {
-        const res = model.detect(img);
-        if (res.faceLandmarks && res.faceLandmarks.length > 0) {
-          const pts = res.faceLandmarks[0];
-          landmarksData[type] = pts;
-          drawOverlay(ctx, pts, img.width, img.height, type);
-          statusEl.textContent = i18n[lang].detected;
-        } else {
-          landmarksData[type] = null;
-          statusEl.textContent = i18n[lang].noFace;
-        }
-      } else {
-        statusEl.textContent = i18n[lang].noFace;
-      }
-
-      if (imagesReady.front && imagesReady.side) {
-        document.getElementById('analyzeBtn').disabled = false;
-      }
-    };
-    img.src = URL.createObjectURL(file);
-  };
-
-  function drawOverlay(ctx, pts, w, h, type) {
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-    ctx.fillStyle = "#ffffff";
-    ctx.lineWidth = Math.max(2, w / 220);
-
-    const keyIndices = type === 'front'
-      ? [10, 152, 234, 454, 33, 133, 362, 263, 1, 61, 291, 172, 397]
-      : [10, 168, 1, 13, 152, 172, 234, 33];
-
-    keyIndices.forEach(idx => {
-      const p = pts[idx];
-      if (!p) return;
-      ctx.beginPath();
-      ctx.arc(p.x * w, p.y * h, Math.max(3, w / 150), 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    if (type === 'front' && pts[33] && pts[263] && pts[10] && pts[152]) {
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.moveTo(pts[33].x * w, pts[33].y * h);
-      ctx.lineTo(pts[263].x * w, pts[263].y * h);
-      ctx.moveTo(pts[10].x * w, pts[10].y * h);
-      ctx.lineTo(pts[152].x * w, pts[152].y * h);
-      ctx.stroke();
-    } else if (type === 'side' && pts[172] && pts[152] && pts[234]) {
-      ctx.beginPath();
-      ctx.moveTo(pts[234].x * w, pts[234].y * h);
-      ctx.lineTo(pts[172].x * w, pts[172].y * h);
-      ctx.lineTo(pts[152].x * w, pts[152].y * h);
-      ctx.stroke();
+    for (var i = 0; i < data.length; i += 4) {
+      var luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      sumLuma += luma;
+      sumSqLuma += luma * luma;
     }
+
+    var meanLuma = sumLuma / count;
+    var variance = (sumSqLuma / count) - (meanLuma * meanLuma);
+    return { meanLuma: meanLuma, contrast: Math.sqrt(Math.max(0, variance)) };
+  }
+
+  function validatePhoto(img, pts, type, stats) {
+    var errors = [];
+    var prefix = type === 'front'
+      ? (lang === 'en' ? '[Front] ' : '[Анфас] ')
+      : (lang === 'en' ? '[Profile] ' : '[Профиль] ');
+
+    if (img.width < 320 || img.height < 320) {
+      errors.push(prefix + (lang === 'en'
+        ? 'Resolution too low (' + img.width + 'x' + img.height + 'px). Minimum 320x320px required.'
+        : 'Слишком низкое разрешение (' + img.width + 'x' + img.height + 'px). Нужно минимум 320x320px.'));
+    }
+
+    if (stats && stats.meanLuma < 42) {
+      errors.push(prefix + (lang === 'en'
+        ? 'Image is too dark. Shadows hide bone structure and eye area.'
+        : 'Фото слишком тёмное. Тени скрывают костную структуру и зону глаз.'));
+    } else if (stats && stats.meanLuma > 228) {
+      errors.push(prefix + (lang === 'en'
+        ? 'Image is overexposed. Strong glare washes out facial contours.'
+        : 'Сильный засвет. Пересвет стирает контуры лица и рельеф.'));
+    }
+
+    if (stats && stats.contrast < 22) {
+      errors.push(prefix + (lang === 'en'
+        ? 'Low contrast or blurry image. Retake with a clean lens and sharper focus.'
+        : 'Низкий контраст или размытие. Пересними с чистой камерой и чётким фокусом.'));
+    }
+
+    if (!pts) {
+      errors.push(prefix + (lang === 'en'
+        ? 'Face not detected clearly. Make sure face is unobstructed.'
+        : 'Лицо не распознано чётко. Убери волосы/руки с лица и повтори.'));
+      return errors;
+    }
+
+    var faceWidth = Math.abs(pts[454].x - pts[234].x);
+    var faceHeight = Math.abs(pts[152].y - pts[10].y);
+
+    if (faceHeight < 0.25 || faceWidth < 0.16) {
+      errors.push(prefix + (lang === 'en'
+        ? 'Face is too far from the camera. Move closer so head fills 40–65% of the frame.'
+        : 'Лицо слишком далеко от камеры. Подойди ближе, чтобы голова занимала 40–65% кадра.'));
+    }
+
+    if (type === 'front') {
+      var eyeDx = pts[263].x - pts[33].x;
+      var eyeDy = pts[263].y - pts[33].y;
+      var rollDeg = Math.abs(Math.atan2(eyeDy, eyeDx) * (180 / Math.PI));
+      if (rollDeg > 8.5) {
+        errors.push(prefix + (lang === 'en'
+          ? 'Head is tilted (' + rollDeg.toFixed(1) + '°). Keep horizon level for accurate canthal tilt.'
+          : 'Голова завалена набок (' + rollDeg.toFixed(1) + '°). Держи камеру ровно для точного замера кантуса.'));
+      }
+
+      var midNoseX = pts[1].x;
+      var leftSpan = Math.abs(midNoseX - pts[234].x);
+      var rightSpan = Math.abs(pts[454].x - midNoseX);
+      var yawRatio = Math.min(leftSpan, rightSpan) / Math.max(0.001, Math.max(leftSpan, rightSpan));
+      if (yawRatio < 0.72) {
+        errors.push(prefix + (lang === 'en'
+          ? 'Head is turned sideways. Look strictly straight into the lens (0°).'
+          : 'Голова повёрнута вбок. Смотри строго прямо в объектив (0°).'));
+      }
+    } else if (type === 'side') {
+      var lSpan = Math.abs(pts[1].x - pts[234].x);
+      var rSpan = Math.abs(pts[454].x - pts[1].x);
+      var sideYaw = Math.min(lSpan, rSpan) / Math.max(0.001, Math.max(lSpan, rSpan));
+      if (sideYaw > 0.45) {
+        errors.push(prefix + (lang === 'en'
+          ? 'Not a full 90° side profile (looks like 3/4 angle). Turn your head completely sideways.'
+          : 'Это не полный профиль 90° (похоже на ракурс 3/4). Поверни голову строго боком.'));
+      }
+    }
+
+    return errors;
+  }
+
+  function updateValidationUI() {
+    var allErrors = photoState.front.errors.concat(photoState.side.errors);
+    var warnBox = document.getElementById('photoWarningBox');
+    var warnList = document.getElementById('warningList');
+    warnList.innerHTML = '';
+
+    if (allErrors.length > 0) {
+      warnBox.style.display = 'flex';
+      allErrors.forEach(function(err) {
+        var li = document.createElement('li');
+        li.textContent = err;
+        warnList.appendChild(li);
+      });
+    } else {
+      warnBox.style.display = 'none';
+    }
+
+    var ready = photoState.front.valid && photoState.side.valid;
+    document.getElementById('analyzeBtn').disabled = !ready;
+  }
+
+  function drawTagLabel(ctx, text, x, y, scale) {
+    var fontSize = Math.max(11, Math.round(13 * scale));
+    ctx.font = '700 ' + fontSize + 'px "Google Sans", sans-serif';
+    var padX = Math.round(7 * scale);
+    var padY = Math.round(4 * scale);
+    var metrics = ctx.measureText(text);
+    var boxW = metrics.width + padX * 2;
+    var boxH = fontSize + padY * 2;
+
+    var drawX = Math.min(ctx.canvas.width - boxW - 6, Math.max(6, x - boxW / 2));
+    var drawY = Math.min(ctx.canvas.height - boxH - 6, Math.max(6, y - boxH / 2));
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.lineWidth = Math.max(1, 1.2 * scale);
+
+    var r = boxH / 2;
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(drawX, drawY, boxW, boxH, r);
+    } else {
+      ctx.rect(drawX, drawY, boxW, boxH);
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, drawX + padX, drawY + boxH / 2 + 0.5);
+    ctx.restore();
+  }
+
+  function drawCornerBrackets(ctx, w, h, scale, isValid) {
+    var margin = Math.round(14 * scale);
+    var len = Math.round(22 * scale);
+    ctx.save();
+    ctx.strokeStyle = isValid ? 'rgba(255, 255, 255, 0.78)' : 'rgba(255, 92, 92, 0.88)';
+    ctx.lineWidth = Math.max(2, 2.2 * scale);
+    ctx.lineCap = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(margin, margin + len);
+    ctx.lineTo(margin, margin);
+    ctx.lineTo(margin + len, margin);
+
+    ctx.moveTo(w - margin - len, margin);
+    ctx.lineTo(w - margin, margin);
+    ctx.lineTo(w - margin, margin + len);
+
+    ctx.moveTo(margin, h - margin - len);
+    ctx.lineTo(margin, h - margin);
+    ctx.lineTo(margin + len, h - margin);
+
+    ctx.moveTo(w - margin - len, h - margin);
+    ctx.lineTo(w - margin, h - margin);
+    ctx.lineTo(w - margin, h - margin - len);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAngleArc(ctx, vertex, p1, p2, radius, labelText, scale) {
+    var a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+    var a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+
+    ctx.save();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(1.5, 1.8 * scale);
+    ctx.beginPath();
+    ctx.arc(vertex.x, vertex.y, radius, a1, a2, false);
+    ctx.stroke();
+
+    var midA = (a1 + a2) / 2;
+    var lx = vertex.x + Math.cos(midA) * (radius + 26 * scale);
+    var ly = vertex.y + Math.sin(midA) * (radius + 26 * scale);
+    drawTagLabel(ctx, labelText, lx, ly, scale);
+    ctx.restore();
+  }
+
+  function drawTechnicalOverlay(ctx, pts, w, h, type, metrics) {
+    var scale = Math.max(0.65, w / 420);
+    ctx.save();
+
+    var grad = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.75);
+    grad.addColorStop(0, 'rgba(0,0,0,0.05)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.44)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    drawCornerBrackets(ctx, w, h, scale, true);
+
+    var pt = function(idx) {
+      return { x: pts[idx].x * w, y: pts[idx].y * h };
+    };
+
+    if (type === 'front') {
+      var top = pt(10);
+      var glabella = pt(168);
+      var subnasale = pt(2);
+      var chin = pt(152);
+      var leftZyg = pt(234);
+      var rightZyg = pt(454);
+      var lOut = pt(33);
+      var lIn = pt(133);
+      var rIn = pt(362);
+      var rOut = pt(263);
+      var lGon = pt(172);
+      var rGon = pt(397);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.setLineDash([5 * scale, 5 * scale]);
+      ctx.lineWidth = Math.max(1.2, 1.4 * scale);
+      ctx.beginPath();
+      ctx.moveTo(top.x, top.y - 12 * scale);
+      ctx.lineTo(chin.x, chin.y + 12 * scale);
+      ctx.stroke();
+
+      [top, glabella, subnasale, chin].forEach(function(p) {
+        ctx.beginPath();
+        ctx.moveTo(leftZyg.x * 0.92, p.y);
+        ctx.lineTo(rightZyg.x * 1.04, p.y);
+        ctx.stroke();
+      });
+
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.6, 1.8 * scale);
+      ctx.beginPath();
+      ctx.moveTo(leftZyg.x, leftZyg.y);
+      ctx.lineTo(rightZyg.x, rightZyg.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(lOut.x, lOut.y);
+      ctx.lineTo(lIn.x, lIn.y);
+      ctx.moveTo(rIn.x, rIn.y);
+      ctx.lineTo(rOut.x, rOut.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(leftZyg.x, leftZyg.y);
+      ctx.lineTo(lGon.x, lGon.y);
+      ctx.lineTo(chin.x, chin.y);
+      ctx.lineTo(rGon.x, rGon.y);
+      ctx.lineTo(rightZyg.x, rightZyg.y);
+      ctx.stroke();
+
+      [top, glabella, subnasale, chin, leftZyg, rightZyg, lOut, lIn, rIn, rOut, lGon, rGon].forEach(function(p) {
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.2 * scale, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      var tiltStr = (metrics.avgDeg >= 0 ? '+' : '') + metrics.avgDeg.toFixed(1) + '°';
+      drawTagLabel(ctx, 'CT ' + tiltStr, (lOut.x + rOut.x) / 2, Math.min(lOut.y, rOut.y) - 18 * scale, scale);
+      drawTagLabel(ctx, 'fWHR ' + metrics.fwhr.toFixed(2), (leftZyg.x + rightZyg.x) / 2, leftZyg.y + 16 * scale, scale);
+      drawTagLabel(ctx, 'SYM ' + metrics.symPercent + '%', chin.x, chin.y + 18 * scale, scale);
+
+    } else if (type === 'side') {
+      var glabellaS = pt(168);
+      var noseTip = pt(1);
+      var subnasaleS = pt(2);
+      var chinS = pt(152);
+      var gonion = pt(172);
+      var earTragus = pt(234);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.setLineDash([5 * scale, 5 * scale]);
+      ctx.lineWidth = Math.max(1.2, 1.4 * scale);
+      ctx.beginPath();
+      ctx.moveTo(glabellaS.x, glabellaS.y - 15 * scale);
+      ctx.lineTo(glabellaS.x, chinS.y + 15 * scale);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.8, 2.1 * scale);
+      ctx.beginPath();
+      ctx.moveTo(earTragus.x, earTragus.y);
+      ctx.lineTo(gonion.x, gonion.y);
+      ctx.lineTo(chinS.x, chinS.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.setLineDash([3 * scale, 3 * scale]);
+      ctx.beginPath();
+      ctx.moveTo(noseTip.x, noseTip.y);
+      ctx.lineTo(chinS.x, chinS.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      [glabellaS, noseTip, subnasaleS, chinS, gonion, earTragus].forEach(function(p) {
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.4 * scale, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      drawAngleArc(ctx, gonion, earTragus, chinS, 24 * scale, metrics.gonialDeg + '°', scale);
+      drawTagLabel(ctx, 'E-LINE', (noseTip.x + chinS.x) / 2 + 22 * scale, (noseTip.y + chinS.y) / 2, scale);
+    }
+
+    ctx.restore();
   }
 
   function dist(a, b) {
     return Math.hypot(a.x - b.x, a.y - b.y);
   }
 
-  function clampScore(v) {
-    return Math.max(4.0, Math.min(9.6, Number(v.toFixed(1))));
-  }
-
-  window.runAnalysis = function() {
-    let eyeScore = 7.2;
-    let symScore = 7.5;
-    let midfaceScore = 7.3;
-    let sideScore = 7.1;
-
-    let avgDeg = 2.1;
-    let symPercent = 94;
-    let fwhr = 1.88;
-    let clampedGonial = 122;
-    let lowerThirdRatio = 0.34;
-
-    if (landmarksData.front) {
-      const p = landmarksData.front;
-      const leftTilt = (p[33].y - p[133].y) / Math.max(0.001, Math.abs(p[133].x - p[33].x));
-      const rightTilt = (p[263].y - p[362].y) / Math.max(0.001, Math.abs(p[263].x - p[362].x));
-      avgDeg = Math.atan((leftTilt + rightTilt) / 2) * (180 / Math.PI);
-      eyeScore = clampScore(7.0 + avgDeg * 0.35);
-
-      const midX = p[1].x;
-      const dLeft = Math.abs(midX - p[234].x);
-      const dRight = Math.abs(p[454].x - midX);
-      const yDiff = Math.abs(p[33].y - p[263].y) * 10;
-      const symRatio = Math.min(dLeft, dRight) / Math.max(0.001, Math.max(dLeft, dRight));
-      symPercent = Math.max(82, Math.min(99, Math.round((symRatio * 100) - yDiff * 15)));
-      symScore = clampScore(5.5 + (symPercent - 82) * 0.23);
-
-      const bizygomatic = dist(p[234], p[454]);
-      const upperFaceH = dist(p[168], p[13]);
-      fwhr = bizygomatic / Math.max(0.001, upperFaceH);
-      const diffIdeal = Math.abs(fwhr - 1.92);
-      midfaceScore = clampScore(8.8 - diffIdeal * 4.5);
-
-      const totalH = dist(p[10], p[152]);
-      const lowerH = dist(p[2], p[152]);
-      lowerThirdRatio = lowerH / Math.max(0.001, totalH);
-    }
-
-    if (landmarksData.side) {
-      const s = landmarksData.side;
-      const chinProj = Math.abs(s[152].x - s[168].x);
-      const faceH = dist(s[10], s[152]);
-      const projRatio = chinProj / Math.max(0.001, faceH);
-      const estGonial = Math.round(132 - projRatio * 65);
-      clampedGonial = Math.max(112, Math.min(136, estGonial));
-      const gonialDiff = Math.abs(clampedGonial - 120);
-      sideScore = clampScore(8.9 - gonialDiff * 0.14);
-    }
-
-    const tiltDeg = (avgDeg >= 0 ? "+" : "") + avgDeg.toFixed(1) + "°";
-    const symPct = symPercent + "%";
-    const fwhrVal = fwhr.toFixed(2);
-    const jawAngleVal = clampedGonial + "°";
-
-    const weighted =
-      eyeScore * 0.24 +
-      sideScore * 0.24 +
-      midfaceScore * 0.17 +
-      symScore * 0.12 +
-      softScores.lean * 0.11 +
-      softScores.skin * 0.07 +
-      softScores.hair * 0.05;
-
-    const finalScore = clampScore(weighted);
-    const gain =
-      (softScores.lean < 8.5 ? 0.45 : 0.15) +
-      (softScores.skin < 8.5 ? 0.35 : 0.1) +
-      (softScores.hair < 8.5 ? 0.25 : 0.05) +
-      (sideScore < 7.8 ? 0.2 : 0.05);
-    const potentialScore = Math.min(9.5, Number((finalScore + gain).toFixed(1)));
-
-    let tierEn = "MTN • MID-TIER";
-    let tierRu = "MTN • СРЕДНИЙ ТИР";
-    if (finalScore >= 8.4) {
-      tierEn = "CHAD / MODEL TIER";
-      tierRu = "CHAD • ВЫСШИЙ ТИР";
-    } else if (finalScore >= 7.6) {
-      tierEn = "CHADLITE • TOP 10%";
-      tierRu = "CHADLITE • ТОП 10%";
-    } else if (finalScore >= 6.8) {
-      tierEn = "HTN • HIGH-TIER";
-      tierRu = "HTN • ВЫШЕ СРЕДНЕГО";
-    } else if (finalScore < 5.8) {
-      tierEn = "SUB5 • BASELINE";
-      tierRu = "SUB5 • БАЗОВЫЙ УРОВЕНЬ";
-    }
-
-    document.getElementById('tierBadge').textContent = lang === 'en' ? tierEn : tierRu;
-    document.getElementById('overallScore').innerHTML = `${finalScore.toFixed(1)}<span> / 10</span>`;
-    document.getElementById('pslSubtitle').textContent =
-      lang === 'en' ? "Weighted Structural & Harmony Score" : "Взвешенный индекс структуры и гармонии";
-    document.getElementById('potentialBox').textContent =
-      lang === 'en'
-        ? `Realistic potential after optimization: ${potentialScore.toFixed(1)} / 10`
-        : `Реалистичный потенциал после проработки: ${potentialScore.toFixed(1)} / 10`;
-
-    const metrics = [
-      {
-        name: lang === 'en' ? "Periorbital & Canthal Tilt" : "Периорбитальная зона и кантус",
-        val: `${tiltDeg} • ${eyeScore}/10`,
-        score: eyeScore
-      },
-      {
-        name: lang === 'en' ? "Side Profile & Jawline" : "Профиль и угол челюсти",
-        val: `~${jawAngleVal} • ${sideScore}/10`,
-        score: sideScore
-      },
-      {
-        name: lang === 'en' ? "Midface & Zygomatic fWHR" : "Средняя треть и скулы (fWHR)",
-        val: `${fwhrVal} • ${midfaceScore}/10`,
-        score: midfaceScore
-      },
-      {
-        name: lang === 'en' ? "Bilateral Symmetry" : "Билатеральная симметрия",
-        val: `${symPct} • ${symScore}/10`,
-        score: symScore
-      },
-      {
-        name: lang === 'en' ? "Facial Leanness & Tone" : "Рельеф и отсутствие отёков",
-        val: `${softScores.lean}/10`,
-        score: softScores.lean
-      },
-      {
-        name: lang === 'en' ? "Skin & Hair Framing" : "Кожа и обрамление лица",
-        val: `${((softScores.skin + softScores.hair) / 2).toFixed(1)}/10`,
-        score: (softScores.skin + softScores.hair) / 2
-      }
-    ];
-
-    document.getElementById('metricsContainer').innerHTML = metrics.map(m => `
-      <div class="metric-row">
-        <div class="metric-head">
-          <span>${m.name}</span>
-          <span class="metric-val">${m.val}</span>
-        </div>
-        <div class="bar-bg">
-          <div class="bar-fill" style="width: ${m.score * 10}%"></div>
-        </div>
-      </div>
-    `).join('');
-
-    const isEn = lang === 'en';
-    const zones = [
-      {
-        title: isEn ? "1. Upper Third & Eye Area" : "1. Верхняя треть и зона глаз",
-        tag: eyeScore >= 7.5 ? (isEn ? "Strong" : "Сильная зона") : (isEn ? "Can Improve" : "Есть резерв"),
-        weak: eyeScore < 7.5,
-        text: isEn
-          ? `Canthal tilt is ${tiltDeg}. ${avgDeg >= 1.5 ? "Positive lateral tilt gives an alert, predatory eye frame. Focus on keeping brow thickness dense and low-set." : "Neutral/slightly negative tilt reduces upper-third intensity. Grooming thick, straight eyebrows and reducing under-eye puffiness will sharpen the gaze."}`
-          : `Наклон кантуса составляет ${tiltDeg}. ${avgDeg >= 1.5 ? "Положительный наклон формирует сильный, собранный взгляд. Достаточно поддерживать густоту и ровную форму бровей." : "Нейтральный или лёгкий отрицательный наклон смягчает взгляд. Прямая форма густых бровей и снятие отёчности вокруг глаз заметно усилят верхнюю треть."}`
-      },
-      {
-        title: isEn ? "2. Midface, Cheekbones & fWHR" : "2. Средняя треть и скулы (fWHR)",
-        tag: midfaceScore >= 7.5 ? (isEn ? "Balanced" : "Баланс") : (isEn ? "Needs Definition" : "Нужен рельеф"),
-        weak: midfaceScore < 7.5,
-        text: isEn
-          ? `Facial width-to-height ratio (fWHR) is ${fwhrVal} (ideal range ~1.85–2.0). ${midfaceScore >= 7.5 ? "Good horizontal zygomatic width relative to midface length." : "Midface appears slightly elongated or soft. Dropping facial water retention and body fat will expose the zygomatic arch contour."}`
-          : `Индекс ширины лица (fWHR) равен ${fwhrVal} (эталонный диапазон ~1.85–2.0). ${midfaceScore >= 7.5 ? "Хорошая ширина скуловых дуг относительно высоты средней трети." : "Средняя треть выглядит чуть вытянутой или сглаженной мягкими тканями. Снижение процента жира и отёчности проявит рельеф скул."}`
-      },
-      {
-        title: isEn ? "3. Lower Third & Side Profile" : "3. Нижняя треть, челюсть и профиль",
-        tag: sideScore >= 7.5 ? (isEn ? "Sharp" : "Чёткий угол") : (isEn ? "Priority Zone" : "Приоритет"),
-        weak: sideScore < 7.5,
-        text: isEn
-          ? `Estimated gonial angle is ~${jawAngleVal}, lower third share is ${Math.round(lowerThirdRatio * 100)}%. ${sideScore >= 7.5 ? "Solid forward chin projection and mandibular definition." : "Mandibular angle is slightly obtuse or chin projection is recessed. Full palatal tongue posture, strict nasal breathing, and hyoid tightening will sharpen the jawline."}`
-          : `Расчётный гониальный угол ~${jawAngleVal}, доля нижней трети — ${Math.round(lowerThirdRatio * 100)}%. ${sideScore >= 7.5 ? "Хорошая проекция подбородка вперёд и чёткий контур ветви челюсти." : "Угол нижней челюсти сглажен или подбородок немного уходит назад. Полное прижатие языка к нёбу, носовое дыхание и подтяжка подъязычной зоны сделают профиль острее."}`
-      },
-      {
-        title: isEn ? "4. Symmetry & Soft Tissue Contrast" : "4. Симметрия и контраст мягких тканей",
-        tag: symScore >= 7.5 ? (isEn ? "Aligned" : "Ровно") : (isEn ? "Asymmetry" : "Есть перекос"),
-        weak: symScore < 7.5,
-        text: isEn
-          ? `Bilateral alignment is ${symPct}. ${symScore >= 7.5 ? "Minimal left-right deviation across eyes and jaw." : "Mild asymmetry detected (often caused by chewing on one side or sleeping face-down). Chew evenly on both sides and sleep on your back."}`
-          : `Билатеральная симметрия составляет ${symPct}. ${symScore >= 7.5 ? "Минимальное расхождение между левой и правой половинами лица." : "Заметна лёгкая асимметрия (обычно из-за жевания на одну сторону или сна лицом в подушку). Старайся жевать равномерно обеими сторонами и спать на спине."}`
-      }
-    ];
-
-    document.getElementById('detailedZonesContainer').innerHTML = zones.map(z => `
-      <div class="breakdown-item">
-        <div class="bd-header">
-          <span class="bd-title">${z.title}</span>
-          <span class="bd-tag ${z.weak ? 'weak' : ''}">${z.tag}</span>
-        </div>
-        <div class="bd-text">${z.text}</div>
-      </div>
-    `).join('');
-
-    const actions = [];
-    if (softScores.lean < 8.5) {
-      actions.push(isEn
-        ? "<b>De-puffing & Body Fat:</b> Cut excess evening sodium, increase potassium (spinach, cucumber, avocado, baked potato), and maintain 10–12% body fat so cheekbones and gonial angles stand out."
-        : "<b>Снятие отёков и сушка рельефа:</b> Урежь соль и быстрые углеводы вечером, добавь калий (шпинат, огурцы, авокадо, запечённый картофель) и держи низкий процент жира, чтобы проявились скулы и углы челюсти.");
-    }
-    if (softScores.skin < 8.5) {
-      actions.push(isEn
-        ? "<b>Skin Texture Protocol:</b> Introduce a topical retinoid (adapalene or tretinoin) at night, gentle cleanser, barrier moisturizer, and daily SPF 50+ to clear blemishes and even out skin tone."
-        : "<b>Протокол качества кожи:</b> Введи ретиноид (адапален или третиноин) на ночь, мягкое очищение, базовое увлажнение и ежедневный SPF 50+ для выравнивания текстуры и тона.");
-    }
-    if (softScores.hair < 8.5) {
-      actions.push(isEn
-        ? "<b>Hair & Eyebrow Framing:</b> Grow out eyebrow density (castor oil / peptides / minoxidil if needed) and choose a haircut that adds volume to the upper third to balance facial proportions."
-        : "<b>Обрамление лица (волосы и брови):</b> Усиль густоту и тёмный пигмент бровей, а стрижку подбери так, чтобы она добавляла объём верхней трети и балансировала пропорции.");
-    }
-    actions.push(isEn
-      ? "<b>Morning Lymphatic Routine:</b> Spend 3 minutes every morning sweeping fluid from the chin center toward the ears and down the neck to collarbones (use the timer inside charlotteknows bot)."
-      : "<b>Утренний лимфодренаж:</b> Каждое утро уделяй 3 минуты сгону жидкости от центра подбородка к ушам и вниз по шее к ключицам (включи таймер в charlotteknows bot).");
-
-    document.getElementById('actionPlanContainer').innerHTML = actions.map(a => `<li>${a}</li>`).join('');
-
-    const postureTips = isEn
-      ? [
-          "<b>Full Palatal Tongue Posture:</b> Keep the entire tongue (including the posterior third) resting flat against the roof of the mouth 24/7 to support forward maxillary growth.",
-          "<b>Strict Nasal Breathing & Lip Seal:</b> Breathe exclusively through the nose day and night; mouth breathing elongates the midface and weakens the chin profile.",
-          "<b>Cervical Spine Alignment:</b> Pull the head back over the shoulders (chin tucks). Forward head posture hides the jawline and creates a double-chin illusion.",
-          "<b>Bilateral Chewing & Sleep:</b> Chew firm foods evenly on both sides for balanced masseter development and sleep on your back."
-        ]
-      : [
-          "<b>Полное положение языка на нёбе:</b> Держи весь язык (включая заднюю треть) плотно прижатым к своду нёба постоянно — это поддерживает максиллу и подтягивает подъязычную зону.",
-          "<b>Строго носовое дыхание:</b> Дыши только носом днём и во сне при сомкнутых губах; ротовое дыхание вытягивает лицо вниз и уводит подбородок назад.",
-          "<b>Нейтральная осанка шеи:</b> Не выдвигай голову вперёд к экрану (делай упражнение chin tucks) — правильная ось шеи сразу открывает чёткий подбородочный угол.",
-          "<b>Равномерная нагрузка и сон:</b> Жуй твёрдую пищу равномерно обеими сторонами для симметрии жевательных мышц и спи на спине."
-        ];
-
-    document.getElementById('posturePlanContainer').innerHTML = postureTips.map(p => `<li>${p}</li>`).join('');
-
-    lastReportText = isEn
-      ? `charlotteknows — Full Facial Breakdown\nScore: ${finalScore.toFixed(1)}/10 (${tierEn}) | Potential: ${potentialScore.toFixed(1)}/10\n\nMetrics:\n• Eye Area & Tilt: ${eyeScore}/10 (${tiltDeg})\n• Side Profile & Jaw: ${sideScore}/10 (~${jawAngleVal})\n• Midface fWHR: ${midfaceScore}/10 (${fwhrVal})\n• Symmetry: ${symScore}/10 (${symPct})\n• Leanness: ${softScores.lean}/10\n• Skin & Hair: ${((softScores.skin + softScores.hair) / 2).toFixed(1)}/10`
-      : `charlotteknows — Полный разбор внешности\nИтог: ${finalScore.toFixed(1)}/10 (${tierRu}) | Потенциал: ${potentialScore.toFixed(1)}/10\n\nПоказатели:\n• Зона глаз и кантус: ${eyeScore}/10 (${tiltDeg})\n• Профиль и челюсть: ${sideScore}/10 (~${jawAngleVal})\n• Средняя треть fWHR: ${midfaceScore}/10 (${fwhrVal})\n• Симметрия: ${symScore}/10 (${symPct})\n• Рельеф лица: ${softScores.lean}/10\n• Кожа и волосы: ${((softScores.skin + softScores.hair) / 2).toFixed(1)}/10`;
-
-    const resSec = document.getElementById('resultSection');
-    resSec.style.display = 'flex';
-    resSec.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  window.sendToBot = function() {
-    const tg = window.Telegram?.WebApp;
-    if (tg && tg.sendData) {
-      tg.sendData(lastReportText);
-    } else {
-      copyReport();
-    }
-  };
-
-  window.copyReport = function() {
-    navigator.clipboard?.writeText(lastReportText);
-    alert(i18n[lang].copied);
-  };
-</script>
+  function computeFrontMetrics(p) {
+    var leftTilt = (p[133].y - p[33].y) / Math.max(0.001, Math.abs(p[133].x - p[33].x));
+    var rightTilt = (p[362].
+y - p [263].y) / Math.max(0.001, Math.abs(p [263].x - p [362].x));
+var avgDeg = Math.atan((leftTilt + rightTilt) / 2) * (180 / Math.PI);
+var midX = p [1].x;
+var dLeft = Math.abs(midX - p [234].x);
+var dRight = Math.abs(p [454].x - midX);
+var yDiff = Math.abs(p [33].y - p [263].y) * 12;
+var symRatio = Math.min(dLeft, dRight) / Math.max(0.001, Math.max(dLeft, dRight));
+var symPercent = Math.max(76, Math.min(99, Math.round((symRatio * 100) - yDiff * 18)));
+var bizygomatic = dist(p [234], p [454]);
+var upperFaceH = dist(p [168], p [13]);
+var fwhr = bizygomatic / Math.max(0.001, upperFaceH);
+var totalH = dist(p [10], p [152]);
+var lowerH = dist(p [2], p [152]);
+var lowerThirdRatio = lowerH / Math.max(0.001, totalH);
+return { avgDeg: avgDeg, symPercent: symPercent, fwhr: fwhr, lowerThirdRatio: lowerThirdRatio };
+}
+function computeSideMetrics(s) {
+var chinProj = Math.abs(s [152].x - s [168].x);
+var faceH = dist(s [10], s [152]);
+var projRatio = chinProj / Math.max(0.001, faceH);
+var estGonial = Math.round(135 - projRatio * 75);
+var gonialDeg = Math.max(113, Math.min(138, estGonial));
+return { gonialDeg: gonialDeg, projRatio: projRatio };
+}
+window.handleImage = async function(event, type) {
+var file = event.target.files [0];
+if (!file) return;
+triggerHaptic('medium');
+var img = new Image();
+img.onload = async function() {
+var canvas = document.getElementById(type + 'Canvas');
+var ctx = canvas.getContext('2d');
+canvas.width = img.width;
+canvas.height = img.height;
+ctx.drawImage(img, 0, 0);
+canvas.style.display = 'block';
+var slotEl = document.getElementById(type + 'Slot');
+var statusEl = document.getElementById(type + 'Status');
+slotEl.classList.remove('valid', 'invalid');
+statusEl.classList.remove('error');
+statusEl.style.display = 'block';
+statusEl.textContent = 'SCANNING...';
+var stats = analyzeBrightnessAndSharpness(ctx, img.width, img.height);
+var model = await initModel();
+var pts = null;
+if (model) {
+var res = model.detect(img);
+if (res.faceLandmarks && res.faceLandmarks.length > 0) {
+pts = res.faceLandmarks [0];
+}
+}
+var errors = validatePhoto(img, pts, type, stats);
+photoState[type].img = img;
+photoState[type].pts = pts;
+photoState[type].stats = stats;
+photoState[type].errors = errors;
+if (errors.length === 0 && pts) {
+photoState[type].valid = true;
+var m = type === 'front' ? computeFrontMetrics(pts) : computeSideMetrics(pts);
+photoState[type].metrics = m;
+drawTechnicalOverlay(ctx, pts, img.width, img.height, type, m);
+slotEl.classList.add('valid');
+statusEl.textContent = i18n[lang].detected;
+triggerHaptic('success');
+} else {
+photoState[type].valid = false;
+photoState[type].metrics = null;
+var scale = Math.max(0.65, img.width / 420);
+drawCornerBrackets(ctx, img.width, img.height, scale, false);
+slotEl.classList.add('invalid');
+statusEl.classList.add('error');
+statusEl.textContent = i18n[lang].rejected;
+triggerHaptic('error');
+}
+updateValidationUI();};
+img.src = URL.createObjectURL(file);
+};
+function clampStrict(v) {
+return Math.max(3.0, Math.min(9.2, Number(v.toFixed(1))));
+}
+function createSvgEl(pathsHtml, clsName) {
+var svg = document.createElementNS('w3.org', 'svg');
+svg.setAttribute('viewBox', '0 0 24 24');
+if (clsName) svg.setAttribute('class', clsName);
+svg.innerHTML = pathsHtml;
+return svg;
+}
+function renderMetrics(metrics) {
+var container = document.getElementById('metricsContainer');
+container.innerHTML = '';
+metrics.forEach(function(m) {
+var row = document.createElement('div');
+row.className = 'metric-row';
+var head = document.createElement('div');
+head.className = 'metric-head';
+var left = document.createElement('div');
+left.className = 'metric-left';
+left.appendChild(createSvgEl(m.svg, 'mini-icon'));
+var nameSpan = document.createElement('span');
+nameSpan.textContent = m.name;
+left.appendChild(nameSpan);
+var valSpan = document.createElement('span');
+valSpan.className = 'metric-val';
+valSpan.textContent = m.val;
+head.appendChild(left);
+head.appendChild(valSpan);
+var barBg = document.createElement('div');
+barBg.className = 'bar-bg';
+var barFill = document.createElement('div');
+barFill.className = 'bar-fill';
+barFill.setAttribute('data-target', String(Math.round(m.score * 10)));
+barBg.appendChild(barFill);
+row.appendChild(head);
+row.appendChild(barBg);
+container.appendChild(row);});
+}
+function renderAccordionList(containerId, items) {
+var container = document.getElementById(containerId);
+container.innerHTML = '';
+items.forEach(function(itemData) {
+var item = document.createElement('div');
+item.className = 'acc-item' + (itemData.open ? ' open' : '');
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'acc-header';
+btn.onclick = function() {
+triggerHaptic('light');
+item.classList.toggle('open');
+};
+var titleWrap = document.createElement('div');
+titleWrap.className = 'acc-title-wrap';
+var iconBox = document.createElement('div');
+iconBox.className = 'acc-icon';
+iconBox.appendChild(createSvgEl(itemData.svg, ''));
+var titleDiv = document.createElement('div');
+titleDiv.className = 'acc-title';
+titleDiv.textContent = itemData.title;
+titleWrap.appendChild(iconBox);
+titleWrap.appendChild(titleDiv);
+var rightDiv = document.createElement('div');
+rightDiv.className = 'acc-right';
+var tagSpan = document.createElement('span');
+tagSpan.className = 'bd-tag' + (itemData.tagCls ? ' ' + itemData.tagCls : '');
+tagSpan.textContent = itemData.tag;
+var chev = createSvgEl('', 'chevron-svg');
+rightDiv.appendChild(tagSpan);
+rightDiv.appendChild(chev);
+btn.appendChild(titleWrap);
+btn.appendChild(rightDiv);
+var bodyWrap = document.createElement('div');
+bodyWrap.className = 'acc-body-wrap';
+var bodyInner = document.createElement('div');
+bodyInner.className = 'acc-body-inner';
+var textDiv = document.createElement('div');
+textDiv.className = 'acc-text';
+textDiv.textContent = itemData.text;
+bodyInner.appendChild(textDiv);
+bodyWrap.appendChild(bodyInner);
+item.appendChild(btn);
+item.appendChild(bodyWrap);
+container.appendChild(item);});
+}
+window.runAnalysis = function(isLangRefresh) {
+if (!photoState.front.valid || !photoState.side.valid) return;
+if (!isLangRefresh) triggerHaptic('heavy');
+var fm = photoState.front.metrics;
+var sm = photoState.side.metrics;
+// STRICT / HONEST SCORING (5.0 = True Average, zero inflation)
+var eyeScore = clampStrict(5.0 + fm.avgDeg * 0.62);
+var symScore = clampStrict(5.0 + (fm.symPercent - 90) * 0.42);
+var fwhrDiff = Math.abs(fm.fwhr - 1.90);
+var midfaceScore = clampStrict(8.2 - fwhrDiff * 8.5);
+var gonialDiff = Math.abs(sm.gonialDeg - 119.5);
+var sideScore = clampStrict(8.2 - gonialDiff * 0.28);
+var rawWeighted =
+eyeScore * 0.25 +
+sideScore * 0.25 +
+midfaceScore * 0.18 +
+symScore * 0.12 +
+softScores.lean * 0.09 +
+softScores.skin * 0.06 +
+softScores.hair * 0.05;
+var finalScore = clampStrict(rawWeighted);
+var potentialGain =
+(softScores.lean < 7.5 ? 0.55 : 0.15) +
+(softScores.skin < 7.5 ? 0.40 : 0.10) +
+(softScores.hair < 7.5 ? 0.30 : 0.05);
+var potentialScore = Math.min(9.0, Number((finalScore + potentialGain).toFixed(1)));
+var tierEn = 'MTN • TRUE AVERAGE';
+var tierRu = 'MTN • ЧЕСТНЫЙ СРЕДНИЙ';
+if (finalScore >= 8.0) {
+tierEn = 'CHAD • TOP 1%';
+tierRu = 'CHAD • ТОП 1%';
+} else if (finalScore >= 7.1) {
+tierEn = 'CHADLITE • TOP 8%';
+tierRu = 'CHADLITE • ТОП 8%';
+} else if (finalScore >= 6.1) {
+tierEn = 'HTN • ABOVE AVERAGE';
+tierRu = 'HTN • ВЫШЕ СРЕДНЕГО';
+} else if (finalScore < 4.8) {
+tierEn = 'LTN / SUB5 • BELOW AVG';
+tierRu = 'LTN / SUB5 • НИЖЕ СРЕДНЕГО';
+}
+var isEn = lang === 'en';
+document.getElementById('tierBadge').textContent = isEn ? tierEn : tierRu;
+document.getElementById('overallScore').innerHTML = finalScore.toFixed(1) + ' / 10';
+document.getElementById('pslSubtitle').textContent = isEn
+? 'Uncensored Anthropometric & Bone Structure Score'
+: 'Честный индекс костной структуры без завышения';
+document.getElementById('potentialBox').textContent = isEn
+? 'Realistic softmax ceiling: ' + potentialScore.toFixed(1) + ' / 10'
+: 'Реалистичный потолок после проработки: ' + potentialScore.toFixed(1) + ' / 10';
+var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
+var fwhrStr = fm.fwhr.toFixed(2);
+var symStr = fm.symPercent + '%';
+var jawStr = sm.gonialDeg + '°';
+var softAvg = Number(((softScores.skin + softScores.hair) / 2).toFixed(1));
+var metrics = [
+{
+svg: '',
+name: isEn ? 'Canthal Tilt & Orbitals' : 'Наклон кантуса и глазница',
+val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10',
+score: eyeScore
+},
+{
+svg: '',
+name: isEn ? 'Gonial Angle & Projection' : 'Гониальный угол и профиль',
+val: jawStr + ' • ' + sideScore.toFixed(1) + '/10',
+score: sideScore
+},
+{
+svg: '',
+name: isEn ? 'Midface Compactness (fWHR)' : 'Компактность средней трети',
+val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10',
+score: midfaceScore
+},
+{
+svg: '',
+name: isEn ? 'Bilateral Cranial Symmetry' : 'Билатеральная симметрия',
+val: symStr + ' • ' + symScore.toFixed(1) + '/10',
+score: symScore
+},
+{
+svg: '',
+name: isEn ? 'Facial Leanness & Definition' : 'Сухость и рельеф тканей',
+val: softScores.lean.toFixed(1) + '/10',
+score: softScores.lean
+},
+{
+svg: '',
+name: isEn ? 'Skin & Hair Framing' : 'Кожа и обрамление лица',
+val: softAvg.toFixed(1) + '/10',
+score: softAvg
+}
+];
+renderMetrics(metrics);
+var getTagClass = function(s) {
+return s >= 6.8 ? '' : (s >= 5.2 ? 'mid' : 'weak');
+};
+var getTagLabel = function(s) {
+if (s >= 6.8) return isEn ? 'Strong' : 'Сильная зона';
+if (s >= 5.2) return isEn ? 'Average' : 'База';
+return isEn ? 'Flaw / Weak' : 'Слабая зона';
+};
+var zones = [
+{
+open: true,
+svg: '',
+title: isEn ? 'Upper Third & Eye Area' : 'Верхняя треть и зона глаз',
+tag: getTagLabel(eyeScore),
+tagCls: getTagClass(eyeScore),
+text: isEn
+? 'Measured canthal tilt is ' + tiltStr + '. ' + (fm.avgDeg >= 2.0
+? 'Positive lateral tilt creates a sharp, hunter-like eye frame. Maintain thick, low-set eyebrows.'
+: 'Neutral or negative tilt softens upper-third dominance. Thickening eyebrows medially and reducing periorbital water retention is mandatory.')
+: 'Замеренный наклон кантуса: ' + tiltStr + '. ' + (fm.avgDeg >= 2.0
+? 'Положительный наклон формирует острый, собранный взгляд. Поддерживай густоту и низкую посадку бровей.'
+: 'Нейтральный или отрицательный наклон делает взгляд мягче. Необходимо уплотнять брови и убирать отёчность под глазами.')
+},
+{
+open: false,
+svg: '',
+title: isEn ? 'Midface & Zygomatic fWHR' : 'Средняя треть и скулы (fWHR)',
+tag: getTagLabel(midfaceScore),
+tagCls: getTagClass(midfaceScore),
+text: isEn
+? 'fWHR is ' + fwhrStr + ' (ideal ~1.88–1.95). ' + (midfaceScore >= 6.5
+? 'Compact midface with solid bizygomatic width.'
+: 'Midface ratio deviates from compact ideal, making the face look narrower or slightly elongated. Lowering body fat below 12–13% will expose zygomatic bone.')
+: 'Индекс fWHR равен ' + fwhrStr + ' (идеал ~1.88–1.95). ' + (midfaceScore >= 6.5
+? 'Компактная средняя треть и выраженная ширина скул.'
+: 'Пропорция отклоняется от компактного эталона, из-за чего лицо кажется уже или длиннее. Снижение процента жира и отёков выделит скуловую дугу.')
+},
+{
+open: false,
+svg: '',
+title: isEn ? 'Lower Third & Gonial Angle' : 'Нижняя треть и угол челюсти',
+tag: getTagLabel(sideScore),
+tagCls: getTagClass(sideScore),
+text: isEn
+? 'Estimated gonial angle is ' + jawStr + ' (ideal ~118–121°). ' + (sideScore >= 6.5
+? 'Clean mandibular plane and solid forward chin projection.'
+: 'Steep mandibular angle or recessed chin projection weakens profile harmony. Focus on strict posture, tongue posture (mewing), and masseter/neck training.')
+: 'Расчётный гониальный угол: ' + jawStr + ' (эталон ~118–121°). ' + (sideScore >= 6.5
+? 'Чёткая линия нижней челюсти и хорошая проекция подбородка вперёд.'
+: 'Тупой угол челюсти или недостаточная проекция подбородка смягчают профиль. Важны осанка, положение языка (мьюинг) и тренировка шеи.')
+},
+{
+open: false,
+svg: '',
+title: isEn ? 'Craniofacial Symmetry' : 'Краниофациальная симметрия',
+tag: getTagLabel(symScore),
+tagCls: getTagClass(symScore),
+text: isEn
+? 'Bilateral alignment is ' + symStr + '. Minor asymmetries are normal, but noticeable jaw/brow canting lowers front-profile harmony. Chewing evenly on both sides and sleeping on your back helps prevent soft-tissue drift.'
+: 'Симметрия левой и правой половин составляет ' + symStr + '. Лёгкая асимметрия естественна, но перекос челюсти или бровей снижает гармонию анфаса. Жуй равномерно обеими сторонами и спи на спине.'
+}
+];
+renderAccordionList('zonesContainer', zones);
+var actions = [
+{
+open: true,
+svg: '',
+title: isEn ? 'De-puffing & Facial Leanness' : 'Снятие отёков и сушка лица',
+tag: softScores.lean < 7 ? (isEn ? 'Priority #1' : 'Приоритет #1') : (isEn ? 'Maintain' : 'База'),
+tagCls: softScores.lean < 7 ? 'weak' : '',
+text: isEn
+? 'Cut excess sodium and sugar before sleep, increase potassium intake, and aim for 10–12% body fat to maximize hollow-cheek and jawline contrast.'
+: 'Убери избыток соли и быстрых углеводов вечером, добавь калий в рацион и снижай общий процент жира — это даст самый быстрый прирост рельефа скул и челюсти.'
+},
+{
+open: false,
+svg: '',
+title: isEn ? 'Skin Barrier & Clarity Protocol' : 'Протокол чистой кожи',
+tag: softScores.skin < 7 ? (isEn ? 'Priority #2' : 'Приоритет #2') : (isEn ? 'Maintain' : 'База'),
+tagCls: softScores.skin < 7 ? 'weak' : '',
+text: isEn
+? 'Consistent gentle cleanser, targeted acne actives/retinoids at night, barrier repair moisturizer, and daily SPF to eliminate redness and uneven texture.'
+: 'Мягкое очищение, точечные активы/ретиноиды на ночь, восстановление защитного барьера и ежедневный SPF для ровного тона без воспалений.'
+},
+{
+open: false,
+svg: '',
+title: isEn ? 'Brow & Hairline Framing' : 'Обрамление бровей и причёски',
+tag: isEn ? 'Softmax' : 'Софтмакс',
+tagCls: 'mid',
+text: isEn
+? 'Keep eyebrows thick, straight, and groomed without over-plucking. Choose a haircut that adds width or balance depending on your fWHR ratio.'
+: 'Поддерживай густую, прямую линию бровей без тонкого выщипывания. Подбери стрижку, компенсирующую длину или ширину лица под твой индекс fWHR.'
+}
+];
+renderAccordionList('actionContainer', actions);
+var resSec = document.getElementById('resultSection');
+resSec.style.display = 'flex';
+requestAnimationFrame(function() {
+document.querySelectorAll('.bar-fill').forEach(function(bar) {
+bar.style.width = bar.getAttribute('data-target') + '%';
+});
+});
+if (!isLangRefresh) {
+resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+};
+window.resetApp = function() {
+triggerHaptic('medium');
+['front', 'side'].forEach(function(type) {
+photoState[type] = { img: null, pts: null, stats: null, valid: false, errors: [], metrics: null };
+document.getElementById(type + 'Input').value = '';
+var canvas = document.getElementById(type + 'Canvas');
+canvas.style.display = 'none';
+var slot = document.getElementById(type + 'Slot');
+slot.classList.remove('valid', 'invalid');
+var status = document.getElementById(type + 'Status');
+status.style.display = 'none';
+status.classList.remove('error');
+});
+updateValidationUI();
+document.getElementById('resultSection').style.display = 'none';
+window.scrollTo({ top: 0, behavior: 'smooth' });
+};</script>
 </body>
 </html>
