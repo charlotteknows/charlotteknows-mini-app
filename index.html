@@ -77,16 +77,16 @@
   }
 
   @keyframes macFadeUp {
-    0% { opacity: 0; transform: translateY(14px) scale(0.985); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
 
   @keyframes scanBeam {
-    0% { transform: translateY(0px); opacity: 0.2; }
+    0% { transform: translate3d(0, 0, 0); opacity: 0.2; }
     15% { opacity: 1; }
-    50% { transform: translateY(14px); opacity: 1; }
+    50% { transform: translate3d(0, 14px, 0); opacity: 1; }
     85% { opacity: 1; }
-    100% { transform: translateY(0px); opacity: 0.2; }
+    100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
   }
 
   @keyframes headTurnLoop {
@@ -96,15 +96,15 @@
   }
 
   @keyframes noseShiftLoop {
-    0%, 18% { opacity: 0; transform: translateX(0px); }
-    45%, 68% { opacity: 1; transform: translateX(4.5px); }
-    92%, 100% { opacity: 0; transform: translateX(0px); }
+    0%, 18% { opacity: 0; transform: translate3d(0, 0, 0); }
+    45%, 68% { opacity: 1; transform: translate3d(4.5px, 0, 0); }
+    92%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
   }
 
-  @keyframes iconPop {
-    0% { transform: scale(0.65) rotate(-10deg); opacity: 0.3; }
-    65% { transform: scale(1.14) rotate(2deg); opacity: 1; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  @keyframes smoothStateMorph {
+    0% { transform: scale(0.76); opacity: 0.35; }
+    60% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
   }
 
   @keyframes pulseSubtle {
@@ -112,10 +112,10 @@
     50% { opacity: 1; }
   }
 
-  .anim-in { animation: macFadeUp 0.55s var(--spring) both; }
+  .anim-in { animation: macFadeUp 0.5s var(--spring) both; }
   .d-1 { animation-delay: 0.04s; }
-  .d-2 { animation-delay: 0.09s; }
-  .d-3 { animation-delay: 0.14s; }
+  .d-2 { animation-delay: 0.08s; }
+  .d-3 { animation-delay: 0.12s; }
 
   .top-bar {
     background-color: var(--surface);
@@ -142,7 +142,7 @@
   }
 
   .brand-emblem svg { width: 20px; height: 20px; stroke: #ffffff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .scan-line-anim { animation: scanBeam 2.4s ease-in-out infinite; }
+  .scan-line-anim { animation: scanBeam 2.4s ease-in-out infinite; will-change: transform, opacity; }
   .brand-name { font-size: 19px; line-height: 1.15; letter-spacing: -0.03em; color: #ffffff; text-transform: lowercase; }
   .brand-caption { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
 
@@ -164,7 +164,7 @@
     font-family: inherit;
     font-size: 11px;
     cursor: pointer;
-    transition: all 0.25s var(--spring);
+    transition: background-color 0.25s var(--spring), color 0.25s var(--spring);
   }
 
   .lang-btn.active { background-color: #ffffff; color: #000000; }
@@ -223,9 +223,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.24);
     color: #ffffff;
     display: none;
@@ -274,9 +272,7 @@
     left: 8px;
     right: 8px;
     z-index: 4;
-    background: rgba(0, 0, 0, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.84);
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: #ffffff;
     font-size: 10px;
@@ -307,8 +303,8 @@
   .control-label { font-size: 12.5px; color: #e5e5ea; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
 
   .state-icon-badge {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 8px;
     background-color: var(--surface-2);
     border: 1px solid var(--border);
@@ -316,10 +312,12 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
   }
 
-  .state-icon-badge svg { width: 13px; height: 13px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .icon-pop { animation: iconPop 0.38s var(--spring); }
+  .state-icon-badge.good { border-color: rgba(255, 255, 255, 0.42); background-color: rgba(255, 255, 255, 0.09); }
+  .state-icon-badge svg { width: 14px; height: 14px; stroke: #ffffff; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-morph { animation: smoothStateMorph 0.42s var(--spring) both; }
   .icon-xs { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
   .segmented-row {
@@ -341,9 +339,10 @@
     font-family: inherit;
     font-size: 11.5px;
     cursor: pointer;
-    transition: all 0.25s var(--spring);
+    transition: background-color 0.28s var(--spring), color 0.28s var(--spring), transform 0.2s var(--spring);
   }
 
+  .seg-btn:active { transform: scale(0.95); }
   .seg-btn.active { background-color: #ffffff; color: #000000; }
 
   .btn-primary {
@@ -391,7 +390,7 @@
     border-radius: 26px;
     padding: 22px 18px 18px 18px;
     text-align: center;
-    animation: macFadeUp 0.5s var(--spring) both;
+    animation: macFadeUp 0.45s var(--spring) both;
   }
 
   .hero-tag {
@@ -424,34 +423,6 @@
     justify-content: space-between;
   }
 
-  .hero-zoom-trigger {
-    margin-top: 10px;
-    width: 100%;
-    background-color: #000000;
-    color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-family: inherit;
-    font-size: 12.5px;
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: transform 0.2s var(--spring), opacity 0.2s ease;
-  }
-
-  .hero-zoom-trigger:active { transform: scale(0.98); opacity: 0.9; }
-  .hero-zoom-badge {
-    background-color: #ffffff;
-    color: #000000;
-    font-size: 10.5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-  }
-
   .tier-scale {
     margin-top: 12px;
     display: grid;
@@ -462,8 +433,53 @@
     border-radius: 12px;
   }
 
-  .tier-cell { padding: 6px 2px; border-radius: 9px; font-size: 9.5px; color: #636366; text-align: center; line-height: 1.2; transition: all 0.25s ease; }
+  .tier-cell { padding: 6px 2px; border-radius: 9px; font-size: 9.5px; color: #636366; text-align: center; line-height: 1.2; }
   .tier-cell.current { background-color: #000000; color: #ffffff; }
+
+  /* Dedicated Expressive Interactive Flow Card */
+  .flow-feature-card {
+    background: linear-gradient(180deg, #161618 0%, #0d0d0f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 24px;
+    padding: 18px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s var(--spring), border-color 0.22s ease;
+  }
+
+  .flow-feature-card:active { transform: scale(0.985); border-color: #ffffff; }
+
+  .flow-feature-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .flow-pill-btn {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .flow-mini-diagram {
+    margin-top: 10px;
+    background-color: #080809;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .flow-mini-diagram svg { width: 100%; height: 54px; display: block; }
 
   .overlay-toggle-card {
     background-color: var(--surface);
@@ -522,58 +538,7 @@
   .ios-switch input:checked + .ios-slider { background-color: #ffffff; border-color: #ffffff; }
   .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background-color: #000000; }
 
-  .schema-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-bottom: 10px;
-  }
-
-  .schema-card {
-    background-color: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    cursor: pointer;
-    transition: transform 0.22s var(--spring), border-color 0.2s ease;
-  }
-
-  .schema-card:active { transform: scale(0.97); border-color: var(--border-strong); }
-
-  .schema-preview {
-    background-color: #080808;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    height: 112px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px;
-    overflow: hidden;
-  }
-
-  .schema-preview svg { width: 100%; height: 100%; }
-
-  .schema-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  .schema-name { font-size: 11.5px; color: #ffffff; line-height: 1.25; }
-  .zoom-badge {
-    font-size: 9.5px;
-    color: #000000;
-    background: #ffffff;
-    padding: 3px 8px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
+  /* Static Tier Table (No Zoom) */
   .bw-table-wrap {
     background-color: var(--surface-2);
     border: 1px solid var(--border);
@@ -607,6 +572,7 @@
   .bw-table tr:last-child td { border-bottom: none; }
   .bw-table tr.active-row td { background-color: #ffffff; color: #000000; }
 
+  /* Optimized GPU Interactive Node Canvas with Strict Boundaries */
   .node-canvas-wrap {
     position: relative;
     width: 100%;
@@ -614,9 +580,11 @@
     overflow: hidden;
     touch-action: none;
     user-select: none;
-    background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
-    background-size: 18px 18px;
-    border-radius: 16px;
+    background-color: #070708;
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-radius: 18px;
   }
 
   .node-world {
@@ -624,8 +592,11 @@
     left: 0;
     top: 0;
     width: 680px;
-    height: 440px;
+    height: 450px;
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
     transform-origin: 0 0;
+    will-change: transform;
   }
 
   .node-wires {
@@ -638,21 +609,23 @@
 
   .flow-node {
     position: absolute;
+    left: 0;
+    top: 0;
     width: 158px;
-    background-color: #111113;
+    background-color: #121214;
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 14px;
     padding: 9px 11px;
     color: #ffffff;
     cursor: grab;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    will-change: transform;
+    transition: border-color 0.15s ease;
   }
 
   .flow-node.dragging {
     cursor: grabbing;
     border-color: #ffffff;
-    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16);
     z-index: 20;
   }
 
@@ -680,19 +653,17 @@
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(0, 0, 0, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: #000000;
     display: none;
     flex-direction: column;
-    padding: 16px;
+    padding: 14px;
   }
 
   .zoom-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
   }
 
@@ -720,16 +691,8 @@
     overflow: hidden;
     touch-action: none;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 0;
-  }
-
-  .zoom-stage {
-    transform-origin: center center;
-    transition: transform 0.12s ease-out;
-    width: 100%;
-    max-width: 390px;
+    flex-direction: column;
+    padding-top: 10px;
   }
 
   .telemetry-row { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-direction: column; gap: 7px; }
@@ -738,10 +701,18 @@
   .telemetry-name { display: flex; align-items: center; gap: 7px; color: #f2f2f7; }
   .telemetry-val { font-size: 11.5px; color: var(--text-secondary); }
   .progress-track { width: 100%; height: 5px; background-color: var(--surface-2); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; background-color: #ffffff; border-radius: 999px; width: 0%; transition: width 0.8s var(--spring); }
+  .progress-fill { height: 100%; background-color: #ffffff; border-radius: 999px; width: 0%; transition: width 0.7s var(--spring); }
 
+  /* Lag-Free Smooth Accordions */
   .acc-stack { display: flex; flex-direction: column; gap: 8px; }
-  .acc-card { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: border-color 0.22s ease, background-color 0.22s ease; }
+  .acc-card {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    contain: content;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
   .acc-card.open { background-color: #161618; border-color: var(--border-strong); }
   .acc-trigger { width: 100%; background: transparent; border: none; color: #ffffff; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: inherit; text-align: left; cursor: pointer; }
   .acc-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -756,7 +727,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: background-color 0.22s ease;
+    transition: background-color 0.2s ease;
   }
 
   .acc-card.open .acc-symbol { background-color: #ffffff; }
@@ -767,12 +738,19 @@
   .status-chip { font-size: 10px; padding: 3px 8px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.1); color: #e5e5ea; }
   .status-chip.high { background-color: #ffffff; color: #000000; }
   .status-chip.focus { background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: #a1a1a6; }
-  .chevron { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--spring); }
+  .chevron { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--spring); }
   .acc-card.open .chevron { transform: rotate(180deg); stroke: #ffffff; }
-  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.34s var(--spring); }
-  .acc-card.open .acc-panel { grid-template-rows: 1fr; }
-  .acc-panel-inner { overflow: hidden; }
-  .acc-content { padding: 0 14px 14px 51px; font-size: 12px; line-height: 1.52; color: #b0b0b5; }
+
+  .acc-body {
+    display: none;
+    padding: 0 14px 14px 51px;
+    font-size: 12px;
+    line-height: 1.52;
+    color: #b0b0b5;
+    animation: macFadeUp 0.28s var(--spring) both;
+  }
+  .acc-card.open .acc-body { display: block; }
+
   .acc-bullets { margin-top: 7px; display: flex; flex-direction: column; gap: 5px; }
   .acc-bullet { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; color: #d1d1d6; }
   .acc-bullet::before { content: "—"; color: var(--text-tertiary); flex-shrink: 0; }
@@ -892,7 +870,7 @@
     <div class="control-group">
       <div class="control-label">
         <span class="state-icon-badge" id="leanStateBadge">
-          <svg id="leanStateSvg" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <svg id="leanStateSvg" viewBox="0 0 24 24"><path d="M5 9c0-2.5 3-4.5 7-4.5s7 2 7 4.5v5c0 2.5-3 4.5-7 4.5s-7-2-7-4.5V9Z"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         </span>
         <span data-i18n="leanLbl">Рельеф и отёчность</span>
       </div>
@@ -906,7 +884,7 @@
     <div class="control-group">
       <div class="control-label">
         <span class="state-icon-badge" id="hairStateBadge">
-          <svg id="hairStateSvg" viewBox="0 0 24 24"><path d="M5 14c3-2 11-2 14 0"/></svg>
+          <svg id="hairStateSvg" viewBox="0 0 24 24"><path d="M5 13c3-1.8 11-1.8 14 0" stroke-width="2.1"/></svg>
         </span>
         <span data-i18n="hairLbl">Брови и обрамление</span>
       </div>
@@ -945,11 +923,37 @@
         <span data-i18n="potLabel">Потенциал при проработке</span>
         <span id="potentialVal">6.7 / 10</span>
       </div>
+    </div>
 
-      <button type="button" class="hero-zoom-trigger" onclick="openInteractiveFlow()">
-        <span data-i18n="flowBtnLabel">Интерактивная схема тиров и связей</span>
-        <span class="hero-zoom-badge">+ ZOOM</span>
-      </button>
+    <!-- Dedicated Expressive Interactive Node Schema Block -->
+    <div class="flow-feature-card" onclick="openInteractiveFlow()">
+      <div class="flow-feature-top">
+        <div>
+          <div class="section-eyebrow" style="margin-bottom: 4px;">
+            <span class="dot"></span>
+            <span data-i18n="flowBadge">интерактивный граф</span>
+          </div>
+          <div class="card-heading" style="margin-bottom: 0;" data-i18n="flowCardTitle">Схема тиров и связей</div>
+        </div>
+        <div class="flow-pill-btn">
+          <span>+ ZOOM</span>
+        </div>
+      </div>
+      <div class="card-sub" style="margin-bottom: 0;" data-i18n="flowCardDesc">
+        Открой схему, приближай 2 пальцами и перетаскивай факторы для симуляции тира.
+      </div>
+      <div class="flow-mini-diagram">
+        <svg viewBox="0 0 340 54" fill="none">
+          <rect x="4" y="13" width="76" height="28" rx="8" fill="#151517" stroke="rgba(255,255,255,0.28)"/>
+          <text x="42" y="30" fill="#ffffff" font-size="9" text-anchor="middle" font-family="sans-serif">0° + 90°</text>
+          <path d="M80 27 C102 27 108 27 130 27" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+          <rect x="130" y="10" width="84" height="34" rx="9" fill="#1c1c1e" stroke="#ffffff" stroke-width="1.2"/>
+          <text x="172" y="30" fill="#ffffff" font-size="9.5" text-anchor="middle" font-family="sans-serif">charlotteknows</text>
+          <path d="M214 27 C236 27 242 27 264 27" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+          <rect x="264" y="13" width="72" height="28" rx="8" fill="#ffffff"/>
+          <text x="300" y="30" fill="#000000" font-size="9" text-anchor="middle" font-family="sans-serif">TIER • ZOOM</text>
+        </svg>
+      </div>
     </div>
 
     <div class="overlay-toggle-card">
@@ -984,76 +988,25 @@
       <div id="metricsContainer"></div>
     </div>
 
+    <!-- Clean Tier Reference Table (No Zoom) -->
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
-        <span data-i18n="schemaBadge">схемы и эталоны</span>
+        <span data-i18n="schemaBadge">шкала уровней</span>
       </div>
-      <div class="card-heading" data-i18n="schemaTitle">Антропометрические схемы</div>
-      <div class="card-sub" data-i18n="schemaSub">Нажми на схему или таблицу, чтобы приблизить и рассмотреть детали.</div>
-
-      <div class="schema-grid">
-        <div class="schema-card" onclick="openZoomModal('schemaFront')">
-          <div class="schema-preview" id="schemaFrontThumb">
-            <svg viewBox="0 0 180 120" fill="none" stroke="#ffffff" stroke-width="1.2">
-              <rect x="8" y="8" width="164" height="104" rx="10" stroke="rgba(255,255,255,0.22)"/>
-              <ellipse cx="90" cy="60" rx="34" ry="44" stroke="rgba(255,255,255,0.85)"/>
-              <line x1="90" y1="12" x2="90" y2="108" stroke-dasharray="3 3" stroke="rgba(255,255,255,0.5)"/>
-              <line x1="42" y1="32" x2="138" y2="32" stroke-dasharray="2 2" stroke="rgba(255,255,255,0.4)"/>
-              <line x1="42" y1="54" x2="138" y2="54" stroke="rgba(255,255,255,0.75)"/>
-              <line x1="42" y1="78" x2="138" y2="78" stroke-dasharray="2 2" stroke="rgba(255,255,255,0.4)"/>
-              <line x1="65" y1="49" x2="82" y2="46" stroke="#ffffff" stroke-width="1.6"/>
-              <line x1="98" y1="46" x2="115" y2="49" stroke="#ffffff" stroke-width="1.6"/>
-              <text x="16" y="25" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">fWHR 1.90</text>
-              <text x="16" y="48" fill="#ffffff" stroke="none" font-size="7" font-family="sans-serif">CT +2.5°</text>
-              <text x="132" y="25" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">1/3</text>
-              <text x="132" y="67" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">1/3</text>
-              <text x="132" y="92" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">1/3</text>
-            </svg>
-          </div>
-          <div class="schema-meta">
-            <span class="schema-name" data-i18n="sch1Name">Схема анфаса и третей</span>
-            <span class="zoom-badge">+ ZOOM</span>
-          </div>
-        </div>
-
-        <div class="schema-card" onclick="openZoomModal('schemaSide')">
-          <div class="schema-preview" id="schemaSideThumb">
-            <svg viewBox="0 0 180 120" fill="none" stroke="#ffffff" stroke-width="1.2">
-              <rect x="8" y="8" width="164" height="104" rx="10" stroke="rgba(255,255,255,0.22)"/>
-              <path d="M72 20 C98 20 112 34 112 50 L122 64 L111 70 L113 84 C112 96 102 102 86 102 L66 102" stroke="rgba(255,255,255,0.85)"/>
-              <polyline points="68,48 68,84 106,100" stroke="#ffffff" stroke-width="1.6"/>
-              <path d="M68 74 A12 12 0 0 0 79 88" stroke="#ffffff"/>
-              <line x1="122" y1="64" x2="108" y2="100" stroke-dasharray="3 3" stroke="rgba(255,255,255,0.6)"/>
-              <text x="16" y="25" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">GONIAL 119°</text>
-              <text x="124" y="86" fill="#ffffff" stroke="none" font-size="7" font-family="sans-serif">E-LINE</text>
-            </svg>
-          </div>
-          <div class="schema-meta">
-            <span class="schema-name" data-i18n="sch2Name">Угол челюсти и E-Line</span>
-            <span class="zoom-badge">+ ZOOM</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="schema-card" onclick="openZoomModal('schemaTable')" style="padding: 10px;">
-        <div class="bw-table-wrap" id="tierTableContainer">
-          <table class="bw-table">
-            <thead>
-              <tr>
-                <th data-i18n="tblTier">Тир</th>
-                <th data-i18n="tblScore">Балл</th>
-                <th data-i18n="tblShare">Доля</th>
-                <th data-i18n="tblDesc">Характеристика</th>
-              </tr>
-            </thead>
-            <tbody id="tierTableBody"></tbody>
-          </table>
-        </div>
-        <div class="schema-meta" style="margin-top: 6px;">
-          <span class="schema-name" data-i18n="sch3Name">Таблица тиров и индексов charlotteknows</span>
-          <span class="zoom-badge">+ ZOOM</span>
-        </div>
+      <div class="card-heading" data-i18n="sch3Name">Таблица тиров charlotteknows</div>
+      <div class="bw-table-wrap" style="margin-top: 10px;">
+        <table class="bw-table">
+          <thead>
+            <tr>
+              <th data-i18n="tblTier">Тир</th>
+              <th data-i18n="tblScore">Балл</th>
+              <th data-i18n="tblShare">Доля</th>
+              <th data-i18n="tblDesc">Характеристика</th>
+            </tr>
+          </thead>
+          <tbody id="tierTableBody"></tbody>
+        </table>
       </div>
     </div>
 
@@ -1086,19 +1039,17 @@
   </div>
 </div>
 
-<!-- Fullscreen Zoom Modal for Diagrams, Tables & Interactive Node Graph -->
+<!-- Fullscreen GPU Interactive Node Graph Modal -->
 <div class="zoom-modal" id="zoomModal">
   <div class="zoom-top">
     <div class="zoom-title" id="zoomModalTitle">Схема</div>
     <div class="zoom-controls">
-      <button type="button" class="zoom-ctrl-btn" onclick="changeZoom(-0.25)">−</button>
-      <button type="button" class="zoom-ctrl-btn" onclick="changeZoom(0.25)">+</button>
+      <button type="button" class="zoom-ctrl-btn" onclick="changeZoom(-0.2)">−</button>
+      <button type="button" class="zoom-ctrl-btn" onclick="changeZoom(0.2)">+</button>
       <button type="button" class="zoom-ctrl-btn" onclick="closeZoomModal()">✕</button>
     </div>
   </div>
-  <div class="zoom-viewport" id="zoomViewport">
-    <div class="zoom-stage" id="zoomStage"></div>
-  </div>
+  <div class="zoom-viewport" id="zoomViewport"></div>
 </div>
 
 <script type="module">
@@ -1109,7 +1060,6 @@
   var lang = 'ru';
   var faceLandmarker = null;
   var showOverlay = true;
-  var currentZoom = 1;
 
   var photoState = {
     front: { img: null, pts: null, valid: false, metrics: null },
@@ -1120,19 +1070,19 @@
 
   var STATE_ICONS = {
     skin: {
-      low: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="#ffffff"/><circle cx="15" cy="13" r="1.2" fill="#ffffff"/><circle cx="10.5" cy="15.5" r="0.9" fill="#ffffff"/>',
+      low: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.1" fill="#ffffff"/><circle cx="15" cy="13" r="1.2" fill="#ffffff"/><circle cx="10.5" cy="15.5" r="0.9" fill="#ffffff"/>',
       mid: '<circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/>',
       high: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/>'
     },
     lean: {
-      low: '<path d="M5 10c0-3 3.5-5 7-5s7 2 7 5v4c0 3.5-3.5 5-7 5s-7-1.5-7-5v-4Z"/><path d="M8 14c1.5 1.5 6.5 1.5 8 0"/>',
-      mid: '<rect x="4" y="6" width="16" height="12" rx="4"/><line x1="8" y1="12" x2="16" y2="12"/>',
-      high: '<polygon points="12 3 20 8 17 19 7 19 4 8 12 3"/><polyline points="8 12 12 15 16 12"/>'
+      low: '<path d="M4 11c0-3.5 3.5-6 8-6s8 2.5 8 6v3c0 3.5-3.5 6-8 6s-8-2.5-8-6v-3Z"/><path d="M8 14.5c2 1.5 6 1.5 8 0"/>',
+      mid: '<path d="M5 9c0-2.5 3-4.5 7-4.5s7 2 7 4.5v5c0 2.5-3 4.5-7 4.5s-7-2-7-4.5V9Z"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      high: '<polygon points="12 3 19 8 16.5 19.5 7.5 19.5 5 8 12 3"/><polyline points="8.5 12 12 15 15.5 12"/>'
     },
     hair: {
-      low: '<path d="M6 14h3M15 14h3" stroke-dasharray="2 2"/>',
-      mid: '<path d="M5 14c3-2 11-2 14 0"/>',
-      high: '<path d="M4 14c3.5-3 12.5-3 16 0" stroke-width="2.5"/><path d="M6 11c3-2 9-2 12 0"/>'
+      low: '<path d="M5 13h3.5M15.5 13H19" stroke-dasharray="2 2"/>',
+      mid: '<path d="M5 13c3-1.8 11-1.8 14 0" stroke-width="2.1"/>',
+      high: '<path d="M4 13.5c3.5-2.8 12.5-2.8 16 0" stroke-width="2.6"/><path d="M6 10.5c3-1.8 9-1.8 12 0" stroke-width="1.5"/>'
     }
   };
   var ICONS = {
@@ -1141,12 +1091,12 @@
     midface: '<rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/>',
     sym: '<line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 7 4 12 8 17"/><polyline points="16 7 20 12 16 17"/>',
     profile: '<path d="M10 4c4.5 0 7 3 7 6.5l2 2.2-2 1.3v2.5c0 2-1.5 3.5-4.5 3.5H9"/><line x1="9" y1="4" x2="9" y2="20"/>',
-    lean: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    lean: '<polygon points="12 3 19 8 16.5 19.5 7.5 19.5 5 8 12 3"/><polyline points="8.5 12 12 15 15.5 12"/>',
     bag: '<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
-    food: '<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    food: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
     pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>',
     habit: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>',
-    adjust: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+    adjust: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
     chevron: '<polyline points="6 9 12 15 18 9"/>'
   };
 
@@ -1178,17 +1128,15 @@
       loading: "Loading anthropometric landmark engine...",
       analyzeBtn: "Calculate score & potential",
       potLabel: "Realistic potential ceiling",
-      flowBtnLabel: "Interactive tier & node schema",
+      flowBadge: "interactive graph",
+      flowCardTitle: "Tier & connection schema",
+      flowCardDesc: "Open the graph, pinch with 2 fingers to zoom, and drag factors to simulate tier shifts.",
       flowHint: "Pinch with 2 fingers to zoom • Drag blocks to reorder priority",
       overlayTitle: "Facial overlay & measurements",
       overlaySub: "Lines, ratios & angles mapped on photo",
       metricsBadge: "facial telemetry",
       metricsTitle: "Key ratios & angles",
-      schemaBadge: "diagrams & benchmarks",
-      schemaTitle: "Anthropometric schemas",
-      schemaSub: "Tap any diagram or table to zoom in with 2 fingers.",
-      sch1Name: "Front thirds & fWHR schema",
-      sch2Name: "Gonial angle & E-Line schema",
+      schemaBadge: "tier scale",
       sch3Name: "charlotteknows tier reference table",
       tblTier: "Tier",
       tblScore: "Score",
@@ -1236,18 +1184,16 @@
       loading: "Калибровка антропометрической модели...",
       analyzeBtn: "Рассчитать рейтинг и потенциал",
       potLabel: "Потенциал при проработке",
-      flowBtnLabel: "Интерактивная схема тиров и связей",
+      flowBadge: "интерактивный граф",
+      flowCardTitle: "Схема тиров и связей",
+      flowCardDesc: "Открой схему, приближай 2 пальцами и перетаскивай факторы для симуляции тира.",
       flowHint: "Приближай 2 пальцами • Перетаскивай блоки для смены приоритета",
       overlayTitle: "Разметка и замеры на фото",
       overlaySub: "Оси, пропорции и углы поверх лица",
       metricsBadge: "телеметрия лица",
       metricsTitle: "Ключевые индексы и углы",
-      schemaBadge: "схемы и эталоны",
-      schemaTitle: "Антропометрические схемы",
-      schemaSub: "Нажми на схему или таблицу, чтобы приблизить двумя пальцами.",
-      sch1Name: "Схема анфаса и третей",
-      sch2Name: "Угол челюсти и E-Line",
-      sch3Name: "Таблица тиров и индексов charlotteknows",
+      schemaBadge: "шкала уровней",
+      sch3Name: "Таблица тиров charlotteknows",
       tblTier: "Тир",
       tblScore: "Балл",
       tblShare: "Доля",
@@ -1313,10 +1259,11 @@
     var svgEl = document.getElementById(group + 'StateSvg');
     var badgeEl = document.getElementById(group + 'StateBadge');
     if (svgEl && STATE_ICONS[group] && STATE_ICONS[group][level]) {
+      badgeEl.classList.toggle('good', level === 'high');
       svgEl.innerHTML = STATE_ICONS[group][level];
-      badgeEl.classList.remove('icon-pop');
-      void badgeEl.offsetWidth;
-      badgeEl.classList.add('icon-pop');
+      svgEl.classList.remove('icon-morph');
+      void svgEl.getBBox();
+      svgEl.classList.add('icon-morph');
     }
   };
 
@@ -1355,101 +1302,60 @@
     });
   };
 
-  /* Pinch-to-Zoom for Static Schemas & Tables */
-  var staticZoom = {
-    scale: 1,
-    panX: 0,
-    panY: 0,
-    startDist: 0,
-    startScale: 1,
-    isPanning: false,
+  /* GPU-Accelerated Interactive Node Graph with Strict Viewport Bounds */
+  var flowState = {
+    scale: 0.62,
+    panX: 10,
+    panY: 20,
+    baseScore: 5.6,
+    nodes: [],
+    nodeEls: {},
+    activeNode: null,
     startX: 0,
-    startY: 0
+    startY: 0,
+    isPanning: false,
+    pinchStartDist: 0,
+    pinchStartScale: 0.62,
+    rafPending: false
   };
 
-  function applyStaticTransform() {
-    var stage = document.getElementById('zoomStage');
-    if (stage && !document.getElementById('nodeCanvasWrap')) {
-      stage.style.transform = 'translate(' + staticZoom.panX + 'px, ' + staticZoom.panY + 'px) scale(' + staticZoom.scale + ')';
+  function clampWorldBounds() {
+    var wrap = document.getElementById('nodeCanvasWrap');
+    if (!wrap) return;
+    var vw = wrap.clientWidth || 360;
+    var vh = wrap.clientHeight || 480;
+    var ww = 680 * flowState.scale;
+    var wh = 450 * flowState.scale;
+
+    if (ww <= vw) {
+      flowState.panX = Math.round((vw - ww) / 2);
+    } else {
+      var minX = vw - ww - 16;
+      var maxX = 16;
+      flowState.panX = Math.max(minX, Math.min(maxX, flowState.panX));
+    }
+
+    if (wh <= vh) {
+      flowState.panY = Math.round((vh - wh) / 2);
+    } else {
+      var minY = vh - wh - 16;
+      var maxY = 16;
+      flowState.panY = Math.max(minY, Math.min(maxY, flowState.panY));
     }
   }
 
-  (function initStaticPinch() {
-    var vp = document.getElementById('zoomViewport');
-    if (!vp) return;
-    vp.addEventListener('touchstart', function(e) {
-      if (document.getElementById('nodeCanvasWrap')) return;
-      if (e.touches.length === 2) {
-        staticZoom.isPanning = false;
-        staticZoom.startDist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        staticZoom.startScale = staticZoom.scale;
-      } else if (e.touches.length === 1) {
-        staticZoom.isPanning = true;
-        staticZoom.startX = e.touches[0].clientX - staticZoom.panX;
-        staticZoom.startY = e.touches[0].clientY - staticZoom.panY;
-      }
-    }, { passive: false });
-
-    vp.addEventListener('touchmove', function(e) {
-      if (document.getElementById('nodeCanvasWrap')) return;
-      e.preventDefault();
-      if (e.touches.length === 2 && staticZoom.startDist > 0) {
-        var distNow = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        staticZoom.scale = Math.max(0.8, Math.min(3.0, staticZoom.startScale * (distNow / staticZoom.startDist)));
-        applyStaticTransform();
-      } else if (e.touches.length === 1 && staticZoom.isPanning) {
-        staticZoom.panX = e.touches[0].clientX - staticZoom.startX;
-        staticZoom.panY = e.touches[0].clientY - staticZoom.startY;
-        applyStaticTransform();
-      }
-    }, { passive: false });
-
-    vp.addEventListener('touchend', function() {
-      staticZoom.isPanning = false;
-      staticZoom.startDist = 0;
-    });
-  })();
-
-  window.openZoomModal = function(targetId) {
-    triggerHaptic('light');
-    var modal = document.getElementById('zoomModal');
-    var stage = document.getElementById('zoomStage');
-    var titleEl = document.getElementById('zoomModalTitle');
-    stage.style.maxWidth = '390px';
-    stage.style.height = 'auto';
-    staticZoom.scale = 1.12;
-    staticZoom.panX = 0;
-    staticZoom.panY = 0;
-
-    if (targetId === 'schemaFront') {
-      titleEl.textContent = i18n[lang].sch1Name;
-      stage.innerHTML = document.getElementById('schemaFrontThumb').innerHTML;
-    } else if (targetId === 'schemaSide') {
-      titleEl.textContent = i18n[lang].sch2Name;
-      stage.innerHTML = document.getElementById('schemaSideThumb').innerHTML;
-    } else {
-      titleEl.textContent = i18n[lang].sch3Name;
-      stage.innerHTML = '<div class="bw-table-wrap">' + document.getElementById('tierTableContainer').innerHTML + '</div>';
+  function applyWorldTransform() {
+    clampWorldBounds();
+    var world = document.getElementById('nodeWorld');
+    if (world) {
+      world.style.transform = 'translate3d(' + flowState.panX + 'px, ' + flowState.panY + 'px, 0) scale(' + flowState.scale + ')';
     }
-    applyStaticTransform();
-    modal.style.display = 'flex';
-  };
+  }
 
   window.changeZoom = function(delta) {
     triggerHaptic('light');
-    if (document.getElementById('nodeCanvasWrap')) {
-      flowState.scale = Math.max(0.45, Math.min(2.4, Number((flowState.scale + delta).toFixed(2))));
-      applyWorldTransform();
-      return;
-    }
-    staticZoom.scale = Math.max(0.8, Math.min(3.0, Number((staticZoom.scale + delta).toFixed(2))));
-    applyStaticTransform();
+    flowState.scale = Math.max(0.45, Math.min(2.2, Number((flowState.scale + delta).toFixed(2))));
+    applyWorldTransform();
   };
 
   window.closeZoomModal = function() {
@@ -1457,67 +1363,47 @@
     document.getElementById('zoomModal').style.display = 'none';
   };
 
-  /* Interactive Node Graph with Unbreakable Wires & Priority Reordering */
-  var flowState = {
-    scale: 0.62,
-    panX: 10,
-    panY: 20,
-    baseScore: 5.6,
-    nodes: [],
-    activeNode: null,
-    startX: 0,
-    startY: 0,
-    isPanning: false,
-    pinchStartDist: 0,
-    pinchStartScale: 0.62
-  };
-
   window.openInteractiveFlow = function() {
     triggerHaptic('medium');
     var modal = document.getElementById('zoomModal');
-    var stage = document.getElementById('zoomStage');
+    var vp = document.getElementById('zoomViewport');
     var titleEl = document.getElementById('zoomModalTitle');
     var isEn = lang === 'en';
 
     titleEl.textContent = isEn ? 'charlotteknows • interactive node graph' : 'charlotteknows • интерактивная схема';
-    stage.style.transform = 'none';
-    stage.style.maxWidth = '100%';
-    stage.style.height = '100%';
 
     var rawScore = parseFloat(document.getElementById('overallScore').textContent) || 5.6;
     flowState.baseScore = rawScore;
-    flowState.scale = Math.min(0.85, Math.max(0.52, (window.innerWidth - 32) / 680));
-    flowState.panX = 8;
-    flowState.panY = 20;
+    flowState.scale = Math.min(0.88, Math.max(0.50, (window.innerWidth - 36) / 680));
 
     var fm = photoState.front.metrics || { avgDeg: 1.5, fwhr: 1.88, symPercent: 92 };
     var sm = photoState.side.metrics || { gonialDeg: 121 };
 
     flowState.nodes = [
-      { id: 'in_front', col: 'in', x: 18, y: 35, tag: isEn ? 'INPUT 01' : 'ВХОД 01', title: isEn ? 'Front 0°' : 'Анфас 0°', val: 'CT ' + fm.avgDeg.toFixed(1) + '° • fWHR ' + fm.fwhr.toFixed(2) },
-      { id: 'in_side', col: 'in', x: 18, y: 155, tag: isEn ? 'INPUT 02' : 'ВХОД 02', title: isEn ? 'Profile 90°' : 'Профиль 90°', val: (isEn ? 'Gonial ' : 'Угол ') + sm.gonialDeg + '°' },
-      { id: 'in_soft', col: 'in', x: 18, y: 275, tag: isEn ? 'INPUT 03' : 'ВХОД 03', title: isEn ? 'Soft Tissue' : 'Мягкие ткани', val: (isEn ? 'Symmetry ' : 'Симм. ') + fm.symPercent + '%' },
+      { id: 'in_front', col: 'in', x: 18, y: 38, tag: isEn ? 'INPUT 01' : 'ВХОД 01', title: isEn ? 'Front 0°' : 'Анфас 0°', val: 'CT ' + fm.avgDeg.toFixed(1) + '° • fWHR ' + fm.fwhr.toFixed(2) },
+      { id: 'in_side', col: 'in', x: 18, y: 162, tag: isEn ? 'INPUT 02' : 'ВХОД 02', title: isEn ? 'Profile 90°' : 'Профиль 90°', val: (isEn ? 'Gonial ' : 'Угол ') + sm.gonialDeg + '°' },
+      { id: 'in_soft', col: 'in', x: 18, y: 286, tag: isEn ? 'INPUT 03' : 'ВХОД 03', title: isEn ? 'Soft Tissue' : 'Мягкие ткани', val: (isEn ? 'Symmetry ' : 'Симм. ') + fm.symPercent + '%' },
 
-      { id: 'core', col: 'core', x: 250, y: 155, tag: 'ENGINE', title: 'charlotteknows', val: (isEn ? 'Base: ' : 'База: ') + rawScore.toFixed(1) + ' / 10' },
+      { id: 'core', col: 'core', x: 256, y: 162, tag: 'ENGINE', title: 'charlotteknows', val: (isEn ? 'Base: ' : 'База: ') + rawScore.toFixed(1) + ' / 10' },
 
-      { id: 'mod_lean', col: 'mod', x: 485, y: 25, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Leanness & De-bloat' : 'Сухость и рельеф', gain: 0.65, val: '+0.65 max' },
-      { id: 'mod_skin', col: 'mod', x: 485, y: 135, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Skin Clarity' : 'Чистота кожи', gain: 0.45, val: '+0.45 max' },
-      { id: 'mod_brow', col: 'mod', x: 485, y: 245, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Brows & Framing' : 'Брови и контур', gain: 0.35, val: '+0.35 max' },
+      { id: 'mod_lean', col: 'mod', x: 498, y: 24, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Leanness & De-bloat' : 'Сухость и рельеф', gain: 0.65, val: '+0.65 max' },
+      { id: 'mod_skin', col: 'mod', x: 498, y: 136, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Skin Clarity' : 'Чистота кожи', gain: 0.45, val: '+0.45 max' },
+      { id: 'mod_brow', col: 'mod', x: 498, y: 248, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Brows & Framing' : 'Брови и контур', gain: 0.35, val: '+0.35 max' },
 
-      { id: 'out_tier', col: 'out', x: 485, y: 358, tag: isEn ? 'SIMULATED TIER' : 'ПРОГНОЗ В СХЕМЕ', title: 'MTN → HTN', val: '', highlight: true }
+      { id: 'out_tier', col: 'out', x: 498, y: 366, tag: isEn ? 'SIMULATED TIER' : 'ПРОГНОЗ В СХЕМЕ', title: 'MTN → HTN', val: '', highlight: true }
     ];
 
-    stage.innerHTML =
-      '<div style="font-size:11px;color:#98989d;text-align:center;margin-bottom:8px;">' + i18n[lang].flowHint + '</div>' +
+    vp.innerHTML =
+      '<div style="font-size:11px;color:#98989d;text-align:center;margin-bottom:8px;flex-shrink:0;">' + i18n[lang].flowHint + '</div>' +
       '<div class="node-canvas-wrap" id="nodeCanvasWrap">' +
         '<div class="node-world" id="nodeWorld">' +
-          '<svg class="node-wires" id="nodeWires" viewBox="0 0 680 440"></svg>' +
+          '<svg class="node-wires" id="nodeWires" viewBox="0 0 680 450"></svg>' +
         '</div>' +
       '</div>';
 
+    modal.style.display = 'flex';
     renderFlowNodes();
     bindFlowGestures();
-    modal.style.display = 'flex';
   };
 
   function getTierFromScore(sc) {
@@ -1540,10 +1426,10 @@
       var w = weights[idx] || 0.45;
       var eff = Number((m.gain * w).toFixed(2));
       totalBonus += eff;
-      var el = document.getElementById('node_' + m.id);
+      var el = flowState.nodeEls[m.id];
       if (el) {
-        el.querySelector('.flow-node-top span:first-child').textContent = '#' + (idx + 1) + (lang === 'en' ? ' PRIORITY' : ' ПРИОРИТЕТ');
-        el.querySelector('.flow-node-val').textContent = '+' + eff.toFixed(2) + (lang === 'en' ? ' pts impact' : ' б. вклад');
+        el.firstChild.firstChild.textContent = '#' + (idx + 1) + (lang === 'en' ? ' PRIORITY' : ' ПРИОРИТЕТ');
+        el.lastChild.textContent = '+' + eff.toFixed(2) + (lang === 'en' ? ' pts impact' : ' б. вклад');
       }
     });
 
@@ -1553,29 +1439,30 @@
     if (outNode) {
       outNode.title = simTier + ' • ' + simScore.toFixed(1) + ' / 10';
       outNode.val = (lang === 'en' ? 'Simulated (+' : 'Симуляция (+') + totalBonus.toFixed(2) + ')';
-      var outEl = document.getElementById('node_out_tier');
+      var outEl = flowState.nodeEls['out_tier'];
       if (outEl) {
-        outEl.querySelector('.flow-node-title').textContent = outNode.title;
-        outEl.querySelector('.flow-node-val').textContent = outNode.val;
+        outEl.children[1].textContent = outNode.title;
+        outEl.children[2].textContent = outNode.val;
       }
     }
   }
 
   function renderFlowNodes() {
     var world = document.getElementById('nodeWorld');
+    flowState.nodeEls = {};
     world.querySelectorAll('.flow-node').forEach(function(el) { el.remove(); });
 
     flowState.nodes.forEach(function(n) {
       var div = document.createElement('div');
       div.className = 'flow-node' + (n.highlight ? ' highlight-node' : '');
       div.id = 'node_' + n.id;
-      div.style.left = n.x + 'px';
-      div.style.top = n.y + 'px';
+      div.style.transform = 'translate3d(' + n.x + 'px, ' + n.y + 'px, 0)';
       div.innerHTML =
         '<div class="flow-node-top"><span>' + n.tag + '</span><span>⋮⋮</span></div>' +
         '<div class="flow-node-title">' + n.title + '</div>' +
         '<div class="flow-node-val">' + n.val + '</div>';
       world.appendChild(div);
+      flowState.nodeEls[n.id] = div;
     });
 
     recalcSimulatedOutcome();
@@ -1625,83 +1512,101 @@
     svg.innerHTML = paths.join('');
   }
 
-  function applyWorldTransform() {
-    var world = document.getElementById('nodeWorld');
-    if (world) {
-      world.style.transform = 'translate(' + flowState.panX + 'px, ' + flowState.panY + 'px) scale(' + flowState.scale + ')';
-    }
+  function scheduleFlowFrame() {
+    if (flowState.rafPending) return;
+    flowState.rafPending = true;
+    requestAnimationFrame(function() {
+      flowState.rafPending = false;
+      if (flowState.activeNode) {
+        var n = flowState.activeNode;
+        var el = flowState.nodeEls[n.id];
+        if (el) el.style.transform = 'translate3d(' + n.x + 'px, ' + n.y + 'px, 0)';
+        updateFlowWires();
+        recalcSimulatedOutcome();
+      } else {
+        applyWorldTransform();
+      }
+    });
   }
 
   function bindFlowGestures() {
     var wrap = document.getElementById('nodeCanvasWrap');
     if (!wrap) return;
+    var pointers = new Map();
 
-    wrap.addEventListener('touchstart', function(e) {
-      if (e.touches.length === 2) {
+    wrap.addEventListener('pointerdown', function(e) {
+      wrap.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 2) {
         flowState.activeNode = null;
         flowState.isPanning = false;
-        flowState.pinchStartDist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
+        var pts = Array.from(pointers.values());
+        flowState.pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         flowState.pinchStartScale = flowState.scale;
         return;
       }
-      var t = e.touches[0];
-      var nodeEl = t.target.closest('.flow-node');
+
+      var nodeEl = e.target.closest('.flow-node');
       if (nodeEl) {
         var id = nodeEl.id.replace('node_', '');
         flowState.activeNode = flowState.nodes.find(function(n) { return n.id === id; });
-        flowState.startX = t.clientX / flowState.scale - flowState.activeNode.x;
-        flowState.startY = t.clientY / flowState.scale - flowState.activeNode.y;
+        flowState.startX = e.clientX / flowState.scale - flowState.activeNode.x;
+        flowState.startY = e.clientY / flowState.scale - flowState.activeNode.y;
         nodeEl.classList.add('dragging');
         triggerHaptic('light');
       } else {
         flowState.isPanning = true;
-        flowState.startX = t.clientX - flowState.panX;
-        flowState.startY = t.clientY - flowState.panY;
+        flowState.startX = e.clientX - flowState.panX;
+        flowState.startY = e.clientY - flowState.panY;
       }
-    }, { passive: false });
+    });
 
-    wrap.addEventListener('touchmove', function(e) {
-      e.preventDefault();
-      if (e.touches.length === 2 && flowState.pinchStartDist > 0) {
-        var distNow = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        var ratio = distNow / flowState.pinchStartDist;
-        flowState.scale = Math.max(0.45, Math.min(2.4, flowState.pinchStartScale * ratio));
-        applyWorldTransform();
+    wrap.addEventListener('pointermove', function(e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 2 && flowState.pinchStartDist > 0) {
+        var pts = Array.from(pointers.values());
+        var distNow = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        flowState.scale = Math.max(0.45, Math.min(2.2, flowState.pinchStartScale * (distNow / flowState.pinchStartDist)));
+        scheduleFlowFrame();
         return;
       }
-      var t = e.touches[0];
-      if (flowState.activeNode) {
-        flowState.activeNode.x = Math.max(4, Math.min(515, t.clientX / flowState.scale - flowState.startX));
-        flowState.activeNode.y = Math.max(4, Math.min(375, t.clientY / flowState.scale - flowState.startY));
-        var el = document.getElementById('node_' + flowState.activeNode.id);
-        if (el) {
-          el.style.left = flowState.activeNode.x + 'px';
-          el.style.top = flowState.activeNode.y + 'px';
-        }
-        updateFlowWires();
-        recalcSimulatedOutcome();
-      } else if (flowState.isPanning) {
-        flowState.panX = t.clientX - flowState.startX;
-        flowState.panY = t.clientY - flowState.startY;
-        applyWorldTransform();
-      }
-    }, { passive: false });
 
-    wrap.addEventListener('touchend', function() {
       if (flowState.activeNode) {
-        var el = document.getElementById('node_' + flowState.activeNode.id);
+        flowState.activeNode.x = Math.max(10, Math.min(512, Math.round(e.clientX / flowState.scale - flowState.startX)));
+        flowState.activeNode.y = Math.max(10, Math.min(380, Math.round(e.clientY / flowState.scale - flowState.startY)));
+        scheduleFlowFrame();
+      } else if (flowState.isPanning) {
+        flowState.panX = e.clientX - flowState.startX;
+        flowState.panY = e.clientY - flowState.startY;
+        scheduleFlowFrame();
+      }
+    });
+
+    function releasePointer(e) {
+      pointers.delete(e.pointerId);
+      if (flowState.activeNode) {
+        var el = flowState.nodeEls[flowState.activeNode.id];
         if (el) el.classList.remove('dragging');
         flowState.activeNode = null;
       }
-      flowState.isPanning = false;
-      flowState.pinchStartDist = 0;
-    });
+      if (pointers.size === 0) {
+        flowState.isPanning = false;
+        flowState.pinchStartDist = 0;
+      }
+    }
+
+    wrap.addEventListener('pointerup', releasePointer);
+    wrap.addEventListener('pointercancel', releasePointer);
+
+    wrap.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      var delta = e.deltaY < 0 ? 0.12 : -0.12;
+      flowState.scale = Math.max(0.45, Math.min(2.2, Number((flowState.scale + delta).toFixed(2))));
+      scheduleFlowFrame();
+    }, { passive: false });
   }
 
   async function initModel() {
@@ -2175,15 +2080,9 @@
       trigger.appendChild(left);
       trigger.appendChild(right);
 
-      var panel = document.createElement('div');
-      panel.className = 'acc-panel';
-
-      var inner = document.createElement('div');
-      inner.className = 'acc-panel-inner';
-
-      var content = document.createElement('div');
-      content.className = 'acc-content';
-      content.textContent = data.text;
+      var body = document.createElement('div');
+      body.className = 'acc-body';
+      body.textContent = data.text;
 
       if (data.bullets && data.bullets.length > 0) {
         var bWrap = document.createElement('div');
@@ -2194,14 +2093,11 @@
           bLine.textContent = bText;
           bWrap.appendChild(bLine);
         });
-        content.appendChild(bWrap);
+        body.appendChild(bWrap);
       }
 
-      inner.appendChild(content);
-      panel.appendChild(inner);
-
       card.appendChild(trigger);
-      card.appendChild(panel);
+      card.appendChild(body);
       container.appendChild(card);
     });
   }
@@ -2285,50 +2181,57 @@
 
     document.querySelectorAll('#tierScale .tier-cell').forEach(function(cell) {
       cell.classList.toggle('current', cell.getAttribute('data-tier') === tierKey);
-});
-renderTierReferenceTable(tierKey, isEn);
-var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
-var fwhrStr = fm.fwhr.toFixed(2);
-var symStr = fm.symPercent + '%';
-var jawStr = sm.gonialDeg + '°';
-var thirdsPct = Math.round(fm.thirdsBalance * 100) + '%';
-renderTelemetry([
-{ icon: ICONS.eye, name: isEn ? 'Canthal Tilt & Orbitals' : 'Наклон кантуса и глазница', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', score: eyeScore },
-{ icon: ICONS.jaw, name: isEn ? 'Gonial Angle & Mandible' : 'Гониальный угол и челюсть', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', score: jawScore },
-{ icon: ICONS.midface, name: isEn ? 'Midface Compactness (fWHR)' : 'Компактность средней трети (fWHR)', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', score: midfaceScore },
-{ icon: ICONS.profile, name: isEn ? 'Facial Thirds Balance' : 'Пропорции третей лица', val: thirdsPct + ' • ' + thirdsScore.toFixed(1) + '/10', score: thirdsScore },
-{ icon: ICONS.sym, name: isEn ? 'Craniofacial Symmetry' : 'Краниофациальная симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', score: symScore },
-{ icon: ICONS.lean, name: isEn ? 'Soft Tissue & Leanness' : 'Сухость и рельеф тканей', val: softScores.lean.toFixed(1) + '/10', score: softScores.lean }
-]);
-var getChipCls = function(s) { return s >= 6.8 ? 'high' : (s >= 5.2 ? '' : 'focus'); };
-var getChipTxt = function(s) {
-if (s >= 6.8) return isEn ? 'Strong' : 'Сильная зона';
-if (s >= 5.2) return isEn ? 'Balanced' : 'Норма';
-return isEn ? 'Growth Zone' : 'Точка роста';
-};
-var isCompactMidface = fm.fwhr >= 1.85;
-var isGoodTilt = fm.avgDeg >= 1.8;
-var isSharpJaw = sm.gonialDeg <= 124;
-renderAccordions('zonesContainer', [
-{
-open: true,
-icon: ICONS.eye,
-title: isEn ? 'Upper Third & Eye Area' : 'Верхняя треть и зона глаз',
-chip: getChipTxt(eyeScore),
-chipCls: getChipCls(eyeScore),
-text: isEn
-? 'Measured canthal tilt is ' + tiltStr + '. ' + (isGoodTilt ? 'Positive lateral tilt creates a sharp, alert eye frame. Keep brow density clean and avoid over-plucking the medial tail.' : 'Neutral or slightly negative tilt softens upper-third intensity. Focus on increasing brow thickness and reducing periorbital fluid retention.')
-: 'Замеренный наклон кантуса: ' + tiltStr + '. ' + (isGoodTilt ? 'Положительный наклон формирует собранный, выразительный взгляд. Сохраняй густоту и прямую линию бровей.' : 'Нейтральный или отрицательный наклон делает взгляд мягче. Уплотнение бровей и снятие утренних отёков вокруг глаз заметно усилят зону.')
-},
-{
-open: false,
-icon: ICONS.midface,
-title: isEn ? 'Midface & Zygomatic Width' : 'Средняя треть и скулы',
-chip: getChipTxt(midfaceScore),
-chipCls: getChipCls(midfaceScore),
-text: isEn
-? 'Your fWHR index is ' + fwhrStr + ' (compact benchmark ~1.88–1.95). ' + (isCompactMidface ? 'Strong horizontal cheekbone width gives solid midface balance. Lowering puffiness will sharpen malar highlights.' : 'Midface appears slightly elongated relative to bizygomatic width. Side volume in your haircut and leaner cheeks will visually widen the midface.')
-: 'Индекс ширины к высоте средней трети (fWHR): ' + fwhrStr + ' (эталон ~1.88–1.95). ' + (isCompactMidface ? 'Хорошая ширина скуловой дуги формирует компактный центр лица. Снижение отёчности подчеркнёт рельеф скул.' : 'Средняя треть слегка вытянута по вертикали. Объём по бокам в стрижке и сушка щёк визуально сбалансируют ширину лица.')
+    });
+
+    renderTierReferenceTable(tierKey, isEn);
+
+    var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
+    var fwhrStr = fm.fwhr.toFixed(2);
+    var symStr = fm.symPercent + '%';
+    var jawStr = sm.gonialDeg + '°';
+    var thirdsPct = Math.round(fm.thirdsBalance * 100) + '%';
+
+    renderTelemetry([
+      { icon: ICONS.eye, name: isEn ? 'Canthal Tilt & Orbitals' : 'Наклон кантуса и глазница', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', score: eyeScore },
+      { icon: ICONS.jaw, name: isEn ? 'Gonial Angle & Mandible' : 'Гониальный угол и челюсть', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', score: jawScore },
+      { icon: ICONS.midface, name: isEn ? 'Midface Compactness (fWHR)' : 'Компактность средней трети (fWHR)', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', score: midfaceScore },
+      { icon: ICONS.profile, name: isEn ? 'Facial Thirds Balance' : 'Пропорции третей лица', val: thirdsPct + ' • ' + thirdsScore.toFixed(1) + '/10', score: thirdsScore },
+      { icon: ICONS.sym, name: isEn ? 'Craniofacial Symmetry' : 'Краниофациальная симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', score: symScore },
+      { icon: ICONS.lean, name: isEn ? 'Soft Tissue & Leanness' : 'Сухость и рельеф тканей', val: softScores.lean.toFixed(1) + '/10', score: softScores.lean }
+    ]);
+
+    var getChipCls = function(s) { return s >= 6.8 ? 'high' : (s >= 5.2 ? '' : 'focus'); };
+    var getChipTxt = function(s) {
+      if (s >= 6.8) return isEn ? 'Strong' : 'Сильная зона';
+      if (s >= 5.2) return isEn ? 'Balanced' : 'Норма';
+      return isEn ? 'Growth Zone' : 'Точка роста';
+    };
+
+    var isCompactMidface = fm.fwhr >= 1.85;
+    var isGoodTilt = fm.avgDeg >= 1.8;
+    var isSharpJaw = sm.gonialDeg <= 124;
+
+    renderAccordions('zonesContainer', [
+      {
+        open: true,
+        icon: ICONS.eye,
+        title: isEn ? 'Upper Third & Eye Area' : 'Верхняя треть и зона глаз',
+        chip: getChipTxt(eyeScore),
+        chipCls: getChipCls(eyeScore),
+        text: isEn
+          ? 'Measured canthal tilt is ' + tiltStr + '. ' + (isGoodTilt ? 'Positive lateral tilt creates a sharp, alert eye frame. Keep brow density clean and avoid over-plucking the medial tail.' : 'Neutral or slightly negative tilt softens upper-third intensity. Focus on increasing brow thickness and reducing periorbital fluid retention.')
+          : 'Замеренный наклон кантуса: ' + tiltStr + '. ' + (isGoodTilt ? 'Положительный наклон формирует собранный, выразительный взгляд. Сохраняй густоту и прямую линию бровей.' : 'Нейтральный или отрицательный наклон делает взгляд мягче. Уплотнение бровей и снятие утренних отёков вокруг глаз заметно усилят зону.')
+      },
+      {
+        open: false,
+        icon: ICONS.midface,
+        title: isEn ? 'Midface & Zygomatic Width' : 'Средняя треть и скулы',
+        chip: getChipTxt(midfaceScore),
+        chipCls: getChipCls(midfaceScore),
+        text: isEn
+          ? 'Your fWHR index is ' + fwhrStr + ' (compact benchmark ~1.88–1.95). ' + (isCompactMidface ? 'Strong horizontal cheekbone width gives solid midface balance. Lowering puffiness will sharpen malar highlights.' : 'Midface appears slightly elongated relative to bizygomatic width. Side volume in your haircut and leaner cheeks will visually widen the midface.')
+          : 'Индекс ширины к высоте средней трети (fWHR): ' + fwhrStr + ' (эталон ~1.88–1.95). ' + (isCompactMidface ? 'Хорошая ширина скуловой ду
+ги формирует компактный центр лица. Снижение отёчности подчеркнёт рельеф скул.' : 'Средняя треть слегка вытянута по вертикали. Объём по бокам в стрижке и сушка щёк визуально сбалансируют ширину лица.')
 },
 {
 open: false,
@@ -2560,7 +2463,7 @@ lines.push('', (isEn ? '--- ZONE BREAKDOWN ---' : '--- РАЗБОР ПО ЗОН�
 document.querySelectorAll('#zonesContainer .acc-card').forEach(function(card) {
 var title = card.querySelector('.acc-label').textContent;
 var chip = card.querySelector('.status-chip').textContent;
-var desc = card.querySelector('.acc-content').firstChild.textContent.trim();
+var desc = card.querySelector('.acc-body').firstChild.textContent.trim();
 lines.push('[' + title + ' — ' + chip + ']', desc, '');
 });
 lines.push((isEn ? '--- PERSONAL PROTOCOL ---' : '--- ПЛАН УЛУЧШЕНИЙ ---'));
@@ -2604,4 +2507,3 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 };</script>
 </body>
 </html>
-
