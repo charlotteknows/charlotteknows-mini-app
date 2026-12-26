@@ -2198,23 +2198,29 @@
       : Math.max(2.8, 7.4 - (fm.eyeAspect - 0.30) * 28);
     var eyeScore = clampScore(tiltSub * 0.62 + compactSub * 0.38);
 
-    /* 2. Lower Third = True Gonial Angle + Bigonial Width + Chin/Philtrum */
-    var gonialDiff = Math.abs(sm.gonialDeg - 119.0);
-    var gonialSub = gonialDiff <= 4.0
-      ? 8.7 - gonialDiff * 0.35
-      : 7.3 - (gonialDiff - 4.0) * 0.45;
-    var jawWidthSub = fm.jawRatio >= 0.78
-      ? Math.min(9.2, 6.6 + (fm.jawRatio - 0.78) * 18)
-      : Math.max(3.0, 6.6 - (0.78 - fm.jawRatio) * 24);
+    /* 2. Lower Third = True Gonial Angle (115-122° ideal) + Bigonial Width + Chin/Philtrum */
+    var gonialDiff = sm.gonialDeg < 115
+      ? (115 - sm.gonialDeg)
+      : (sm.gonialDeg > 122 ? (sm.gonialDeg - 122) : 0);
+    var gonialSub = gonialDiff <= 3.0
+      ? 9.0 - gonialDiff * 0.30
+      : 8.1 - (gonialDiff - 3.0) * 0.45;
+    var jawWidthSub = fm.jawRatio >= 0.77
+      ? Math.min(9.5, 6.8 + (fm.jawRatio - 0.77) * 20)
+      : Math.max(3.0, 6.8 - (0.77 - fm.jawRatio) * 24);
     var chinDiff = Math.abs(fm.chinPhiltrumRatio - 2.15);
-    var chinSub = Math.max(3.2, 8.4 - chinDiff * 4.2);
-    var jawScore = clampScore(gonialSub * 0.50 + jawWidthSub * 0.30 + chinSub * 0.20);
+    var chinSub = Math.max(3.2, 8.6 - chinDiff * 4.0);
+    var jawScore = clampScore(gonialSub * 0.48 + jawWidthSub * 0.32 + chinSub * 0.20);
 
-    /* 3. Midface Compactness (fWHR) */
-    var fwhrDiff = Math.abs(fm.fwhr - 1.88);
-    var midfaceScore = fwhrDiff <= 0.09
-      ? clampScore(8.8 - fwhrDiff * 11.0)
-      : clampScore(7.8 - (fwhrDiff - 0.09) * 15.5);
+    /* 3. Midface Compactness (fWHR 1.85 - 2.12 = wide cheekbones halo; <1.82 = long midface penalty) */
+    var midfaceScore = 8.5;
+    if (fm.fwhr >= 1.85 && fm.fwhr <= 2.12) {
+      midfaceScore = clampScore(8.6 + (fm.fwhr - 1.85) * 2.2);
+    } else if (fm.fwhr > 2.12) {
+      midfaceScore = clampScore(9.2 - (fm.fwhr - 2.12) * 10.0);
+    } else {
+      midfaceScore = clampScore(8.4 - (1.85 - fm.fwhr) * 17.5);
+    }
 
     /* 4. Craniofacial Symmetry */
     var symScore = fm.symPercent >= 94
