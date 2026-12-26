@@ -2247,10 +2247,9 @@
       ? 5.25 + Math.pow(delta, 1.15) * 1.32
       : 5.25 - Math.pow(Math.abs(delta), 1.15) * 1.30;
 
-    var haloBoost = 0;
-    if (eyeScore >= 6.8 && jawScore >= 6.8) haloBoost += 0.65;
-    if (midfaceScore >= 6.8 && symScore >= 7.0) haloBoost += 0.45;
-    if (eyeScore >= 7.5 && jawScore >= 7.5 && midfaceScore >= 7.2) haloBoost += 0.35;
+       var haloBoost = 0;
+    if (eyeScore >= 7.2 && jawScore >= 7.2) haloBoost += 0.35;
+    if (midfaceScore >= 7.2 && symScore >= 7.5) haloBoost += 0.25;
 
     var failoPenalty = 0;
     var weakCount = 0;
