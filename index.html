@@ -424,6 +424,34 @@
     justify-content: space-between;
   }
 
+  .hero-zoom-trigger {
+    margin-top: 10px;
+    width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.2s var(--spring), opacity 0.2s ease;
+  }
+
+  .hero-zoom-trigger:active { transform: scale(0.98); opacity: 0.9; }
+  .hero-zoom-badge {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 10.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
   .tier-scale {
     margin-top: 12px;
     display: grid;
@@ -494,7 +522,6 @@
   .ios-switch input:checked + .ios-slider { background-color: #ffffff; border-color: #ffffff; }
   .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background-color: #000000; }
 
-  /* Zoomable Diagrams & Tables Grid */
   .schema-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -540,14 +567,13 @@
   .schema-name { font-size: 11.5px; color: #ffffff; line-height: 1.25; }
   .zoom-badge {
     font-size: 9.5px;
-    color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.08);
-    padding: 3px 7px;
+    color: #000000;
+    background: #ffffff;
+    padding: 3px 8px;
     border-radius: 999px;
     flex-shrink: 0;
   }
 
-  /* Monochrome Reference Table */
   .bw-table-wrap {
     background-color: var(--surface-2);
     border: 1px solid var(--border);
@@ -581,12 +607,80 @@
   .bw-table tr:last-child td { border-bottom: none; }
   .bw-table tr.active-row td { background-color: #ffffff; color: #000000; }
 
-  /* Fullscreen Zoom Modal */
+  .node-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border-radius: 16px;
+  }
+
+  .node-world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 680px;
+    height: 440px;
+    transform-origin: 0 0;
+  }
+
+  .node-wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .flow-node {
+    position: absolute;
+    width: 158px;
+    background-color: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    padding: 9px 11px;
+    color: #ffffff;
+    cursor: grab;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .flow-node.dragging {
+    cursor: grabbing;
+    border-color: #ffffff;
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16);
+    z-index: 20;
+  }
+
+  .flow-node.highlight-node {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+  }
+
+  .flow-node-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.65;
+    margin-bottom: 3px;
+  }
+
+  .flow-node-title { font-size: 12px; line-height: 1.25; }
+  .flow-node-val { font-size: 10.5px; opacity: 0.78; margin-top: 2px; }
+
   .zoom-modal {
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(0, 0, 0, 0.94);
+    background: rgba(0, 0, 0, 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     display: none;
@@ -602,7 +696,7 @@
     border-bottom: 1px solid var(--border);
   }
 
-  .zoom-title { font-size: 14px; color: #ffffff; }
+  .zoom-title { font-size: 13.5px; color: #ffffff; }
 
   .zoom-controls {
     display: flex;
@@ -623,16 +717,17 @@
 
   .zoom-viewport {
     flex: 1;
-    overflow: auto;
+    overflow: hidden;
+    touch-action: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 12px 0;
   }
 
   .zoom-stage {
     transform-origin: center center;
-    transition: transform 0.2s var(--spring);
+    transition: transform 0.12s ease-out;
     width: 100%;
     max-width: 390px;
   }
@@ -850,6 +945,11 @@
         <span data-i18n="potLabel">Потенциал при проработке</span>
         <span id="potentialVal">6.7 / 10</span>
       </div>
+
+      <button type="button" class="hero-zoom-trigger" onclick="openInteractiveFlow()">
+        <span data-i18n="flowBtnLabel">Интерактивная схема тиров и связей</span>
+        <span class="hero-zoom-badge">+ ZOOM</span>
+      </button>
     </div>
 
     <div class="overlay-toggle-card">
@@ -986,7 +1086,7 @@
   </div>
 </div>
 
-<!-- Fullscreen Zoom Modal for Diagrams & Tables -->
+<!-- Fullscreen Zoom Modal for Diagrams, Tables & Interactive Node Graph -->
 <div class="zoom-modal" id="zoomModal">
   <div class="zoom-top">
     <div class="zoom-title" id="zoomModalTitle">Схема</div>
@@ -996,7 +1096,7 @@
       <button type="button" class="zoom-ctrl-btn" onclick="closeZoomModal()">✕</button>
     </div>
   </div>
-  <div class="zoom-viewport">
+  <div class="zoom-viewport" id="zoomViewport">
     <div class="zoom-stage" id="zoomStage"></div>
   </div>
 </div>
@@ -1078,13 +1178,15 @@
       loading: "Loading anthropometric landmark engine...",
       analyzeBtn: "Calculate score & potential",
       potLabel: "Realistic potential ceiling",
+      flowBtnLabel: "Interactive tier & node schema",
+      flowHint: "Pinch with 2 fingers to zoom • Drag blocks to reorder priority",
       overlayTitle: "Facial overlay & measurements",
       overlaySub: "Lines, ratios & angles mapped on photo",
       metricsBadge: "facial telemetry",
       metricsTitle: "Key ratios & angles",
       schemaBadge: "diagrams & benchmarks",
       schemaTitle: "Anthropometric schemas",
-      schemaSub: "Tap any diagram or table to zoom in and inspect details.",
+      schemaSub: "Tap any diagram or table to zoom in with 2 fingers.",
       sch1Name: "Front thirds & fWHR schema",
       sch2Name: "Gonial angle & E-Line schema",
       sch3Name: "charlotteknows tier reference table",
@@ -1134,13 +1236,15 @@
       loading: "Калибровка антропометрической модели...",
       analyzeBtn: "Рассчитать рейтинг и потенциал",
       potLabel: "Потенциал при проработке",
+      flowBtnLabel: "Интерактивная схема тиров и связей",
+      flowHint: "Приближай 2 пальцами • Перетаскивай блоки для смены приоритета",
       overlayTitle: "Разметка и замеры на фото",
       overlaySub: "Оси, пропорции и углы поверх лица",
       metricsBadge: "телеметрия лица",
       metricsTitle: "Ключевые индексы и углы",
       schemaBadge: "схемы и эталоны",
       schemaTitle: "Антропометрические схемы",
-      schemaSub: "Нажми на схему или таблицу, чтобы приблизить и рассмотреть детали.",
+      schemaSub: "Нажми на схему или таблицу, чтобы приблизить двумя пальцами.",
       sch1Name: "Схема анфаса и третей",
       sch2Name: "Угол челюсти и E-Line",
       sch3Name: "Таблица тиров и индексов charlotteknows",
@@ -1251,13 +1355,77 @@
     });
   };
 
+  /* Pinch-to-Zoom for Static Schemas & Tables */
+  var staticZoom = {
+    scale: 1,
+    panX: 0,
+    panY: 0,
+    startDist: 0,
+    startScale: 1,
+    isPanning: false,
+    startX: 0,
+    startY: 0
+  };
+
+  function applyStaticTransform() {
+    var stage = document.getElementById('zoomStage');
+    if (stage && !document.getElementById('nodeCanvasWrap')) {
+      stage.style.transform = 'translate(' + staticZoom.panX + 'px, ' + staticZoom.panY + 'px) scale(' + staticZoom.scale + ')';
+    }
+  }
+
+  (function initStaticPinch() {
+    var vp = document.getElementById('zoomViewport');
+    if (!vp) return;
+    vp.addEventListener('touchstart', function(e) {
+      if (document.getElementById('nodeCanvasWrap')) return;
+      if (e.touches.length === 2) {
+        staticZoom.isPanning = false;
+        staticZoom.startDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        staticZoom.startScale = staticZoom.scale;
+      } else if (e.touches.length === 1) {
+        staticZoom.isPanning = true;
+        staticZoom.startX = e.touches[0].clientX - staticZoom.panX;
+        staticZoom.startY = e.touches[0].clientY - staticZoom.panY;
+      }
+    }, { passive: false });
+
+    vp.addEventListener('touchmove', function(e) {
+      if (document.getElementById('nodeCanvasWrap')) return;
+      e.preventDefault();
+      if (e.touches.length === 2 && staticZoom.startDist > 0) {
+        var distNow = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        staticZoom.scale = Math.max(0.8, Math.min(3.0, staticZoom.startScale * (distNow / staticZoom.startDist)));
+        applyStaticTransform();
+      } else if (e.touches.length === 1 && staticZoom.isPanning) {
+        staticZoom.panX = e.touches[0].clientX - staticZoom.startX;
+        staticZoom.panY = e.touches[0].clientY - staticZoom.startY;
+        applyStaticTransform();
+      }
+    }, { passive: false });
+
+    vp.addEventListener('touchend', function() {
+      staticZoom.isPanning = false;
+      staticZoom.startDist = 0;
+    });
+  })();
+
   window.openZoomModal = function(targetId) {
     triggerHaptic('light');
     var modal = document.getElementById('zoomModal');
     var stage = document.getElementById('zoomStage');
     var titleEl = document.getElementById('zoomModalTitle');
-    currentZoom = 1.15;
-    stage.style.transform = 'scale(' + currentZoom + ')';
+    stage.style.maxWidth = '390px';
+    stage.style.height = 'auto';
+    staticZoom.scale = 1.12;
+    staticZoom.panX = 0;
+    staticZoom.panY = 0;
 
     if (targetId === 'schemaFront') {
       titleEl.textContent = i18n[lang].sch1Name;
@@ -1269,19 +1437,272 @@
       titleEl.textContent = i18n[lang].sch3Name;
       stage.innerHTML = '<div class="bw-table-wrap">' + document.getElementById('tierTableContainer').innerHTML + '</div>';
     }
+    applyStaticTransform();
     modal.style.display = 'flex';
   };
 
   window.changeZoom = function(delta) {
     triggerHaptic('light');
-    currentZoom = Math.max(0.8, Math.min(2.6, Number((currentZoom + delta).toFixed(2))));
-    document.getElementById('zoomStage').style.transform = 'scale(' + currentZoom + ')';
+    if (document.getElementById('nodeCanvasWrap')) {
+      flowState.scale = Math.max(0.45, Math.min(2.4, Number((flowState.scale + delta).toFixed(2))));
+      applyWorldTransform();
+      return;
+    }
+    staticZoom.scale = Math.max(0.8, Math.min(3.0, Number((staticZoom.scale + delta).toFixed(2))));
+    applyStaticTransform();
   };
 
   window.closeZoomModal = function() {
     triggerHaptic('light');
     document.getElementById('zoomModal').style.display = 'none';
   };
+
+  /* Interactive Node Graph with Unbreakable Wires & Priority Reordering */
+  var flowState = {
+    scale: 0.62,
+    panX: 10,
+    panY: 20,
+    baseScore: 5.6,
+    nodes: [],
+    activeNode: null,
+    startX: 0,
+    startY: 0,
+    isPanning: false,
+    pinchStartDist: 0,
+    pinchStartScale: 0.62
+  };
+
+  window.openInteractiveFlow = function() {
+    triggerHaptic('medium');
+    var modal = document.getElementById('zoomModal');
+    var stage = document.getElementById('zoomStage');
+    var titleEl = document.getElementById('zoomModalTitle');
+    var isEn = lang === 'en';
+
+    titleEl.textContent = isEn ? 'charlotteknows • interactive node graph' : 'charlotteknows • интерактивная схема';
+    stage.style.transform = 'none';
+    stage.style.maxWidth = '100%';
+    stage.style.height = '100%';
+
+    var rawScore = parseFloat(document.getElementById('overallScore').textContent) || 5.6;
+    flowState.baseScore = rawScore;
+    flowState.scale = Math.min(0.85, Math.max(0.52, (window.innerWidth - 32) / 680));
+    flowState.panX = 8;
+    flowState.panY = 20;
+
+    var fm = photoState.front.metrics || { avgDeg: 1.5, fwhr: 1.88, symPercent: 92 };
+    var sm = photoState.side.metrics || { gonialDeg: 121 };
+
+    flowState.nodes = [
+      { id: 'in_front', col: 'in', x: 18, y: 35, tag: isEn ? 'INPUT 01' : 'ВХОД 01', title: isEn ? 'Front 0°' : 'Анфас 0°', val: 'CT ' + fm.avgDeg.toFixed(1) + '° • fWHR ' + fm.fwhr.toFixed(2) },
+      { id: 'in_side', col: 'in', x: 18, y: 155, tag: isEn ? 'INPUT 02' : 'ВХОД 02', title: isEn ? 'Profile 90°' : 'Профиль 90°', val: (isEn ? 'Gonial ' : 'Угол ') + sm.gonialDeg + '°' },
+      { id: 'in_soft', col: 'in', x: 18, y: 275, tag: isEn ? 'INPUT 03' : 'ВХОД 03', title: isEn ? 'Soft Tissue' : 'Мягкие ткани', val: (isEn ? 'Symmetry ' : 'Симм. ') + fm.symPercent + '%' },
+
+      { id: 'core', col: 'core', x: 250, y: 155, tag: 'ENGINE', title: 'charlotteknows', val: (isEn ? 'Base: ' : 'База: ') + rawScore.toFixed(1) + ' / 10' },
+
+      { id: 'mod_lean', col: 'mod', x: 485, y: 25, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Leanness & De-bloat' : 'Сухость и рельеф', gain: 0.65, val: '+0.65 max' },
+      { id: 'mod_skin', col: 'mod', x: 485, y: 135, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Skin Clarity' : 'Чистота кожи', gain: 0.45, val: '+0.45 max' },
+      { id: 'mod_brow', col: 'mod', x: 485, y: 245, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Brows & Framing' : 'Брови и контур', gain: 0.35, val: '+0.35 max' },
+
+      { id: 'out_tier', col: 'out', x: 485, y: 358, tag: isEn ? 'SIMULATED TIER' : 'ПРОГНОЗ В СХЕМЕ', title: 'MTN → HTN', val: '', highlight: true }
+    ];
+
+    stage.innerHTML =
+      '<div style="font-size:11px;color:#98989d;text-align:center;margin-bottom:8px;">' + i18n[lang].flowHint + '</div>' +
+      '<div class="node-canvas-wrap" id="nodeCanvasWrap">' +
+        '<div class="node-world" id="nodeWorld">' +
+          '<svg class="node-wires" id="nodeWires" viewBox="0 0 680 440"></svg>' +
+        '</div>' +
+      '</div>';
+
+    renderFlowNodes();
+    bindFlowGestures();
+    modal.style.display = 'flex';
+  };
+
+  function getTierFromScore(sc) {
+    if (sc >= 8.2) return 'CHAD';
+    if (sc >= 7.2) return 'CHADLITE';
+    if (sc >= 6.2) return 'HTN';
+    if (sc >= 5.1) return 'MTN';
+    if (sc >= 4.2) return 'LTN';
+    if (sc >= 3.2) return 'SUB 5';
+    return 'SUB 3';
+  }
+
+  function recalcSimulatedOutcome() {
+    var mods = flowState.nodes.filter(function(n) { return n.col === 'mod'; });
+    mods.sort(function(a, b) { return a.y - b.y; });
+
+    var weights = [1.0, 0.72, 0.45];
+    var totalBonus = 0;
+    mods.forEach(function(m, idx) {
+      var w = weights[idx] || 0.45;
+      var eff = Number((m.gain * w).toFixed(2));
+      totalBonus += eff;
+      var el = document.getElementById('node_' + m.id);
+      if (el) {
+        el.querySelector('.flow-node-top span:first-child').textContent = '#' + (idx + 1) + (lang === 'en' ? ' PRIORITY' : ' ПРИОРИТЕТ');
+        el.querySelector('.flow-node-val').textContent = '+' + eff.toFixed(2) + (lang === 'en' ? ' pts impact' : ' б. вклад');
+      }
+    });
+
+    var simScore = Math.min(9.4, Number((flowState.baseScore + totalBonus).toFixed(1)));
+    var simTier = getTierFromScore(simScore);
+    var outNode = flowState.nodes.find(function(n) { return n.id === 'out_tier'; });
+    if (outNode) {
+      outNode.title = simTier + ' • ' + simScore.toFixed(1) + ' / 10';
+      outNode.val = (lang === 'en' ? 'Simulated (+' : 'Симуляция (+') + totalBonus.toFixed(2) + ')';
+      var outEl = document.getElementById('node_out_tier');
+      if (outEl) {
+        outEl.querySelector('.flow-node-title').textContent = outNode.title;
+        outEl.querySelector('.flow-node-val').textContent = outNode.val;
+      }
+    }
+  }
+
+  function renderFlowNodes() {
+    var world = document.getElementById('nodeWorld');
+    world.querySelectorAll('.flow-node').forEach(function(el) { el.remove(); });
+
+    flowState.nodes.forEach(function(n) {
+      var div = document.createElement('div');
+      div.className = 'flow-node' + (n.highlight ? ' highlight-node' : '');
+      div.id = 'node_' + n.id;
+      div.style.left = n.x + 'px';
+      div.style.top = n.y + 'px';
+      div.innerHTML =
+        '<div class="flow-node-top"><span>' + n.tag + '</span><span>⋮⋮</span></div>' +
+        '<div class="flow-node-title">' + n.title + '</div>' +
+        '<div class="flow-node-val">' + n.val + '</div>';
+      world.appendChild(div);
+    });
+
+    recalcSimulatedOutcome();
+    updateFlowWires();
+    applyWorldTransform();
+  }
+
+  function updateFlowWires() {
+    var svg = document.getElementById('nodeWires');
+    if (!svg) return;
+    var map = {};
+    flowState.nodes.forEach(function(n) { map[n.id] = n; });
+
+    var edges = [
+      ['in_front', 'core'],
+      ['in_side', 'core'],
+      ['in_soft', 'core'],
+      ['core', 'mod_lean'],
+      ['core', 'mod_skin'],
+      ['core', 'mod_brow'],
+      ['mod_lean', 'out_tier'],
+      ['mod_skin', 'out_tier'],
+      ['mod_brow', 'out_tier']
+    ];
+
+    var paths = ['<defs><marker id="bwArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ffffff"/></marker></defs>'];
+    edges.forEach(function(pair) {
+      var a = map[pair[0]];
+      var b = map[pair[1]];
+      if (!a || !b) return;
+      var x1 = a.x + 158;
+      var y1 = a.y + 30;
+      var x2 = b.x;
+      var y2 = b.y + 30;
+      if (pair[1] === 'out_tier') {
+        x1 = a.x + 79;
+        y1 = a.y + 60;
+        x2 = b.x + 79;
+        y2 = b.y;
+      }
+      var cx1 = x1 + (x2 - x1) * 0.5;
+      var cy1 = y1;
+      var cx2 = x1 + (x2 - x1) * 0.5;
+      var cy2 = y2;
+      paths.push('<path d="M' + x1 + ',' + y1 + ' C' + cx1 + ',' + cy1 + ' ' + cx2 + ',' + cy2 + ' ' + x2 + ',' + y2 + '" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.6" marker-end="url(#bwArrow)"/>');
+    });
+    svg.innerHTML = paths.join('');
+  }
+
+  function applyWorldTransform() {
+    var world = document.getElementById('nodeWorld');
+    if (world) {
+      world.style.transform = 'translate(' + flowState.panX + 'px, ' + flowState.panY + 'px) scale(' + flowState.scale + ')';
+    }
+  }
+
+  function bindFlowGestures() {
+    var wrap = document.getElementById('nodeCanvasWrap');
+    if (!wrap) return;
+
+    wrap.addEventListener('touchstart', function(e) {
+      if (e.touches.length === 2) {
+        flowState.activeNode = null;
+        flowState.isPanning = false;
+        flowState.pinchStartDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        flowState.pinchStartScale = flowState.scale;
+        return;
+      }
+      var t = e.touches[0];
+      var nodeEl = t.target.closest('.flow-node');
+      if (nodeEl) {
+        var id = nodeEl.id.replace('node_', '');
+        flowState.activeNode = flowState.nodes.find(function(n) { return n.id === id; });
+        flowState.startX = t.clientX / flowState.scale - flowState.activeNode.x;
+        flowState.startY = t.clientY / flowState.scale - flowState.activeNode.y;
+        nodeEl.classList.add('dragging');
+        triggerHaptic('light');
+      } else {
+        flowState.isPanning = true;
+        flowState.startX = t.clientX - flowState.panX;
+        flowState.startY = t.clientY - flowState.panY;
+      }
+    }, { passive: false });
+
+    wrap.addEventListener('touchmove', function(e) {
+      e.preventDefault();
+      if (e.touches.length === 2 && flowState.pinchStartDist > 0) {
+        var distNow = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        var ratio = distNow / flowState.pinchStartDist;
+        flowState.scale = Math.max(0.45, Math.min(2.4, flowState.pinchStartScale * ratio));
+        applyWorldTransform();
+        return;
+      }
+      var t = e.touches[0];
+      if (flowState.activeNode) {
+        flowState.activeNode.x = Math.max(4, Math.min(515, t.clientX / flowState.scale - flowState.startX));
+        flowState.activeNode.y = Math.max(4, Math.min(375, t.clientY / flowState.scale - flowState.startY));
+        var el = document.getElementById('node_' + flowState.activeNode.id);
+        if (el) {
+          el.style.left = flowState.activeNode.x + 'px';
+          el.style.top = flowState.activeNode.y + 'px';
+        }
+        updateFlowWires();
+        recalcSimulatedOutcome();
+      } else if (flowState.isPanning) {
+        flowState.panX = t.clientX - flowState.startX;
+        flowState.panY = t.clientY - flowState.startY;
+        applyWorldTransform();
+      }
+    }, { passive: false });
+
+    wrap.addEventListener('touchend', function() {
+      if (flowState.activeNode) {
+        var el = document.getElementById('node_' + flowState.activeNode.id);
+        if (el) el.classList.remove('dragging');
+        flowState.activeNode = null;
+      }
+      flowState.isPanning = false;
+      flowState.pinchStartDist = 0;
+    });
+  }
 
   async function initModel() {
     if (faceLandmarker) return faceLandmarker;
@@ -1864,243 +2285,228 @@
 
     document.querySelectorAll('#tierScale .tier-cell').forEach(function(cell) {
       cell.classList.toggle('current', cell.getAttribute('data-tier') === tierKey);
-    });
-
-    renderTierReferenceTable(tierKey, isEn);
-
-    var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
-    var fwhrStr = fm.fwhr.toFixed(2);
-    var symStr = fm.symPercent + '%';
-    var jawStr = sm.gonialDeg + '°';
-    var thirdsPct = Math.round(fm.thirdsBalance * 100) + '%';
-
-    renderTelemetry([
-      { icon: ICONS.eye, name: isEn ? 'Canthal Tilt & Orbitals' : 'Наклон кантуса и глазница', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', score: eyeScore },
-      { icon: ICONS.jaw, name: isEn ? 'Gonial Angle & Mandible' : 'Гониальный угол и челюсть', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', score: jawScore },
-      { icon: ICONS.midface, name: isEn ? 'Midface Compactness (fWHR)' : 'Компактность средней трети (fWHR)', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', score: midfaceScore },
-      { icon: ICONS.profile, name: isEn ? 'Facial Thirds Balance' : 'Пропорции третей лица', val: thirdsPct + ' • ' + thirdsScore.toFixed(1) + '/10', score: thirdsScore },
-      { icon: ICONS.sym, name: isEn ? 'Craniofacial Symmetry' : 'Краниофациальная симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', score: symScore },
-      { icon: ICONS.lean, name: isEn ? 'Soft Tissue & Leanness' : 'Сухость и рельеф тканей', val: softScores.lean.toFixed(1) + '/10', score: softScores.lean }
-    ]);
-
-    var getChipCls = function(s) { return s >= 6.8 ? 'high' : (s >= 5.2 ? '' : 'focus'); };
-    var getChipTxt = function(s) {
-      if (s >= 6.8) return isEn ? 'Strong' : 'Сильная зона';
-      if (s >= 5.2) return isEn ? 'Balanced' : 'Норма';
-      return isEn ? 'Growth Zone' : 'Точка роста';
-    };
-
-    var isCompactMidface = fm.fwhr >= 1.85;
-    var isGoodTilt = fm.avgDeg >= 1.8;
-    var isSharpJaw = sm.gonialDeg <= 124;
-
-    renderAccordions('zonesContainer', [
-      {
-        open: true,
-        icon: ICONS.eye,
-        title: isEn ? 'Upper Third & Eye Area' : 'Верхняя треть и зона глаз',
-        chip: getChipTxt(eyeScore),
-        chipCls: getChipCls(eyeScore),
-        text: isEn
-          ? 'Measured canthal tilt is ' + tiltStr + '. ' + (isGoodTilt ? 'Positive lateral tilt creates a sharp, alert eye frame. Keep brow density clean and avoid over-plucking the medial tail.' : 'Neutral or slightly negative tilt softens upper-third intensity. Focus on increasing brow thickness and reducing periorbital fluid retention.')
-          : 'Замеренный наклон кантуса: ' + tiltStr + '. ' + (isGoodTilt ? 'Положительный наклон формирует собранный, выразительный взгляд. Сохраняй густоту и прямую линию бровей.' : 'Нейтральный или отрицательный наклон делает взгляд мягче. Уплотнение бровей и снятие утренних отёков вокруг глаз заметно усилят зону.')
-      },
-      {
-        open: false,
-        icon: ICONS.midface,
-        title: isEn ? 'Midface & Zygomatic Width' : 'Средняя треть и скулы',
-        chip: getChipTxt(midfaceScore),
-        chipCls: getChipCls(midfaceScore),
-        text: isEn
-          ? 'Your fWHR index is ' + fwhrStr + ' (compact benchmark ~1.88–1.95). ' + (isCompactMidface ? 'Strong horizontal cheekbone width gives solid midface balance. Lowering puffiness will sharpen malar highlights.' : 'Midface appears slightly elongated relative to bizygomatic width. Side volume in your haircut and leaner cheeks will visually widen the midface.')
-          : 'Индекс ширины к высоте средней трети (fWHR): ' + fwhrStr + ' (эталон ~1.88–1.95). ' + (isCompactMidface ? 'Хорошая ширина скуловой дуги формирует компактный центр лица. Снижение отёчности подчеркнёт рельеф скул.' : 'Средняя треть слегка вытянута по вертикали. Объём по бокам в стрижке и сушка щёк визуально сбалансируют ширину лица.')
-      },
-      {
-        open: false,
-        icon: ICONS.jaw,
-        title: isEn ? 'Lower Third & Mandibular Angle' : 'Нижняя треть и угол челюсти',
-        chip: getChipTxt(jawScore),
-        chipCls: getChipCls(jawScore),
-        text: isEn
-          ? 'Estimated gonial angle is ' + jawStr + ' with chin-to-philtrum ratio ' + fm.chinPhiltrumRatio.toFixed(2) + '. ' + (isSharpJaw ? 'Defined mandibular corner and balanced chin height anchor the lower third.' : 'Softer gonial angle or mild chin recession reduces jawline crispness. Posture alignment, nasal breathing, and lean body composition are key.')
-          : 'Расчётный гониальный угол: ' + jawStr + ', отношение подбородка к фильтруму: ' + fm.chinPhiltrumRatio.toFixed(2) + '. ' + (isSharpJaw ? 'Чёткий угол нижней челюсти и сбалансированный подбородок задают сильный контур.' : 'Более открытый угол челюсти смягчает нижнюю треть. Работа с осанкой, положением языка и снижение процента жира дадут самый заметный контур.')
-      },
-      {
-        open: false,
-        icon: ICONS.profile,
-        title: isEn ? 'Profile Projection & E-Line' : 'Профиль и выдвижение вперёд',
-        chip: getChipTxt((jawScore + midfaceScore) / 2),
-        chipCls: getChipCls((jawScore + midfaceScore) / 2),
-        text: isEn
-          ? 'Side profile harmony depends on forward maxillary/mandibular support and neck-to-chin angle. Eliminating forward head posture immediately improves submental definition.'
-          : 'Гармония профиля определяется поддержкой верхней и нижней челюсти, а также шейно-подбородочным углом. Выравнивание шеи и устранение выдвижения головы вперёд сразу подтягивают линию под подбородком.'
-      },
-      {
-        open: false,
-        icon: ICONS.sym,
-        title: isEn ? 'Symmetry & Facial Thirds' : 'Симметрия и баланс третей',
-        chip: getChipTxt(symScore),
-        chipCls: getChipCls(symScore),
-        text: isEn
-          ? 'Bilateral alignment is ' + symStr + ' and vertical thirds balance is ' + thirdsPct + '. Even chewing on both sides and sleeping on your back prevent soft-tissue asymmetry.'
-          : 'Билатеральная симметрия составляет ' + symStr + ', баланс третей лица — ' + thirdsPct + '. Равномерное жевание на обе стороны и сон на спине предотвращают перекос мягких тканей.'
-      }
-    ]);
-
-    var isHighTier = finalScore >= 6.2;
-    var isLowSym = fm.symPercent < 90;
-    var isRecessedOrOpenJaw = sm.gonialDeg > 124;
-    var isWeakEyes = fm.avgDeg < 1.2;
-    var isImbalancedThirds = fm.thirdsBalance < 0.84;
-
-    var adjustBullets = [];
-    if (isHighTier) {
-      adjustBullets.push(isEn
-        ? 'Maintenance mode (' + tierKey.toUpperCase() + '): avoid radical changes; focus on keeping low water retention and sharp facial contrast.'
-        : 'Режим удержания (' + tierKey.toUpperCase() + '): не нужны радикальные правки — держи низкую отёчность и чёткий контраст черт.');
-    }
-    adjustBullets.push(isCompactMidface
-      ? (isEn ? 'Haircut: textured crop or clean taper on sides to highlight your strong cheekbone width (fWHR ' + fwhrStr + ').' : 'Стрижка: текстурный верх и аккуратные виски, чтобы подчеркнуть ширину скул (fWHR ' + fwhrStr + ').')
-      : (isEn ? 'Haircut: keep moderate volume on the sides to visually widen your midface (fWHR ' + fwhrStr + ').' : 'Стрижка: оставляй объём по бокам, чтобы визуально сбалансировать вытянутую среднюю треть (fWHR ' + fwhrStr + ').'));
-
-    if (isWeakEyes) {
-      adjustBullets.push(isEn
-        ? 'Eye framing (CT ' + tiltStr + '): thicken brows with peptides/castor oil and keep a straight medial-to-lateral brow line.'
-        : 'Обрамление глаз (CT ' + tiltStr + '): уплотняй брови пептидами или касторовым маслом и держи прямую линию без излома.');
-    }
-    if (isRecessedOrOpenJaw) {
-      adjustBullets.push(isEn
-        ? 'Jawline & neck (' + jawStr + '): daily chin tucks and strict tongue-to-palate posture to sharpen the submental angle.'
-        : 'Челюсть и шея (' + jawStr + '): ежедневные chin tucks и фиксация языка на нёбе, чтобы подтянуть угол под подбородком.');
-    }
-    if (softScores.lean < 7.0) {
-      adjustBullets.push(isEn
-        ? 'Facial leanness: reduce overall body fat toward 10–13% to uncover zygomatic and mandibular bone definition.'
-        : 'Сухость лица: снижай процент жира в теле до 10–13%, чтобы проявить скуловую дугу и угол нижней челюсти.');
-    }
-    if (isImbalancedThirds) {
-      adjustBullets.push(isEn
-        ? 'Vertical thirds (' + thirdsPct + '): adjust hair fringe/volume on the forehead to equalize upper and lower facial thirds.'
-        : 'Баланс третей (' + thirdsPct + '): регулируй высоту чёлки и объём волос на лбу, чтобы выровнять пропорции верхней и нижней третей.');
-    }
-
-    var buyBullets = [];
-    if (softScores.skin < 5.2) {
-      buyBullets.push(isEn
-        ? 'Targeted acne control: Salicylic Acid 2% (BHA) 3x/week + Azelaic Acid 15% + non-comedogenic ceramide moisturizer.'
-        : 'Против воспалений: салициловая кислота 2% (BHA) 3 раза в неделю + азелаиновая кислота 15% + некомедогенный крем с церамидами.');
-    } else if (softScores.skin < 7.5) {
-      buyBullets.push(isEn
-        ? 'Tone & texture refinement: Niacinamide 5% + gentle low-pH cleanser + daily matte SPF 50.'
-        : 'Выравнивание тона: ниацинамид 5% + мягкое очищение без сульфатов + ежедневный матирующий SPF 50.');
-    } else {
-      buyBullets.push(isEn
-        ? 'Skin preservation: antioxidant Vitamin C serum in the morning + Retinol 0.3% 2x/week + SPF 50.'
-        : 'Поддержка чистой кожи: сыворотка с витамином C утром + ретинол 0.3% 2 раза в неделю + SPF 50.');
-    }
-    if (softScores.hair < 6.8 || isWeakEyes) {
-      buyBullets.push(isEn
-        ? 'Brows & lashes density: cold-pressed castor oil or peptide brow/lash serum applied nightly with a clean spoolie.'
-        : 'Густота бровей и ресниц: касторовое масло холодного отжима или пептидная сыворотка на ночь щёточкой.');
-    }
-    if (softScores.lean < 6.8 || isWeakEyes) {
-      buyBullets.push(isEn
-        ? 'De-puffing tool: stainless steel cryo-roller kept in the freezer for 3-minute morning orbital drainage.'
-        : 'Против отёков: металлический крио-роллер из морозилки на 3 минуты утром по скулам и зоне под глазами.');
-    }
-
-    var foodBullets = [];
-    if (softScores.lean < 7.0) {
-      foodBullets.push(isEn
-        ? 'Anti-bloat potassium protocol: prioritize avocado, spinach, bananas, and baked potatoes to flush sodium water retention.'
-        : 'Против отёков (калий): добавь авокадо, шпинат, бананы и запечённый картофель для вывода лишней соли и воды.');
-      foodBullets.push(isEn
-        ? 'Evening cutoff: 2.5–3 L water earlier in the day, zero salty snacks or heavy fluids 2.5 hours before sleep.'
-        : 'Режим воды: 2.5–3 л чистой воды днём и полный отказ от солёного и обильного питья за 2.5 часа до сна.');
-    } else {
-      foodBullets.push(isEn
-        ? 'Electrolyte stability: keep steady water intake (2.5 L/day) with balanced sodium and potassium to maintain dry definition.'
-        : 'Баланс электролитов: держи стабильные 2.5 л воды в день с ровным балансом натрия и калия для сохранения рельефа.');
-    }
-    if (softScores.skin < 7.0) {
-      foodBullets.push(isEn
-        ? 'Clear-skin diet: cut high-glycemic sugar and excess dairy; focus on wild fatty fish, berries, and zinc-rich seeds.'
-        : 'Рацион для чистой кожи: убери быстрый сахар и избыток молочного; добавь жирную рыбу, ягоды и тыквенные семечки.');
-    } else {
-      foodBullets.push(isEn
-        ? 'Collagen & tissue support: 1.6–2 g/kg lean protein, eggs, bone broth, and vitamin-C rich greens.'
-        : 'Поддержка коллагена: 1.6–2 г белка на кг веса, яйца, костный бульон и зелень с витамином C.');
-    }
-
-    var suppBullets = [
-      isEn ? 'Vitamin D3 (2000–4000 IU) + K2 (MK-7): foundational support for craniofacial bone density and recovery.' : 'Витамин D3 (2000–4000 МЕ) + K2 (MK-7): базовая поддержка плотности костной ткани и восстановления.'
-    ];
-    if (softScores.skin < 7.0) {
-      suppBullets.push(isEn
-        ? 'Zinc Picolinate (15–25 mg with food) + Omega-3 (EPA/DHA): reduces sebum inflammation and speeds skin healing.'
-        : 'Цинк пиколинат (15–25 мг с едой) + Омега-3 (EPA/DHA): снижает воспаления сальных желёз и ускоряет заживление кожи.');
-    }
-    if (softScores.lean < 7.0) {
-      suppBullets.push(isEn
-        ? 'Magnesium Glycinate (300–400 mg before bed): lowers cortisol spikes and prevents morning facial puffiness.'
-        : 'Магний глицинат (300–400 мг на ночь): снижает ночной кортизол и убирает утреннюю отёчность лица.');
-    }
-    if (softScores.hair < 6.8) {
-      suppBullets.push(isEn
-        ? 'Biotin + Iron/Ferritin check: supports thicker brow, eyelash, and hairline keratin structure.'
-        : 'Биотин и контроль ферритина: усиливает плотность бровей, ресниц и линии роста волос.');
-    }
-
-    var habitBullets = [
-      isEn ? '100% nasal breathing 24/7 with full tongue suction against the roof of the mouth.' : 'Строго носовое дыхание 24/7 с полным прижатием языка к верхнему нёбу.'
-    ];
-    if (isLowSym) {
-      habitBullets.push(isEn
-        ? 'Symmetry correction (' + symStr + '): chew food strictly 50/50 on both sides and never sleep on one cheek.'
-        : 'Коррекция симметрии (' + symStr + '): жуй пищу строго 50/50 на обе стороны и исключи сон лицом в подушку.');
-    } else {
-      habitBullets.push(isEn
-        ? 'Preserve symmetry (' + symStr + '): sleep on your back and keep even bilateral chewing habits.'
-        : 'Сохранение симметрии (' + symStr + '): спи на спине и поддерживай равномерную нагрузку при жевании.');
-    }
-    if (isRecessedOrOpenJaw) {
-      habitBullets.push(isEn
-        ? 'Screen posture: keep phone and monitor at eye level to eliminate forward head tilt and double-chin tension.'
-        : 'Осанка за экраном: держи телефон и монитор на уровне глаз, чтобы убрать выдвижение шеи вперёд.');
-    }
-    if (softScores.skin < 7.5) {
-      habitBullets.push(isEn
-        ? 'Hygiene discipline: swap pillowcases every 3 days and avoid touching your face during the day.'
-        : 'Гигиена: меняй наволочку каждые 3 дня и убери привычку трогать лицо руками в течение дня.');
-    }
-
-    renderAccordions('actionContainer', [
-      {
-        open: true,
-        icon: ICONS.adjust,
-        title: isEn ? 'What to Adjust First' : 'Что изменить в первую очередь',
-        chip: isHighTier ? (isEn ? 'Refine' : 'Шлифовка') : (isEn ? 'Priority' : 'Приоритет'),
-        chipCls: 'high',
-        text: isEn ? 'Actions generated specifically from your measurements:' : 'Действия, подобранные строго под твои замеры:',
-        bullets: adjustBullets
-      },
-      {
-        open: false,
-        icon: ICONS.bag,
-        title: isEn ? 'What to Buy (Skincare & Tools)' : 'Что купить (уход и активы)',
-        chip: isEn ? 'Custom Kit' : 'Подбор',
-        chipCls: '',
-        text: isEn ? 'Targeted products matched to your current skin, brow, and puffiness profile:' : 'Средства под твоё текущее состояние кожи, бровей и рельефа:',
-        bullets: buyBullets
-      },
-      {
-        open: false,
-        icon: ICONS.food,
-        title: isEn ? 'What to Eat & Drink' : 'Что начать есть и пить',
-        chip: isEn ? 'Nutrition' : 'Рацион',
-        chipCls: '',
-        text:
-isEn ? 'Dietary adjustments calibrated to your fluid retention and skin clarity:' : 'Коррекция питания и воды под твою отёчность и состояние кожи:',
+});
+renderTierReferenceTable(tierKey, isEn);
+var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
+var fwhrStr = fm.fwhr.toFixed(2);
+var symStr = fm.symPercent + '%';
+var jawStr = sm.gonialDeg + '°';
+var thirdsPct = Math.round(fm.thirdsBalance * 100) + '%';
+renderTelemetry([
+{ icon: ICONS.eye, name: isEn ? 'Canthal Tilt & Orbitals' : 'Наклон кантуса и глазница', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', score: eyeScore },
+{ icon: ICONS.jaw, name: isEn ? 'Gonial Angle & Mandible' : 'Гониальный угол и челюсть', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', score: jawScore },
+{ icon: ICONS.midface, name: isEn ? 'Midface Compactness (fWHR)' : 'Компактность средней трети (fWHR)', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', score: midfaceScore },
+{ icon: ICONS.profile, name: isEn ? 'Facial Thirds Balance' : 'Пропорции третей лица', val: thirdsPct + ' • ' + thirdsScore.toFixed(1) + '/10', score: thirdsScore },
+{ icon: ICONS.sym, name: isEn ? 'Craniofacial Symmetry' : 'Краниофациальная симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', score: symScore },
+{ icon: ICONS.lean, name: isEn ? 'Soft Tissue & Leanness' : 'Сухость и рельеф тканей', val: softScores.lean.toFixed(1) + '/10', score: softScores.lean }
+]);
+var getChipCls = function(s) { return s >= 6.8 ? 'high' : (s >= 5.2 ? '' : 'focus'); };
+var getChipTxt = function(s) {
+if (s >= 6.8) return isEn ? 'Strong' : 'Сильная зона';
+if (s >= 5.2) return isEn ? 'Balanced' : 'Норма';
+return isEn ? 'Growth Zone' : 'Точка роста';
+};
+var isCompactMidface = fm.fwhr >= 1.85;
+var isGoodTilt = fm.avgDeg >= 1.8;
+var isSharpJaw = sm.gonialDeg <= 124;
+renderAccordions('zonesContainer', [
+{
+open: true,
+icon: ICONS.eye,
+title: isEn ? 'Upper Third & Eye Area' : 'Верхняя треть и зона глаз',
+chip: getChipTxt(eyeScore),
+chipCls: getChipCls(eyeScore),
+text: isEn
+? 'Measured canthal tilt is ' + tiltStr + '. ' + (isGoodTilt ? 'Positive lateral tilt creates a sharp, alert eye frame. Keep brow density clean and avoid over-plucking the medial tail.' : 'Neutral or slightly negative tilt softens upper-third intensity. Focus on increasing brow thickness and reducing periorbital fluid retention.')
+: 'Замеренный наклон кантуса: ' + tiltStr + '. ' + (isGoodTilt ? 'Положительный наклон формирует собранный, выразительный взгляд. Сохраняй густоту и прямую линию бровей.' : 'Нейтральный или отрицательный наклон делает взгляд мягче. Уплотнение бровей и снятие утренних отёков вокруг глаз заметно усилят зону.')
+},
+{
+open: false,
+icon: ICONS.midface,
+title: isEn ? 'Midface & Zygomatic Width' : 'Средняя треть и скулы',
+chip: getChipTxt(midfaceScore),
+chipCls: getChipCls(midfaceScore),
+text: isEn
+? 'Your fWHR index is ' + fwhrStr + ' (compact benchmark ~1.88–1.95). ' + (isCompactMidface ? 'Strong horizontal cheekbone width gives solid midface balance. Lowering puffiness will sharpen malar highlights.' : 'Midface appears slightly elongated relative to bizygomatic width. Side volume in your haircut and leaner cheeks will visually widen the midface.')
+: 'Индекс ширины к высоте средней трети (fWHR): ' + fwhrStr + ' (эталон ~1.88–1.95). ' + (isCompactMidface ? 'Хорошая ширина скуловой дуги формирует компактный центр лица. Снижение отёчности подчеркнёт рельеф скул.' : 'Средняя треть слегка вытянута по вертикали. Объём по бокам в стрижке и сушка щёк визуально сбалансируют ширину лица.')
+},
+{
+open: false,
+icon: ICONS.jaw,
+title: isEn ? 'Lower Third & Mandibular Angle' : 'Нижняя треть и угол челюсти',
+chip: getChipTxt(jawScore),
+chipCls: getChipCls(jawScore),
+text: isEn
+? 'Estimated gonial angle is ' + jawStr + ' with chin-to-philtrum ratio ' + fm.chinPhiltrumRatio.toFixed(2) + '. ' + (isSharpJaw ? 'Defined mandibular corner and balanced chin height anchor the lower third.' : 'Softer gonial angle or mild chin recession reduces jawline crispness. Posture alignment, nasal breathing, and lean body composition are key.')
+: 'Расчётный гониальный угол: ' + jawStr + ', отношение подбородка к фильтруму: ' + fm.chinPhiltrumRatio.toFixed(2) + '. ' + (isSharpJaw ? 'Чёткий угол нижней челюсти и сбалансированный подбородок задают сильный контур.' : 'Более открытый угол челюсти смягчает нижнюю треть. Работа с осанкой, положением языка и снижение процента жира дадут самый заметный контур.')
+},
+{
+open: false,
+icon: ICONS.profile,
+title: isEn ? 'Profile Projection & E-Line' : 'Профиль и выдвижение вперёд',
+chip: getChipTxt((jawScore + midfaceScore) / 2),
+chipCls: getChipCls((jawScore + midfaceScore) / 2),
+text: isEn
+? 'Side profile harmony depends on forward maxillary/mandibular support and neck-to-chin angle. Eliminating forward head posture immediately improves submental definition.'
+: 'Гармония профиля определяется поддержкой верхней и нижней челюсти, а также шейно-подбородочным углом. Выравнивание шеи и устранение выдвижения головы вперёд сразу подтягивают линию под подбородком.'
+},
+{
+open: false,
+icon: ICONS.sym,
+title: isEn ? 'Symmetry & Facial Thirds' : 'Симметрия и баланс третей',
+chip: getChipTxt(symScore),
+chipCls: getChipCls(symScore),
+text: isEn
+? 'Bilateral alignment is ' + symStr + ' and vertical thirds balance is ' + thirdsPct + '. Even chewing on both sides and sleeping on your back prevent soft-tissue asymmetry.'
+: 'Билатеральная симметрия составляет ' + symStr + ', баланс третей лица — ' + thirdsPct + '. Равномерное жевание на обе стороны и сон на спине предотвращают перекос мягких тканей.'
+}
+]);
+var isHighTier = finalScore >= 6.2;
+var isLowSym = fm.symPercent < 90;
+var isRecessedOrOpenJaw = sm.gonialDeg > 124;
+var isWeakEyes = fm.avgDeg < 1.2;
+var isImbalancedThirds = fm.thirdsBalance < 0.84;
+var adjustBullets = [];
+if (isHighTier) {
+adjustBullets.push(isEn
+? 'Maintenance mode (' + tierKey.toUpperCase() + '): avoid radical changes; focus on keeping low water retention and sharp facial contrast.'
+: 'Режим удержания (' + tierKey.toUpperCase() + '): не нужны радикальные правки — держи низкую отёчность и чёткий контраст черт.');
+}
+adjustBullets.push(isCompactMidface
+? (isEn ? 'Haircut: textured crop or clean taper on sides to highlight your strong cheekbone width (fWHR ' + fwhrStr + ').' : 'Стрижка: текстурный верх и аккуратные виски, чтобы подчеркнуть ширину скул (fWHR ' + fwhrStr + ').')
+: (isEn ? 'Haircut: keep moderate volume on the sides to visually widen your midface (fWHR ' + fwhrStr + ').' : 'Стрижка: оставляй объём по бокам, чтобы визуально сбалансировать вытянутую среднюю треть (fWHR ' + fwhrStr + ').'));
+if (isWeakEyes) {
+adjustBullets.push(isEn
+? 'Eye framing (CT ' + tiltStr + '): thicken brows with peptides/castor oil and keep a straight medial-to-lateral brow line.'
+: 'Обрамление глаз (CT ' + tiltStr + '): уплотняй брови пептидами или касторовым маслом и держи прямую линию без излома.');
+}
+if (isRecessedOrOpenJaw) {
+adjustBullets.push(isEn
+? 'Jawline & neck (' + jawStr + '): daily chin tucks and strict tongue-to-palate posture to sharpen the submental angle.'
+: 'Челюсть и шея (' + jawStr + '): ежедневные chin tucks и фиксация языка на нёбе, чтобы подтянуть угол под подбородком.');
+}
+if (softScores.lean < 7.0) {
+adjustBullets.push(isEn
+? 'Facial leanness: reduce overall body fat toward 10–13% to uncover zygomatic and mandibular bone definition.'
+: 'Сухость лица: снижай процент жира в теле до 10–13%, чтобы проявить скуловую дугу и угол нижней челюсти.');
+}
+if (isImbalancedThirds) {
+adjustBullets.push(isEn
+? 'Vertical thirds (' + thirdsPct + '): adjust hair fringe/volume on the forehead to equalize upper and lower facial thirds.'
+: 'Баланс третей (' + thirdsPct + '): регулируй высоту чёлки и объём волос на лбу, чтобы выровнять пропорции верхней и нижней третей.');
+}
+var buyBullets = [];
+if (softScores.skin < 5.2) {
+buyBullets.push(isEn
+? 'Targeted acne control: Salicylic Acid 2% (BHA) 3x/week + Azelaic Acid 15% + non-comedogenic ceramide moisturizer.'
+: 'Против воспалений: салициловая кислота 2% (BHA) 3 раза в неделю + азелаиновая кислота 15% + некомедогенный крем с церамидами.');
+} else if (softScores.skin < 7.5) {
+buyBullets.push(isEn
+? 'Tone & texture refinement: Niacinamide 5% + gentle low-pH cleanser + daily matte SPF 50.'
+: 'Выравнивание тона: ниацинамид 5% + мягкое очищение без сульфатов + ежедневный матирующий SPF 50.');
+} else {
+buyBullets.push(isEn
+? 'Skin preservation: antioxidant Vitamin C serum in the morning + Retinol 0.3% 2x/week + SPF 50.'
+: 'Поддержка чистой кожи: сыворотка с витамином C утром + ретинол 0.3% 2 раза в неделю + SPF 50.');
+}
+if (softScores.hair < 6.8 || isWeakEyes) {
+buyBullets.push(isEn
+? 'Brows & lashes density: cold-pressed castor oil or peptide brow/lash serum applied nightly with a clean spoolie.'
+: 'Густота бровей и ресниц: касторовое масло холодного отжима или пептидная сыворотка на ночь щёточкой.');
+}
+if (softScores.lean < 6.8 || isWeakEyes) {
+buyBullets.push(isEn
+? 'De-puffing tool: stainless steel cryo-roller kept in the freezer for 3-minute morning orbital drainage.'
+: 'Против отёков: металлический крио-роллер из морозилки на 3 минуты утром по скулам и зоне под глазами.');
+}
+var foodBullets = [];
+if (softScores.lean < 7.0) {
+foodBullets.push(isEn
+? 'Anti-bloat potassium protocol: prioritize avocado, spinach, bananas, and baked potatoes to flush sodium water retention.'
+: 'Против отёков (калий): добавь авокадо, шпинат, бананы и запечённый картофель для вывода лишней соли и воды.');
+foodBullets.push(isEn
+? 'Evening cutoff: 2.5–3 L water earlier in the day, zero salty snacks or heavy fluids 2.5 hours before sleep.'
+: 'Режим воды: 2.5–3 л чистой воды днём и полный отказ от солёного и обильного питья за 2.5 часа до сна.');
+} else {
+foodBullets.push(isEn
+? 'Electrolyte stability: keep steady water intake (2.5 L/day) with balanced sodium and potassium to maintain dry definition.'
+: 'Баланс электролитов: держи стабильные 2.5 л воды в день с ровным балансом натрия и калия для сохранения рельефа.');
+}
+if (softScores.skin < 7.0) {
+foodBullets.push(isEn
+? 'Clear-skin diet: cut high-glycemic sugar and excess dairy; focus on wild fatty fish, berries, and zinc-rich seeds.'
+: 'Рацион для чистой кожи: убери быстрый сахар и избыток молочного; добавь жирную рыбу, ягоды и тыквенные семечки.');
+} else {
+foodBullets.push(isEn
+? 'Collagen & tissue support: 1.6–2 g/kg lean protein, eggs, bone broth, and vitamin-C rich greens.'
+: 'Поддержка коллагена: 1.6–2 г белка на кг веса, яйца, костный бульон и зелень с витамином C.');
+}
+var suppBullets = [
+isEn ? 'Vitamin D3 (2000–4000 IU) + K2 (MK-7): foundational support for craniofacial bone density and recovery.' : 'Витамин D3 (2000–4000 МЕ) + K2 (MK-7): базовая поддержка плотности костной ткани и восстановления.'
+];
+if (softScores.skin < 7.0) {
+suppBullets.push(isEn
+? 'Zinc Picolinate (15–25 mg with food) + Omega-3 (EPA/DHA): reduces sebum inflammation and speeds skin healing.'
+: 'Цинк пиколинат (15–25 мг с едой) + Омега-3 (EPA/DHA): снижает воспаления сальных желёз и ускоряет заживление кожи.');
+}
+if (softScores.lean < 7.0) {
+suppBullets.push(isEn
+? 'Magnesium Glycinate (300–400 mg before bed): lowers cortisol spikes and prevents morning facial puffiness.'
+: 'Магний глицинат (300–400 мг на ночь): снижает ночной кортизол и убирает утреннюю отёчность лица.');
+}
+if (softScores.hair < 6.8) {
+suppBullets.push(isEn
+? 'Biotin + Iron/Ferritin check: supports thicker brow, eyelash, and hairline keratin structure.'
+: 'Биотин и контроль ферритина: усиливает плотность бровей, ресниц и линии роста волос.');
+}
+var habitBullets = [
+isEn ? '100% nasal breathing 24/7 with full tongue suction against the roof of the mouth.' : 'Строго носовое дыхание 24/7 с полным прижатием языка к верхнему нёбу.'
+];
+if (isLowSym) {
+habitBullets.push(isEn
+? 'Symmetry correction (' + symStr + '): chew food strictly 50/50 on both sides and never sleep on one cheek.'
+: 'Коррекция симметрии (' + symStr + '): жуй пищу строго 50/50 на обе стороны и исключи сон лицом в подушку.');
+} else {
+habitBullets.push(isEn
+? 'Preserve symmetry (' + symStr + '): sleep on your back and keep even bilateral chewing habits.'
+: 'Сохранение симметрии (' + symStr + '): спи на спине и поддерживай равномерную нагрузку при жевании.');
+}
+if (isRecessedOrOpenJaw) {
+habitBullets.push(isEn
+? 'Screen posture: keep phone and monitor at eye level to eliminate forward head tilt and double-chin tension.'
+: 'Осанка за экраном: держи телефон и монитор на уровне глаз, чтобы убрать выдвижение шеи вперёд.');
+}
+if (softScores.skin < 7.5) {
+habitBullets.push(isEn
+? 'Hygiene discipline: swap pillowcases every 3 days and avoid touching your face during the day.'
+: 'Гигиена: меняй наволочку каждые 3 дня и убери привычку трогать лицо руками в течение дня.');
+}
+renderAccordions('actionContainer', [
+{
+open: true,
+icon: ICONS.adjust,
+title: isEn ? 'What to Adjust First' : 'Что изменить в первую очередь',
+chip: isHighTier ? (isEn ? 'Refine' : 'Шлифовка') : (isEn ? 'Priority' : 'Приоритет'),
+chipCls: 'high',
+text: isEn ? 'Actions generated specifically from your measurements:' : 'Действия, подобранные строго под твои замеры:',
+bullets: adjustBullets
+},
+{
+open: false,
+icon: ICONS.bag,
+title: isEn ? 'What to Buy (Skincare & Tools)' : 'Что купить (уход и активы)',
+chip: isEn ? 'Custom Kit' : 'Подбор',
+chipCls: '',
+text: isEn ? 'Targeted products matched to your current skin, brow, and puffiness profile:' : 'Средства под твоё текущее состояние кожи, бровей и рельефа:',
+bullets: buyBullets
+},
+{
+open: false,
+icon: ICONS.food,
+title: isEn ? 'What to Eat & Drink' : 'Что начать есть и пить',
+chip: isEn ? 'Nutrition' : 'Рацион',
+chipCls: '',
+text: isEn ? 'Dietary adjustments calibrated to your fluid retention and skin clarity:' : 'Коррекция питания и воды под твою отёчность и состояние кожи:',
 bullets: foodBullets
 },
 {
@@ -2198,3 +2604,4 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 };</script>
 </body>
 </html>
+
