@@ -2112,34 +2112,70 @@
     var fm = photoState.front.metrics;
     var sm = photoState.side.metrics;
 
-    var eyeScore = clampScore(3.8 + fm.avgDeg * 0.68);
-    var symScore = clampScore(3.5 + (fm.symPercent - 86) * 0.45);
-    var fwhrDiff = Math.abs(fm.fwhr - 1.90);
-    var midfaceScore = clampScore(7.8 - fwhrDiff * 13.5);
-    var gonialDiff = Math.abs(sm.gonialDeg - 119.5);
-    var jawScore = clampScore(7.8 - gonialDiff * 0.36);
-    var thirdsScore = clampScore(2.8 + fm.thirdsBalance * 5.8);
+ /* 1. Глаза и наклон кантуса (один из главных маркеров PSL) */
+    var tiltVal = fm.avgDeg;
+    var eyeScore = tiltVal >= 2.0
+      ? clampScore(6.6 + (tiltVal - 2.0) * 0.95)
+      : (tiltVal >= 0.0
+          ? clampScore(4.6 + tiltVal * 1.0)
+          : clampScore(3.6 + tiltVal * 0.85));
 
-    var softLean = softScores.lean === 5.8 ? 4.6 : softScores.lean;
-    var softSkin = softScores.skin === 5.8 ? 4.7 : softScores.skin;
-    var softHair = softScores.hair === 5.8 ? 4.6 : softScores.hair;
+    /* 2. Челюсть, гониальный угол и проекция подбородка */
+    var gonialDiff = Math.abs(sm.gonialDeg - 119.0);
+    var jawScore = gonialDiff <= 4.0
+      ? clampScore(8.4 - gonialDiff * 0.35)
+      : clampScore(7.0 - (gonialDiff - 4.0) * 0.42);
 
-    var weighted =
-      eyeScore * 0.25 +
-      jawScore * 0.25 +
+    /* 3. Средняя треть и скуловая ширина (fWHR) */
+    var fwhrDiff = Math.abs(fm.fwhr - 1.88);
+    var midfaceScore = fwhrDiff <= 0.08
+      ? clampScore(8.5 - fwhrDiff * 10.0)
+      : clampScore(7.7 - (fwhrDiff - 0.08) * 16.0);
+
+    /* 4. Симметрия (с защитой от лёгкого наклона головы на фото) */
+    var symScore = fm.symPercent >= 94
+      ? clampScore(7.2 + (fm.symPercent - 94) * 0.55)
+      : (fm.symPercent >= 89
+          ? clampScore(4.8 + (fm.symPercent - 89) * 0.48)
+          : clampScore(2.8 + (fm.symPercent - 82) * 0.28));
+
+    /* 5. Пропорции третей (мягкий допуск на причёску) */
+    var thirdsScore = clampScore(3.8 + fm.thirdsBalance * 5.2);
+
+    /* 6. Мягкие ткани */
+    var softLean = softScores.lean === 5.8 ? 5.0 : softScores.lean;
+    var softSkin = softScores.skin === 5.8 ? 5.0 : softScores.skin;
+    var softHair = softScores.hair === 5.8 ? 5.0 : softScores.hair;
+
+    var rawWeighted =
+      eyeScore * 0.28 +
+      jawScore * 0.28 +
       midfaceScore * 0.18 +
-      thirdsScore * 0.11 +
-      symScore * 0.08 +
-      softLean * 0.06 +
-      softSkin * 0.04 +
+      symScore * 0.09 +
+      thirdsScore * 0.06 +
+      softLean * 0.05 +
+      softSkin * 0.03 +
       softHair * 0.03;
 
-    var bonePenalty = 0;
-    if (eyeScore < 4.2) bonePenalty += 0.35;
-    if (jawScore < 4.2) bonePenalty += 0.35;
-    if (midfaceScore < 4.2) bonePenalty += 0.25;
+    /* S-кривая и синергия: разводит моделей вверх, а слабую структуру вниз */
+    var delta = rawWeighted - 5.2;
+    var stretched = delta >= 0
+      ? 5.2 + Math.pow(delta, 1.18) * 1.28
+      : 5.2 - Math.pow(Math.abs(delta), 1.15) * 1.25;
 
-    var finalScore = clampScore(weighted - bonePenalty);
+    var haloBoost = 0;
+    if (eyeScore >= 6.8 && jawScore >= 6.8 && midfaceScore >= 6.6) haloBoost += 0.75;
+    if (symScore >= 7.5 && jawScore >= 7.2) haloBoost += 0.45;
+
+    var failoPenalty = 0;
+    var weakCount = 0;
+    if (eyeScore < 4.4) { failoPenalty += 0.45; weakCount++; }
+    if (jawScore < 4.4) { failoPenalty += 0.45; weakCount++; }
+    if (midfaceScore < 4.4) { failoPenalty += 0.40; weakCount++; }
+    if (symScore < 4.3) { failoPenalty += 0.35; weakCount++; }
+    if (weakCount >= 2) failoPenalty += 0.45;
+
+    var finalScore = clampScore(stretched + haloBoost - failoPenalty);
 
     var potentialGain =
       (softLean < 7.5 ? 0.65 : 0.20) +
@@ -2147,7 +2183,7 @@
       (softHair < 7.5 ? 0.35 : 0.08) +
       (jawScore < 6.5 ? 0.25 : 0.05);
 
-    var potentialScore = Math.min(9.0, Number((finalScore + potentialGain).toFixed(1)));
+    var potentialScore = Math.min(9.4, Number((finalScore + potentialGain).toFixed(1)));
 
     var tierKey = 'mtn';
     var tierEn = 'MTN • AVERAGE TIER';
