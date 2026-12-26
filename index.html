@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="color-scheme" content="only light">
-<title>charlotteknows — facial harmony & potential</title>
+<title>charlotteknows — оценка внешности</title>
 <script>
   (function() {
-    var tgUrl = ['https://', 'telegram.org', '/js/telegram-web-app.js'].join('');
+    var tgSrc = ['https://', 'telegram.org', '/js/telegram-web-app.js'].join('');
     var s = document.createElement('script');
-    s.src = tgUrl;
+    s.src = tgSrc;
     s.onload = function() {
       if (window.Telegram && window.Telegram.WebApp) {
         var tg = window.Telegram.WebApp;
@@ -21,10 +21,11 @@
     };
     document.head.appendChild(s);
 
-   var fontUrl = ['https://', 'fonts.googleapis.com', '/css2?family=Google+Sans:wght@400;500&family=Plus+Jakarta+Sans:wght@500&display=swap'].join('');
+    var fontDomain = ['fonts', 'googleapis.com'].join('.');
+    var fontHref = 'https://' + fontDomain + '/css2?family=Google+Sans:wght@400;500&family=Plus+Jakarta+Sans:wght@500&display=swap';
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = fontUrl;
+    l.href = fontHref;
     document.head.appendChild(l);
   })();
 </script>
@@ -36,7 +37,7 @@
     --surface-2: #141414;
     --surface-3: #1c1c1e;
     --border: rgba(255, 255, 255, 0.11);
-    --border-strong: rgba(255, 255, 255, 0.24);
+    --border-strong: rgba(255, 255, 255, 0.25);
     --text: #ffffff;
     --text-secondary: #98989d;
     --text-tertiary: #636366;
@@ -58,7 +59,7 @@
     color: var(--text);
     font-family: 'Google Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 500;
-    padding: 14px 14px 56px 14px;
+    padding: 14px 14px 60px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -80,6 +81,14 @@
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
+  @keyframes scanBeam {
+    0% { transform: translateY(0px); opacity: 0.2; }
+    15% { opacity: 1; }
+    50% { transform: translateY(14px); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(0px); opacity: 0.2; }
+  }
+
   @keyframes headTurnLoop {
     0%, 18% { transform: perspective(120px) rotateY(0deg); }
     45%, 68% { transform: perspective(120px) rotateY(68deg); }
@@ -92,10 +101,10 @@
     92%, 100% { opacity: 0; transform: translateX(0px); }
   }
 
-  @keyframes frontEyeLoop {
-    0%, 18% { opacity: 1; }
-    45%, 68% { opacity: 0.15; }
-    92%, 100% { opacity: 1; }
+  @keyframes iconPop {
+    0% { transform: scale(0.65) rotate(-10deg); opacity: 0.3; }
+    65% { transform: scale(1.14) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
   }
 
   @keyframes pulseSubtle {
@@ -121,8 +130,8 @@
   .brand-block { display: flex; align-items: center; gap: 11px; }
 
   .brand-emblem {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 11px;
     background-color: var(--surface-2);
     border: 1px solid var(--border);
@@ -132,7 +141,8 @@
     flex-shrink: 0;
   }
 
-  .brand-emblem svg { width: 17px; height: 17px; stroke: #ffffff; fill: none; stroke-width: 1.8; }
+  .brand-emblem svg { width: 20px; height: 20px; stroke: #ffffff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .scan-line-anim { animation: scanBeam 2.4s ease-in-out infinite; }
   .brand-name { font-size: 19px; line-height: 1.15; letter-spacing: -0.03em; color: #ffffff; text-transform: lowercase; }
   .brand-caption { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
 
@@ -200,10 +210,33 @@
     transition: transform 0.22s var(--spring), border-color 0.22s ease, background-color 0.22s ease;
   }
 
-  .upload-cell:active { transform: scale(0.97); }
+  .upload-cell:active { transform: scale(0.98); }
   .upload-cell.has-face { border-style: solid; border-color: rgba(255, 255, 255, 0.35); }
   .upload-cell.no-face { border-style: solid; border-color: rgba(255, 255, 255, 0.22); background-color: #161618; }
   .upload-cell input { display: none; }
+
+  .remove-photo-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 6;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s var(--spring), background-color 0.2s ease;
+  }
+
+  .remove-photo-btn:active { transform: scale(0.88); background-color: #ffffff; color: #000000; }
+  .remove-photo-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
 
   .figure-box {
     width: 54px;
@@ -230,17 +263,17 @@
 
   .anim-head-group { transform-origin: 17px 12px; animation: headTurnLoop 3.8s var(--smooth) infinite; }
   .anim-nose-tip { animation: noseShiftLoop 3.8s var(--smooth) infinite; }
-  .anim-front-eyes { animation: frontEyeLoop 3.8s var(--smooth) infinite; }
 
   .cell-title { font-size: 13px; color: #ffffff; letter-spacing: -0.01em; }
   .cell-hint { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
-  .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 2; }
 
   .cell-badge {
     position: absolute;
     bottom: 8px;
     left: 8px;
     right: 8px;
+    z-index: 4;
     background: rgba(0, 0, 0, 0.82);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -271,7 +304,22 @@
 
   .control-group { margin-bottom: 13px; }
   .control-group:last-child { margin-bottom: 0; }
-  .control-label { font-size: 12.5px; color: #e5e5ea; margin-bottom: 7px; display: flex; align-items: center; gap: 7px; }
+  .control-label { font-size: 12.5px; color: #e5e5ea; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
+
+  .state-icon-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .state-icon-badge svg { width: 13px; height: 13px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-pop { animation: iconPop 0.38s var(--spring); }
   .icon-xs { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
   .segmented-row {
@@ -446,6 +494,149 @@
   .ios-switch input:checked + .ios-slider { background-color: #ffffff; border-color: #ffffff; }
   .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background-color: #000000; }
 
+  /* Zoomable Diagrams & Tables Grid */
+  .schema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  .schema-card {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.22s var(--spring), border-color 0.2s ease;
+  }
+
+  .schema-card:active { transform: scale(0.97); border-color: var(--border-strong); }
+
+  .schema-preview {
+    background-color: #080808;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  .schema-preview svg { width: 100%; height: 100%; }
+
+  .schema-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .schema-name { font-size: 11.5px; color: #ffffff; line-height: 1.25; }
+  .zoom-badge {
+    font-size: 9.5px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* Monochrome Reference Table */
+  .bw-table-wrap {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .bw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    text-align: left;
+  }
+
+  .bw-table th {
+    background-color: #19191b;
+    color: var(--text-secondary);
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .bw-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #d1d1d6;
+  }
+
+  .bw-table tr:last-child td { border-bottom: none; }
+  .bw-table tr.active-row td { background-color: #ffffff; color: #000000; }
+
+  /* Fullscreen Zoom Modal */
+  .zoom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .zoom-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .zoom-title { font-size: 14px; color: #ffffff; }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .zoom-ctrl-btn {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .zoom-viewport {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .zoom-stage {
+    transform-origin: center center;
+    transition: transform 0.2s var(--spring);
+    width: 100%;
+    max-width: 390px;
+  }
+
   .telemetry-row { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-direction: column; gap: 7px; }
   .telemetry-row:last-child { border-bottom: none; padding-bottom: 0; }
   .telemetry-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
@@ -500,13 +691,17 @@
     <div class="brand-block">
       <div class="brand-emblem">
         <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 3a9 9 0 0 0 0 18z" fill="#ffffff" stroke="none"/>
+          <path d="M7 3H5a2 2 0 0 0-2 2v2"/>
+          <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+          <path d="M8 10v2a4 4 0 0 0 8 0v-2a4 4 0 0 0-8 0Z"/>
+          <line class="scan-line-anim" x1="5" y1="5" x2="19" y2="5"/>
         </svg>
       </div>
       <div>
         <div class="brand-name">charlotteknows</div>
-        <div class="brand-caption" data-i18n="subtitle">анализ гармонии и потенциала лица</div>
+        <div class="brand-caption" data-i18n="subtitle">оценка и рейтинг внешности</div>
       </div>
     </div>
 
@@ -529,11 +724,12 @@
     <div class="upload-grid">
       <label class="upload-cell" id="frontCell">
         <input type="file" accept="image/*" id="frontInput" onchange="handleImage(event, 'front')">
+        <button type="button" class="remove-photo-btn" id="frontRemove" onclick="removePhoto(event, 'front')" aria-label="Remove front photo">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
         <div class="figure-box">
           <svg class="figure-svg" viewBox="0 0 34 34">
             <circle cx="17" cy="11" r="5.5"/>
-            <circle cx="15.2" cy="10.5" r="0.6" fill="#ffffff" stroke="none"/>
-            <circle cx="18.8" cy="10.5" r="0.6" fill="#ffffff" stroke="none"/>
             <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
           </svg>
         </div>
@@ -545,15 +741,14 @@
 
       <label class="upload-cell" id="sideCell">
         <input type="file" accept="image/*" id="sideInput" onchange="handleImage(event, 'side')">
+        <button type="button" class="remove-photo-btn" id="sideRemove" onclick="removePhoto(event, 'side')" aria-label="Remove side photo">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
         <div class="figure-box">
           <svg class="figure-svg" viewBox="0 0 34 34">
             <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
             <g class="anim-head-group">
               <circle cx="17" cy="11" r="5.5"/>
-              <g class="anim-front-eyes">
-                <circle cx="15.2" cy="10.5" r="0.6" fill="#ffffff" stroke="none"/>
-                <circle cx="18.8" cy="10.5" r="0.6" fill="#ffffff" stroke="none"/>
-              </g>
               <path class="anim-nose-tip" d="M22.2 9.8l2 1.4-2 1.1"/>
             </g>
           </svg>
@@ -587,37 +782,43 @@
 
     <div class="control-group">
       <div class="control-label">
-        <svg class="icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>
+        <span class="state-icon-badge" id="skinStateBadge">
+          <svg id="skinStateSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
         <span data-i18n="skinLbl">Состояние кожи</span>
       </div>
       <div class="segmented-row">
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 4.3)" data-i18n="skinLow">Воспаления</button>
-        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'skin', 5.8)" data-i18n="skinMid">Средняя</button>
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 8.2)" data-i18n="skinHigh">Чистая</button>
+        <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 4.3, 'low')" data-i18n="skinLow">Плохо</button>
+        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'skin', 5.8, 'mid')" data-i18n="skinMid">Среднее</button>
+        <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 8.2, 'high')" data-i18n="skinHigh">Лучше</button>
       </div>
     </div>
 
     <div class="control-group">
       <div class="control-label">
-        <svg class="icon-xs" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="state-icon-badge" id="leanStateBadge">
+          <svg id="leanStateSvg" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
         <span data-i18n="leanLbl">Рельеф и отёчность</span>
       </div>
       <div class="segmented-row">
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 4.1)" data-i18n="leanLow">Отёчность</button>
-        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'lean', 5.8)" data-i18n="leanMid">Средний</button>
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 8.4)" data-i18n="leanHigh">Сухое лицо</button>
+        <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 4.1, 'low')" data-i18n="leanLow">Плохо</button>
+        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'lean', 5.8, 'mid')" data-i18n="leanMid">Среднее</button>
+        <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 8.4, 'high')" data-i18n="leanHigh">Лучше</button>
       </div>
     </div>
 
     <div class="control-group">
       <div class="control-label">
-        <svg class="icon-xs" viewBox="0 0 24 24"><path d="M4 19c2-6 5-12 8-12s6 6 8 12"/><path d="M8 14c1.5-2 2.5-3 4-3s2.5 1 4 3"/></svg>
+        <span class="state-icon-badge" id="hairStateBadge">
+          <svg id="hairStateSvg" viewBox="0 0 24 24"><path d="M5 14c3-2 11-2 14 0"/></svg>
+        </span>
         <span data-i18n="hairLbl">Брови и обрамление</span>
       </div>
       <div class="segmented-row">
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 4.4)" data-i18n="hairLow">Редкие</button>
-        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'hair', 5.8)" data-i18n="hairMid">Средние</button>
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 8.2)" data-i18n="hairHigh">Густые</button>
+        <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 4.4, 'low')" data-i18n="hairLow">Плохо</button>
+        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'hair', 5.8, 'mid')" data-i18n="hairMid">Среднее</button>
+        <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 8.2, 'high')" data-i18n="hairHigh">Лучше</button>
       </div>
     </div>
   </section>
@@ -686,6 +887,79 @@
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
+        <span data-i18n="schemaBadge">схемы и эталоны</span>
+      </div>
+      <div class="card-heading" data-i18n="schemaTitle">Антропометрические схемы</div>
+      <div class="card-sub" data-i18n="schemaSub">Нажми на схему или таблицу, чтобы приблизить и рассмотреть детали.</div>
+
+      <div class="schema-grid">
+        <div class="schema-card" onclick="openZoomModal('schemaFront')">
+          <div class="schema-preview" id="schemaFrontThumb">
+            <svg viewBox="0 0 180 120" fill="none" stroke="#ffffff" stroke-width="1.2">
+              <rect x="8" y="8" width="164" height="104" rx="10" stroke="rgba(255,255,255,0.22)"/>
+              <ellipse cx="90" cy="60" rx="34" ry="44" stroke="rgba(255,255,255,0.85)"/>
+              <line x1="90" y1="12" x2="90" y2="108" stroke-dasharray="3 3" stroke="rgba(255,255,255,0.5)"/>
+              <line x1="42" y1="32" x2="138" y2="32" stroke-dasharray="2 2" stroke="rgba(255,255,255,0.4)"/>
+              <line x1="42" y1="54" x2="138" y2="54" stroke="rgba(255,255,255,0.75)"/>
+              <line x1="42" y1="78" x2="138" y2="78" stroke-dasharray="2 2" stroke="rgba(255,255,255,0.4)"/>
+              <line x1="65" y1="49" x2="82" y2="46" stroke="#ffffff" stroke-width="1.6"/>
+              <line x1="98" y1="46" x2="115" y2="49" stroke="#ffffff" stroke-width="1.6"/>
+              <text x="16" y="25" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">fWHR 1.90</text>
+              <text x="16" y="48" fill="#ffffff" stroke="none" font-size="7" font-family="sans-serif">CT +2.5°</text>
+              <text x="132" y="25" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">1/3</text>
+              <text x="132" y="67" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">1/3</text>
+              <text x="132" y="92" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">1/3</text>
+            </svg>
+          </div>
+          <div class="schema-meta">
+            <span class="schema-name" data-i18n="sch1Name">Схема анфаса и третей</span>
+            <span class="zoom-badge">+ ZOOM</span>
+          </div>
+        </div>
+
+        <div class="schema-card" onclick="openZoomModal('schemaSide')">
+          <div class="schema-preview" id="schemaSideThumb">
+            <svg viewBox="0 0 180 120" fill="none" stroke="#ffffff" stroke-width="1.2">
+              <rect x="8" y="8" width="164" height="104" rx="10" stroke="rgba(255,255,255,0.22)"/>
+              <path d="M72 20 C98 20 112 34 112 50 L122 64 L111 70 L113 84 C112 96 102 102 86 102 L66 102" stroke="rgba(255,255,255,0.85)"/>
+              <polyline points="68,48 68,84 106,100" stroke="#ffffff" stroke-width="1.6"/>
+              <path d="M68 74 A12 12 0 0 0 79 88" stroke="#ffffff"/>
+              <line x1="122" y1="64" x2="108" y2="100" stroke-dasharray="3 3" stroke="rgba(255,255,255,0.6)"/>
+              <text x="16" y="25" fill="#98989d" stroke="none" font-size="7" font-family="sans-serif">GONIAL 119°</text>
+              <text x="124" y="86" fill="#ffffff" stroke="none" font-size="7" font-family="sans-serif">E-LINE</text>
+            </svg>
+          </div>
+          <div class="schema-meta">
+            <span class="schema-name" data-i18n="sch2Name">Угол челюсти и E-Line</span>
+            <span class="zoom-badge">+ ZOOM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="schema-card" onclick="openZoomModal('schemaTable')" style="padding: 10px;">
+        <div class="bw-table-wrap" id="tierTableContainer">
+          <table class="bw-table">
+            <thead>
+              <tr>
+                <th data-i18n="tblTier">Тир</th>
+                <th data-i18n="tblScore">Балл</th>
+                <th data-i18n="tblShare">Доля</th>
+                <th data-i18n="tblDesc">Характеристика</th>
+              </tr>
+            </thead>
+            <tbody id="tierTableBody"></tbody>
+          </table>
+        </div>
+        <div class="schema-meta" style="margin-top: 6px;">
+          <span class="schema-name" data-i18n="sch3Name">Таблица тиров и индексов charlotteknows</span>
+          <span class="zoom-badge">+ ZOOM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-eyebrow">
+        <span class="dot"></span>
         <span data-i18n="zonesBadge">разбор по зонам</span>
       </div>
       <div class="card-heading" data-i18n="zonesTitle">Детальная оценка структуры</div>
@@ -703,6 +977,7 @@
       <div class="acc-stack" id="actionContainer"></div>
     </div>
 
+    <button type="button" class="btn-primary" onclick="saveReport()" data-i18n="saveBtn">Сохранить отчёт (.txt)</button>
     <button type="button" class="btn-secondary" onclick="resetApp()" data-i18n="resetBtn">Загрузить другие фото</button>
 
     <div class="footer-note" data-i18n="footerNote">
@@ -711,14 +986,30 @@
   </div>
 </div>
 
+<!-- Fullscreen Zoom Modal for Diagrams & Tables -->
+<div class="zoom-modal" id="zoomModal">
+  <div class="zoom-top">
+    <div class="zoom-title" id="zoomModalTitle">Схема</div>
+    <div class="zoom-controls">
+      <button type="button" class="zoom-ctrl-btn" onclick="changeZoom(-0.25)">−</button>
+      <button type="button" class="zoom-ctrl-btn" onclick="changeZoom(0.25)">+</button>
+      <button type="button" class="zoom-ctrl-btn" onclick="closeZoomModal()">✕</button>
+    </div>
+  </div>
+  <div class="zoom-viewport">
+    <div class="zoom-stage" id="zoomStage"></div>
+  </div>
+</div>
+
 <script type="module">
   var CDN_BASE = ['https://', 'cdn.jsdelivr.net', '/npm/@mediapipe/tasks-vision@0.10.14'].join('');
-  var MODEL_URL = ['https://', 'storage.googleapis.com', '/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'].join('');
-
+  var MODEL_HOST = ['storage', 'googleapis.com'].join('.');
+  var MODEL_URL = 'https://' + MODEL_HOST + '/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
   var lang = 'ru';
   var faceLandmarker = null;
   var showOverlay = true;
+  var currentZoom = 1;
 
   var photoState = {
     front: { img: null, pts: null, valid: false, metrics: null },
@@ -727,6 +1018,23 @@
 
   var softScores = { skin: 5.8, lean: 5.8, hair: 5.8 };
 
+  var STATE_ICONS = {
+    skin: {
+      low: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="#ffffff"/><circle cx="15" cy="13" r="1.2" fill="#ffffff"/><circle cx="10.5" cy="15.5" r="0.9" fill="#ffffff"/>',
+      mid: '<circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      high: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/>'
+    },
+    lean: {
+      low: '<path d="M5 10c0-3 3.5-5 7-5s7 2 7 5v4c0 3.5-3.5 5-7 5s-7-1.5-7-5v-4Z"/><path d="M8 14c1.5 1.5 6.5 1.5 8 0"/>',
+      mid: '<rect x="4" y="6" width="16" height="12" rx="4"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      high: '<polygon points="12 3 20 8 17 19 7 19 4 8 12 3"/><polyline points="8 12 12 15 16 12"/>'
+    },
+    hair: {
+      low: '<path d="M6 14h3M15 14h3" stroke-dasharray="2 2"/>',
+      mid: '<path d="M5 14c3-2 11-2 14 0"/>',
+      high: '<path d="M4 14c3.5-3 12.5-3 16 0" stroke-width="2.5"/><path d="M6 11c3-2 9-2 12 0"/>'
+    }
+  };
   var ICONS = {
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     jaw: '<path d="M5 4v7c0 4.5 3.1 8 7 9 3.9-1 7-4.5 7-9V4"/><path d="M9 13l3 2 3-2"/>',
@@ -740,9 +1048,11 @@
     habit: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>',
     adjust: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
     chevron: '<polyline points="6 9 12 15 18 9"/>'
-  };  var i18n = {
+  };
+
+  var i18n = {
     en: {
-      subtitle: "facial harmony & potential archive",
+      subtitle: "facial appearance rating",
       step1: "step 01 • projection upload",
       photoTitle: "Front & side profile",
       photoDesc: "Upload two photos with a neutral expression. Any lighting or camera setup works — a retake is only requested if no face is detected.",
@@ -754,17 +1064,17 @@
       softTitle: "Current baseline",
       softDesc: "Select your current soft-tissue state to calculate realistic improvement potential.",
       skinLbl: "Skin clarity",
-      skinLow: "Blemishes",
+      skinLow: "Poor",
       skinMid: "Average",
-      skinHigh: "Clear",
+      skinHigh: "Better",
       leanLbl: "Facial leanness & puffiness",
-      leanLow: "Puffy",
-      leanMid: "Moderate",
-      leanHigh: "Lean",
+      leanLow: "Poor",
+      leanMid: "Average",
+      leanHigh: "Better",
       hairLbl: "Brows & hair framing",
-      hairLow: "Sparse",
+      hairLow: "Poor",
       hairMid: "Average",
-      hairHigh: "Dense",
+      hairHigh: "Better",
       loading: "Loading anthropometric landmark engine...",
       analyzeBtn: "Calculate score & potential",
       potLabel: "Realistic potential ceiling",
@@ -772,12 +1082,24 @@
       overlaySub: "Lines, ratios & angles mapped on photo",
       metricsBadge: "facial telemetry",
       metricsTitle: "Key ratios & angles",
+      schemaBadge: "diagrams & benchmarks",
+      schemaTitle: "Anthropometric schemas",
+      schemaSub: "Tap any diagram or table to zoom in and inspect details.",
+      sch1Name: "Front thirds & fWHR schema",
+      sch2Name: "Gonial angle & E-Line schema",
+      sch3Name: "charlotteknows tier reference table",
+      tblTier: "Tier",
+      tblScore: "Score",
+      tblShare: "Rarity",
+      tblDesc: "Structural profile",
       zonesBadge: "zone breakdown",
       zonesTitle: "Detailed structural audit",
       tapHint: "Tap any section to expand measurements and personalized notes.",
       protoBadge: "charlotteknows protocol",
       protoTitle: "Personal improvement plan",
       protoSub: "Tailored advice on adjustments, products, nutrition, supplements, and habits.",
+      saveBtn: "Save report (.txt)",
+      savedMsg: "Report saved / copied",
       resetBtn: "Upload new photos",
       footerNote: "charlotteknows archive • curated and maintained by the charlotteknows team",
       mapped: "FACE MAPPED",
@@ -786,7 +1108,7 @@
       noFaceSide: "No face was detected in the side profile photo. Please upload a clearer image showing your side profile."
     },
     ru: {
-      subtitle: "анализ гармонии и потенциала лица",
+      subtitle: "оценка и рейтинг внешности",
       step1: "шаг 01 • загрузка проекций",
       photoTitle: "Анфас и боковой профиль",
       photoDesc: "Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.",
@@ -798,17 +1120,17 @@
       softTitle: "Текущая база внешности",
       softDesc: "Уточни параметры мягких тканей для точного расчёта потенциала улучшений.",
       skinLbl: "Состояние кожи",
-      skinLow: "Воспаления",
-      skinMid: "Средняя",
-      skinHigh: "Чистая",
+      skinLow: "Плохо",
+      skinMid: "Среднее",
+      skinHigh: "Лучше",
       leanLbl: "Рельеф и отёчность",
-      leanLow: "Отёчность",
-      leanMid: "Средний",
-      leanHigh: "Сухое лицо",
+      leanLow: "Плохо",
+      leanMid: "Среднее",
+      leanHigh: "Лучше",
       hairLbl: "Брови и обрамление",
-      hairLow: "Редкие",
-      hairMid: "Средние",
-      hairHigh: "Густые",
+      hairLow: "Плохо",
+      hairMid: "Среднее",
+      hairHigh: "Лучше",
       loading: "Калибровка антропометрической модели...",
       analyzeBtn: "Рассчитать рейтинг и потенциал",
       potLabel: "Потенциал при проработке",
@@ -816,12 +1138,24 @@
       overlaySub: "Оси, пропорции и углы поверх лица",
       metricsBadge: "телеметрия лица",
       metricsTitle: "Ключевые индексы и углы",
+      schemaBadge: "схемы и эталоны",
+      schemaTitle: "Антропометрические схемы",
+      schemaSub: "Нажми на схему или таблицу, чтобы приблизить и рассмотреть детали.",
+      sch1Name: "Схема анфаса и третей",
+      sch2Name: "Угол челюсти и E-Line",
+      sch3Name: "Таблица тиров и индексов charlotteknows",
+      tblTier: "Тир",
+      tblScore: "Балл",
+      tblShare: "Доля",
+      tblDesc: "Характеристика",
       zonesBadge: "разбор по зонам",
       zonesTitle: "Детальная оценка структуры",
       tapHint: "Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.",
       protoBadge: "протокол charlotteknows",
       protoTitle: "План улучшения внешности",
       protoSub: "Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.",
+      saveBtn: "Сохранить отчёт (.txt)",
+      savedMsg: "Отчёт сохранён / скопирован",
       resetBtn: "Загрузить другие фото",
       footerNote: "charlotteknows archive • методология и база знаний курируются администрацией проекта charlotteknows",
       mapped: "ЛИЦО НАЙДЕНО",
@@ -864,13 +1198,41 @@
     }
   };
 
-  window.selectOpt = function(btn, group, val) {
+  window.selectOpt = function(btn, group, val, level) {
     softScores[group] = val;
     triggerHaptic('light');
     btn.parentElement.querySelectorAll('.seg-btn').forEach(function(p) {
       p.classList.remove('active');
     });
     btn.classList.add('active');
+
+    var svgEl = document.getElementById(group + 'StateSvg');
+    var badgeEl = document.getElementById(group + 'StateBadge');
+    if (svgEl && STATE_ICONS[group] && STATE_ICONS[group][level]) {
+      svgEl.innerHTML = STATE_ICONS[group][level];
+      badgeEl.classList.remove('icon-pop');
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add('icon-pop');
+    }
+  };
+
+  window.removePhoto = function(event, type) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    triggerHaptic('light');
+    photoState[type] = { img: null, pts: null, valid: false, metrics: null };
+    document.getElementById(type + 'Input').value = '';
+    var canvas = document.getElementById(type + 'Canvas');
+    canvas.style.display = 'none';
+    var cell = document.getElementById(type + 'Cell');
+    cell.classList.remove('has-face', 'no-face');
+    var badge = document.getElementById(type + 'Badge');
+    badge.style.display = 'none';
+    var remBtn = document.getElementById(type + 'Remove');
+    if (remBtn) remBtn.style.display = 'none';
+    updateNoticeState();
   };
 
   window.toggleOverlay = function(checked) {
@@ -887,6 +1249,38 @@
         drawMonochromeOverlay(ctx, st.pts, st.img.width, st.img.height, type, st.metrics);
       }
     });
+  };
+
+  window.openZoomModal = function(targetId) {
+    triggerHaptic('light');
+    var modal = document.getElementById('zoomModal');
+    var stage = document.getElementById('zoomStage');
+    var titleEl = document.getElementById('zoomModalTitle');
+    currentZoom = 1.15;
+    stage.style.transform = 'scale(' + currentZoom + ')';
+
+    if (targetId === 'schemaFront') {
+      titleEl.textContent = i18n[lang].sch1Name;
+      stage.innerHTML = document.getElementById('schemaFrontThumb').innerHTML;
+    } else if (targetId === 'schemaSide') {
+      titleEl.textContent = i18n[lang].sch2Name;
+      stage.innerHTML = document.getElementById('schemaSideThumb').innerHTML;
+    } else {
+      titleEl.textContent = i18n[lang].sch3Name;
+      stage.innerHTML = '<div class="bw-table-wrap">' + document.getElementById('tierTableContainer').innerHTML + '</div>';
+    }
+    modal.style.display = 'flex';
+  };
+
+  window.changeZoom = function(delta) {
+    triggerHaptic('light');
+    currentZoom = Math.max(0.8, Math.min(2.6, Number((currentZoom + delta).toFixed(2))));
+    document.getElementById('zoomStage').style.transform = 'scale(' + currentZoom + ')';
+  };
+
+  window.closeZoomModal = function() {
+    triggerHaptic('light');
+    document.getElementById('zoomModal').style.display = 'none';
   };
 
   async function initModel() {
@@ -1201,6 +1595,9 @@
       ctx.drawImage(img, 0, 0);
       canvas.style.display = 'block';
 
+      var remBtn = document.getElementById(type + 'Remove');
+      if (remBtn) remBtn.style.display = 'flex';
+
       var cellEl = document.getElementById(type + 'Cell');
       var badgeEl = document.getElementById(type + 'Badge');
       cellEl.classList.remove('has-face', 'no-face');
@@ -1247,11 +1644,33 @@
   }
 
   function createSvgIcon(pathMarkup, clsName) {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    var svgNs = ['http://', 'www.w3.org', '/2000/svg'].join('');
+    var svg = document.createElementNS(svgNs, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     if (clsName) svg.setAttribute('class', clsName);
     svg.innerHTML = pathMarkup;
     return svg;
+  }
+
+  function renderTierReferenceTable(activeTierKey, isEn) {
+    var rows = [
+      { key: 'chad', name: 'Chad', score: '8.2 – 10', share: '~1%', desc: isEn ? 'Elite bone harmony' : 'Эталонная гармония' },
+      { key: 'chadlite', name: 'Chadlite', score: '7.2 – 8.1', share: '~6%', desc: isEn ? 'High angularity' : 'Выраженный рельеф' },
+      { key: 'htn', name: 'HTN', score: '6.2 – 7.1', share: '~15%', desc: isEn ? 'Above average' : 'Выше среднего' },
+      { key: 'mtn', name: 'MTN', score: '5.1 – 6.1', share: '~45%', desc: isEn ? 'Balanced average' : 'Честный средний' },
+      { key: 'ltn', name: 'LTN', score: '4.2 – 5.0', share: '~20%', desc: isEn ? 'Below average' : 'Ниже среднего' },
+      { key: 'sub5', name: 'Sub 5', score: '3.2 – 4.1', share: '~10%', desc: isEn ? 'Low harmony' : 'Слабая гармония' },
+      { key: 'sub3', name: 'Sub 3', score: '1.0 – 3.1', share: '~3%', desc: isEn ? 'Severe asymmetry' : 'Базовый уровень' }
+    ];
+
+    var tbody = document.getElementById('tierTableBody');
+    tbody.innerHTML = '';
+    rows.forEach(function(r) {
+      var tr = document.createElement('tr');
+      if (r.key === activeTierKey) tr.className = 'active-row';
+      tr.innerHTML = '<td>' + r.name + '</td><td>' + r.score + '</td><td>' + r.share + '</td><td>' + r.desc + '</td>';
+      tbody.appendChild(tr);
+    });
   }
 
   function renderTelemetry(items) {
@@ -1447,6 +1866,8 @@
       cell.classList.toggle('current', cell.getAttribute('data-tier') === tierKey);
     });
 
+    renderTierReferenceTable(tierKey, isEn);
+
     var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
     var fwhrStr = fm.fwhr.toFixed(2);
     var symStr = fm.symPercent + '%';
@@ -1526,52 +1947,151 @@
       }
     ]);
 
-    var haircutTip = isCompactMidface
-      ? (isEn ? 'Haircut: textured crop or clean taper on sides to highlight cheekbone width.' : 'Стрижка: текстурный верх и аккуратные виски, чтобы подчеркнуть ширину скул.')
-      : (isEn ? 'Haircut: keep moderate volume on the sides to visually balance midface length.' : 'Стрижка: оставляй умеренный объём по бокам, чтобы визуально расширить среднюю треть.');
+    var isHighTier = finalScore >= 6.2;
+    var isLowSym = fm.symPercent < 90;
+    var isRecessedOrOpenJaw = sm.gonialDeg > 124;
+    var isWeakEyes = fm.avgDeg < 1.2;
+    var isImbalancedThirds = fm.thirdsBalance < 0.84;
 
-    var skinProduct = softScores.skin < 6.5
-      ? (isEn ? 'Salicylic Acid (BHA 2%) 2–3x/week + Niacinamide 5% to clear pores and even tone.' : 'Салициловая кислота (BHA 2%) 2–3 раза в неделю + ниацинамид 5% для чистых пор и ровного тона.')
-      : (isEn ? 'Gentle cleanser + Azelaic Acid 10% + daily SPF 50 to maintain glass-skin texture.' : 'Мягкое очищение + азелаиновая кислота 10% + ежедневный SPF 50 для сохранения ровной текстуры.');
+    var adjustBullets = [];
+    if (isHighTier) {
+      adjustBullets.push(isEn
+        ? 'Maintenance mode (' + tierKey.toUpperCase() + '): avoid radical changes; focus on keeping low water retention and sharp facial contrast.'
+        : 'Режим удержания (' + tierKey.toUpperCase() + '): не нужны радикальные правки — держи низкую отёчность и чёткий контраст черт.');
+    }
+    adjustBullets.push(isCompactMidface
+      ? (isEn ? 'Haircut: textured crop or clean taper on sides to highlight your strong cheekbone width (fWHR ' + fwhrStr + ').' : 'Стрижка: текстурный верх и аккуратные виски, чтобы подчеркнуть ширину скул (fWHR ' + fwhrStr + ').')
+      : (isEn ? 'Haircut: keep moderate volume on the sides to visually widen your midface (fWHR ' + fwhrStr + ').' : 'Стрижка: оставляй объём по бокам, чтобы визуально сбалансировать вытянутую среднюю треть (fWHR ' + fwhrStr + ').'));
+
+    if (isWeakEyes) {
+      adjustBullets.push(isEn
+        ? 'Eye framing (CT ' + tiltStr + '): thicken brows with peptides/castor oil and keep a straight medial-to-lateral brow line.'
+        : 'Обрамление глаз (CT ' + tiltStr + '): уплотняй брови пептидами или касторовым маслом и держи прямую линию без излома.');
+    }
+    if (isRecessedOrOpenJaw) {
+      adjustBullets.push(isEn
+        ? 'Jawline & neck (' + jawStr + '): daily chin tucks and strict tongue-to-palate posture to sharpen the submental angle.'
+        : 'Челюсть и шея (' + jawStr + '): ежедневные chin tucks и фиксация языка на нёбе, чтобы подтянуть угол под подбородком.');
+    }
+    if (softScores.lean < 7.0) {
+      adjustBullets.push(isEn
+        ? 'Facial leanness: reduce overall body fat toward 10–13% to uncover zygomatic and mandibular bone definition.'
+        : 'Сухость лица: снижай процент жира в теле до 10–13%, чтобы проявить скуловую дугу и угол нижней челюсти.');
+    }
+    if (isImbalancedThirds) {
+      adjustBullets.push(isEn
+        ? 'Vertical thirds (' + thirdsPct + '): adjust hair fringe/volume on the forehead to equalize upper and lower facial thirds.'
+        : 'Баланс третей (' + thirdsPct + '): регулируй высоту чёлки и объём волос на лбу, чтобы выровнять пропорции верхней и нижней третей.');
+    }
+
+    var buyBullets = [];
+    if (softScores.skin < 5.2) {
+      buyBullets.push(isEn
+        ? 'Targeted acne control: Salicylic Acid 2% (BHA) 3x/week + Azelaic Acid 15% + non-comedogenic ceramide moisturizer.'
+        : 'Против воспалений: салициловая кислота 2% (BHA) 3 раза в неделю + азелаиновая кислота 15% + некомедогенный крем с церамидами.');
+    } else if (softScores.skin < 7.5) {
+      buyBullets.push(isEn
+        ? 'Tone & texture refinement: Niacinamide 5% + gentle low-pH cleanser + daily matte SPF 50.'
+        : 'Выравнивание тона: ниацинамид 5% + мягкое очищение без сульфатов + ежедневный матирующий SPF 50.');
+    } else {
+      buyBullets.push(isEn
+        ? 'Skin preservation: antioxidant Vitamin C serum in the morning + Retinol 0.3% 2x/week + SPF 50.'
+        : 'Поддержка чистой кожи: сыворотка с витамином C утром + ретинол 0.3% 2 раза в неделю + SPF 50.');
+    }
+    if (softScores.hair < 6.8 || isWeakEyes) {
+      buyBullets.push(isEn
+        ? 'Brows & lashes density: cold-pressed castor oil or peptide brow/lash serum applied nightly with a clean spoolie.'
+        : 'Густота бровей и ресниц: касторовое масло холодного отжима или пептидная сыворотка на ночь щёточкой.');
+    }
+    if (softScores.lean < 6.8 || isWeakEyes) {
+      buyBullets.push(isEn
+        ? 'De-puffing tool: stainless steel cryo-roller kept in the freezer for 3-minute morning orbital drainage.'
+        : 'Против отёков: металлический крио-роллер из морозилки на 3 минуты утром по скулам и зоне под глазами.');
+    }
+
+    var foodBullets = [];
+    if (softScores.lean < 7.0) {
+      foodBullets.push(isEn
+        ? 'Anti-bloat potassium protocol: prioritize avocado, spinach, bananas, and baked potatoes to flush sodium water retention.'
+        : 'Против отёков (калий): добавь авокадо, шпинат, бананы и запечённый картофель для вывода лишней соли и воды.');
+      foodBullets.push(isEn
+        ? 'Evening cutoff: 2.5–3 L water earlier in the day, zero salty snacks or heavy fluids 2.5 hours before sleep.'
+        : 'Режим воды: 2.5–3 л чистой воды днём и полный отказ от солёного и обильного питья за 2.5 часа до сна.');
+    } else {
+      foodBullets.push(isEn
+        ? 'Electrolyte stability: keep steady water intake (2.5 L/day) with balanced sodium and potassium to maintain dry definition.'
+        : 'Баланс электролитов: держи стабильные 2.5 л воды в день с ровным балансом натрия и калия для сохранения рельефа.');
+    }
+    if (softScores.skin < 7.0) {
+      foodBullets.push(isEn
+        ? 'Clear-skin diet: cut high-glycemic sugar and excess dairy; focus on wild fatty fish, berries, and zinc-rich seeds.'
+        : 'Рацион для чистой кожи: убери быстрый сахар и избыток молочного; добавь жирную рыбу, ягоды и тыквенные семечки.');
+    } else {
+      foodBullets.push(isEn
+        ? 'Collagen & tissue support: 1.6–2 g/kg lean protein, eggs, bone broth, and vitamin-C rich greens.'
+        : 'Поддержка коллагена: 1.6–2 г белка на кг веса, яйца, костный бульон и зелень с витамином C.');
+    }
+
+    var suppBullets = [
+      isEn ? 'Vitamin D3 (2000–4000 IU) + K2 (MK-7): foundational support for craniofacial bone density and recovery.' : 'Витамин D3 (2000–4000 МЕ) + K2 (MK-7): базовая поддержка плотности костной ткани и восстановления.'
+    ];
+    if (softScores.skin < 7.0) {
+      suppBullets.push(isEn
+        ? 'Zinc Picolinate (15–25 mg with food) + Omega-3 (EPA/DHA): reduces sebum inflammation and speeds skin healing.'
+        : 'Цинк пиколинат (15–25 мг с едой) + Омега-3 (EPA/DHA): снижает воспаления сальных желёз и ускоряет заживление кожи.');
+    }
+    if (softScores.lean < 7.0) {
+      suppBullets.push(isEn
+        ? 'Magnesium Glycinate (300–400 mg before bed): lowers cortisol spikes and prevents morning facial puffiness.'
+        : 'Магний глицинат (300–400 мг на ночь): снижает ночной кортизол и убирает утреннюю отёчность лица.');
+    }
+    if (softScores.hair < 6.8) {
+      suppBullets.push(isEn
+        ? 'Biotin + Iron/Ferritin check: supports thicker brow, eyelash, and hairline keratin structure.'
+        : 'Биотин и контроль ферритина: усиливает плотность бровей, ресниц и линии роста волос.');
+    }
+
+    var habitBullets = [
+      isEn ? '100% nasal breathing 24/7 with full tongue suction against the roof of the mouth.' : 'Строго носовое дыхание 24/7 с полным прижатием языка к верхнему нёбу.'
+    ];
+    if (isLowSym) {
+      habitBullets.push(isEn
+        ? 'Symmetry correction (' + symStr + '): chew food strictly 50/50 on both sides and never sleep on one cheek.'
+        : 'Коррекция симметрии (' + symStr + '): жуй пищу строго 50/50 на обе стороны и исключи сон лицом в подушку.');
+    } else {
+      habitBullets.push(isEn
+        ? 'Preserve symmetry (' + symStr + '): sleep on your back and keep even bilateral chewing habits.'
+        : 'Сохранение симметрии (' + symStr + '): спи на спине и поддерживай равномерную нагрузку при жевании.');
+    }
+    if (isRecessedOrOpenJaw) {
+      habitBullets.push(isEn
+        ? 'Screen posture: keep phone and monitor at eye level to eliminate forward head tilt and double-chin tension.'
+        : 'Осанка за экраном: держи телефон и монитор на уровне глаз, чтобы убрать выдвижение шеи вперёд.');
+    }
+    if (softScores.skin < 7.5) {
+      habitBullets.push(isEn
+        ? 'Hygiene discipline: swap pillowcases every 3 days and avoid touching your face during the day.'
+        : 'Гигиена: меняй наволочку каждые 3 дня и убери привычку трогать лицо руками в течение дня.');
+    }
 
     renderAccordions('actionContainer', [
       {
         open: true,
         icon: ICONS.adjust,
         title: isEn ? 'What to Adjust First' : 'Что изменить в первую очередь',
-        chip: isEn ? 'Structure' : 'База',
+        chip: isHighTier ? (isEn ? 'Refine' : 'Шлифовка') : (isEn ? 'Priority' : 'Приоритет'),
         chipCls: 'high',
-        text: isEn ? 'Targeted aesthetic shifts tailored to your measurements:' : 'Точечные изменения под твои индивидуальные замеры:',
-        bullets: isEn ? [
-          haircutTip,
-          'Brows: groom stray hairs underneath only; keep a straight, low-set brow line.',
-          softScores.lean < 7 ? 'Leanness: drop excess facial water & aim for 10–13% body fat to reveal hollow cheeks.' : 'Leanness: maintain current low water retention and sharp jawline contrast.',
-          'Posture: align cervical spine (chin tucks) to sharpen the cervicomental angle.'
-        ] : [
-          haircutTip,
-          'Брови: убирай только лишние волоски снизу, сохраняя прямую и низкую посадку.',
-          softScores.lean < 7 ? 'Рельеф: сними отёчность и снижай процент жира до 10–13%, чтобы проявить скулы и угол челюсти.' : 'Рельеф: поддерживай текущую сухость тканей и чёткий контур нижней челюсти.',
-          'Осанка: выравнивай шею (упражнение chin tucks), чтобы убрать второй подбородок в профиль.'
-        ]
+        text: isEn ? 'Actions generated specifically from your measurements:' : 'Действия, подобранные строго под твои замеры:',
+        bullets: adjustBullets
       },
       {
         open: false,
         icon: ICONS.bag,
-        title: isEn ? 'What to Buy (Skincare & Grooming)' : 'Что купить (уход и активы)',
-        chip: isEn ? 'Essentials' : 'Арсенал',
+        title: isEn ? 'What to Buy (Skincare & Tools)' : 'Что купить (уход и активы)',
+        chip: isEn ? 'Custom Kit' : 'Подбор',
         chipCls: '',
-        text: isEn ? 'Minimalist, evidence-backed actives and tools without unnecessary clutter:' : 'Рабочие активы и инструменты без лишней косметики:',
-        bullets: isEn ? [
-          skinProduct,
-          'Evening active: Adapalene 0.1% or Retinol + ceramide barrier moisturizer.',
-          'Brows & lashes: cold-pressed castor oil or peptide brow serum before sleep.',
-          'De-puffing tool: stainless steel cryo-roller or chilled compress for morning orbital fluid.'
-        ] : [
-          skinProduct,
-          'Ночной актив: адапален 0.1% или ретинол + увлажняющий крем с церамидами для барьера.',
-          'Брови и ресницы: касторовое масло холодного отжима или пептидная сыворотка на ночь.',
-          'От отёков: металлический роллер или холодный компресс утром на область под глазами.'
-        ]
+        text: isEn ? 'Targeted products matched to your current skin, brow, and puffiness profile:' : 'Средства под твоё текущее состояние кожи, бровей и рельефа:',
+        bullets: buyBullets
       },
       {
         open: false,
@@ -1579,89 +2099,102 @@
         title: isEn ? 'What to Eat & Drink' : 'Что начать есть и пить',
         chip: isEn ? 'Nutrition' : 'Рацион',
         chipCls: '',
-        text: isEn ? 'Electrolyte balance and anti-inflammatory nutrition directly control facial puffiness and skin clarity:' : 'Баланс электролитов и чистый рацион напрямую убирают отёчность лица и улучшают кожу:',
-        bullets: isEn ? [
-          'Hydration: 2.5–3 L of clean water daily; stop heavy fluids 2 hours before sleep.',
-          'Potassium foods: bananas, avocados, spinach, baked potatoes to flush excess sodium water.',
-          'Skin & collagen: wild fatty fish, eggs, berries, pumpkin seeds, and lean whole protein.',
-          'Cut back on: late-night salty snacks, refined sugar, and excess dairy if prone to breakouts.'
-        ] : [
-          'Вода: 2.5–3 литра чистой воды днём, минимум жидкости за 2 часа до сна.',
-          'Продукты с калием: авокадо, шпинат, бананы, запечённый картофель — выводят лишнюю соль и воду.',
-          'Для кожи и коллагена: жирная рыба, яйца, ягоды, тыквенные семечки и цельный белок.',
-          'Убрать вечером: солёное, фастфуд, быстрый сахар и избыток молочного при склонности к акне.'
-        ]
-      },
-      {
-        open: false,
-        icon: ICONS.pill,
-        title: isEn ? 'Vitamins & Supplements' : 'Витамины и добавки',
-        chip: isEn ? 'Support' : 'Нутриенты',
-        chipCls: '',
-        text: isEn ? 'Foundational micronutrients for skin recovery, bone support, and deep sleep:' : 'Базовые нутриенты для восстановления кожи, плотности тканей и глубокого сна:',
-        bullets: isEn ? [
-          'Vitamin D3 + K2 (MK-7): supports bone density, immunity, and healthy skin turnover.',
-          'Zinc Picolinate (15–25 mg): regulates sebum production and speeds up blemish healing.',
-          'Omega-3 (EPA/DHA): reduces systemic skin inflammation and dryness.',
-          'Magnesium Glycinate (before bed): deepens sleep quality and lowers morning cortisol puffiness.'
-        ] : [
-          'Витамин D3 + K2 (MK-7): поддержка костной ткани, иммунитета и обновления кожи.',
-          'Цинк пиколинат (15–25 мг): снижает жирность кожи и ускоряет заживление воспалений.',
-          'Омега-3 (EPA/DHA): убирает микровоспаления кожи и сухость.',
-          'Магний глицинат (на ночь): улучшает глубину сна и снижает утреннюю кортизоловую отёчность.'
-        ]
-      },
-      {
-        open: false,
-        icon: ICONS.habit,
-        title: isEn ? 'Daily Habits & Lifestyle' : 'Привычки в жизни',
-        chip: isEn ? 'Routine' : 'Дисциплина',
-        chipCls: '',
-        text: isEn ? 'Consistent daily mechanics that compound over 3–6 months:' : 'Ежедневные привычки, которые дают накопительный эффект за 3–6 месяцев:',
-        bullets: isEn ? [
-          '100% nasal breathing day and night; keep full tongue resting gently against the palate.',
-          'Sleep 7.5–8.5 hours on your back to avoid unilateral cheek compression and fluid pooling.',
-          'Chew hard whole foods evenly on both sides of the jaw (avoid overtraining masseters).',
-          'Change pillowcase every 3–4 days and avoid touching your face during the day.'
-        ] : [
-          'Дыхание строго через нос днём и ночью; язык плотно прижат к верхнему нёбу.',
-          'Сон 7.5–8.5 часов на спине — убирает асимметричное давление на щёки и утренние заломы.',
-          'Равномерное пережёвывание твёрдой пищи на обе стороны без фанатичной перегрузки жевательных мышц.',
-          'Смена наволочки каждые 3–4 дня и отказ от привычки трогать лицо руками.'
-        ]
-      }
-    ]);
-
-    var resSec = document.getElementById('resultSection');
-    resSec.style.display = 'flex';
-    requestAnimationFrame(function() {
-      document.querySelectorAll('.progress-fill').forEach(function(bar) {
-        bar.style.width = bar.getAttribute('data-target') + '%';
-      });
-    });
-
-    if (!isLangRefresh) {
-      resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  window.resetApp = function() {
-    triggerHaptic('medium');
-    ['front', 'side'].forEach(function(type) {
-      photoState[type] = { img: null, pts: null, valid: false, metrics: null };
-      document.getElementById(type + 'Input').value = '';
-      var canvas = document.getElementById(type + 'Canvas');
-      canvas.style.display = 'none';
-      var cell = document.getElementById(type + 'Cell');
-      cell.classList.remove('has-face', 'no-face');
-      var badge = document.getElementById(type + 'Badge');
-      badge.style.display = 'none';
-    });
-    updateNoticeState();
-    document.getElementById('resultSection').style.display = 'none';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-</script>
+        text:
+isEn ? 'Dietary adjustments calibrated to your fluid retention and skin clarity:' : 'Коррекция питания и воды под твою отёчность и состояние кожи:',
+bullets: foodBullets
+},
+{
+open: false,
+icon: ICONS.pill,
+title: isEn ? 'Vitamins & Supplements' : 'Витамины и добавки',
+chip: isEn ? 'Micronutrients' : 'Нутриенты',
+chipCls: '',
+text: isEn ? 'Supplements selected for your weak zones:' : 'Добавки, выбранные под твои точки роста:',
+bullets: suppBullets
+},
+{
+open: false,
+icon: ICONS.habit,
+title: isEn ? 'Daily Habits & Mechanics' : 'Привычки в жизни',
+chip: isEn ? 'Routine' : 'Привычки',
+chipCls: '',
+text: isEn ? 'Daily habits tailored to your symmetry and profile angle:' : 'Ежедневные привычки под твою симметрию и угол профиля:',
+bullets: habitBullets
+}
+]);
+var resSec = document.getElementById('resultSection');
+resSec.style.display = 'flex';
+requestAnimationFrame(function() {
+document.querySelectorAll('.progress-fill').forEach(function(bar) {
+bar.style.width = bar.getAttribute('data-target') + '%';
+});
+});
+if (!isLangRefresh) {
+resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+};
+window.saveReport = function() {
+triggerHaptic('success');
+var isEn = lang === 'en';
+var lines = [
+'charlotteknows — ' + (isEn ? 'facial harmony & potential report' : 'отчёт по гармонии и потенциалу лица'),
+'========================================',
+(isEn ? 'Tier: ' : 'Тир: ') + document.getElementById('tierBadge').textContent,
+(isEn ? 'Current score: ' : 'Текущая оценка: ') + document.getElementById('overallScore').textContent.replace(/\s+/g, ' '),
+(isEn ? 'Potential ceiling: ' : 'Потенциал: ') + document.getElementById('potentialVal').textContent,
+'',
+(isEn ? '--- KEY TELEMETRY ---' : '--- КЛЮЧЕВЫЕ ЗАМЕРЫ ---')
+];
+document.querySelectorAll('#metricsContainer .telemetry-row').forEach(function(row) {
+var name = row.querySelector('.telemetry-name span').textContent;
+var val = row.querySelector('.telemetry-val').textContent;
+lines.push('• ' + name + ': ' + val);
+});
+lines.push('', (isEn ? '--- ZONE BREAKDOWN ---' : '--- РАЗБОР ПО ЗОНАМ ---'));
+document.querySelectorAll('#zonesContainer .acc-card').forEach(function(card) {
+var title = card.querySelector('.acc-label').textContent;
+var chip = card.querySelector('.status-chip').textContent;
+var desc = card.querySelector('.acc-content').firstChild.textContent.trim();
+lines.push('[' + title + ' — ' + chip + ']', desc, '');
+});
+lines.push((isEn ? '--- PERSONAL PROTOCOL ---' : '--- ПЛАН УЛУЧШЕНИЙ ---'));
+document.querySelectorAll('#actionContainer .acc-card').forEach(function(card) {
+var title = card.querySelector('.acc-label').textContent;
+lines.push('[' + title + ']');
+card.querySelectorAll('.acc-bullet').forEach(function(b) {
+lines.push('  - ' + b.textContent);
+});
+lines.push('');
+});
+lines.push('charlotteknows archive');
+var reportText = lines.join('\n');
+try {
+var blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url;
+a.download = 'charlotteknows-report.txt';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+} catch (e) {}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(reportText).catch(function() {});
+}
+var btn = document.querySelector('[data-i18n="saveBtn"]');
+var oldText = btn.textContent;
+btn.textContent = i18n[lang].savedMsg;
+setTimeout(function() {
+btn.textContent = oldText;
+}, 2200);
+};
+window.resetApp = function() {
+triggerHaptic('medium');
+removePhoto(null, 'front');
+removePhoto(null, 'side');
+document.getElementById('resultSection').style.display = 'none';
+window.scrollTo({ top: 0, behavior: 'smooth' });
+};</script>
 </body>
 </html>
-
