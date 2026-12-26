@@ -2189,14 +2189,15 @@
     var fm = photoState.front.metrics;
     var sm = photoState.side.metrics;
 
-    /* 1. Eye Area = Canthal Tilt + Compact Hunter Eye Aspect Ratio */
-    var tiltSub = fm.avgDeg >= 1.5
-      ? Math.min(9.4, 6.4 + (fm.avgDeg - 1.5) * 0.9)
-      : Math.max(2.6, 4.6 + fm.avgDeg * 0.95);
-    var compactSub = fm.eyeAspect <= 0.30
-      ? Math.min(9.4, 7.6 + (0.30 - fm.eyeAspect) * 24)
-      : Math.max(2.8, 7.4 - (fm.eyeAspect - 0.30) * 28);
-    var eyeScore = clampScore(tiltSub * 0.62 + compactSub * 0.38);
+     /* 1. Eye Area = Canthal Tilt + Compact Hunter Eye Aspect Ratio */
+    var tiltSub = fm.avgDeg >= 1.2
+      ? Math.min(9.5, 6.8 + (fm.avgDeg - 1.2) * 0.95)
+      : Math.max(2.6, 5.0 + fm.avgDeg * 0.95);
+    var compactSub = fm.eyeAspect <= 0.34
+      ? Math.min(9.5, 7.8 + (0.34 - fm.eyeAspect) * 20)
+      : Math.max(2.8, 7.5 - (fm.eyeAspect - 0.34) * 26);
+    var eyeScore = clampScore(tiltSub * 0.65 + compactSub * 0.35);
+
 
     /* 2. Lower Third = True Gonial Angle (115-122° ideal) + Bigonial Width + Chin/Philtrum */
     var gonialDiff = sm.gonialDeg < 115
