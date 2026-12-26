@@ -2112,33 +2112,42 @@
     var fm = photoState.front.metrics;
     var sm = photoState.side.metrics;
 
-    var eyeScore = clampScore(5.2 + fm.avgDeg * 0.58);
-    var symScore = clampScore(5.0 + (fm.symPercent - 88) * 0.40);
+    var eyeScore = clampScore(3.8 + fm.avgDeg * 0.68);
+    var symScore = clampScore(3.5 + (fm.symPercent - 86) * 0.45);
     var fwhrDiff = Math.abs(fm.fwhr - 1.90);
-    var midfaceScore = clampScore(8.3 - fwhrDiff * 8.0);
+    var midfaceScore = clampScore(7.8 - fwhrDiff * 13.5);
     var gonialDiff = Math.abs(sm.gonialDeg - 119.5);
-    var jawScore = clampScore(8.3 - gonialDiff * 0.26);
-    var thirdsScore = clampScore(4.6 + fm.thirdsBalance * 4.2);
+    var jawScore = clampScore(7.8 - gonialDiff * 0.36);
+    var thirdsScore = clampScore(2.8 + fm.thirdsBalance * 5.8);
+
+    var softLean = softScores.lean === 5.8 ? 4.6 : softScores.lean;
+    var softSkin = softScores.skin === 5.8 ? 4.7 : softScores.skin;
+    var softHair = softScores.hair === 5.8 ? 4.6 : softScores.hair;
 
     var weighted =
-      eyeScore * 0.24 +
-      jawScore * 0.24 +
-      midfaceScore * 0.17 +
+      eyeScore * 0.25 +
+      jawScore * 0.25 +
+      midfaceScore * 0.18 +
       thirdsScore * 0.11 +
       symScore * 0.08 +
-      softScores.lean * 0.07 +
-      softScores.skin * 0.05 +
-      softScores.hair * 0.04;
+      softLean * 0.06 +
+      softSkin * 0.04 +
+      softHair * 0.03;
 
-    var finalScore = clampScore(weighted);
+    var bonePenalty = 0;
+    if (eyeScore < 4.2) bonePenalty += 0.35;
+    if (jawScore < 4.2) bonePenalty += 0.35;
+    if (midfaceScore < 4.2) bonePenalty += 0.25;
+
+    var finalScore = clampScore(weighted - bonePenalty);
 
     var potentialGain =
-      (softScores.lean < 7.5 ? 0.65 : 0.20) +
-      (softScores.skin < 7.5 ? 0.45 : 0.12) +
-      (softScores.hair < 7.5 ? 0.35 : 0.08) +
+      (softLean < 7.5 ? 0.65 : 0.20) +
+      (softSkin < 7.5 ? 0.45 : 0.12) +
+      (softHair < 7.5 ? 0.35 : 0.08) +
       (jawScore < 6.5 ? 0.25 : 0.05);
 
-    var potentialScore = Math.min(9.2, Number((finalScore + potentialGain).toFixed(1)));
+    var potentialScore = Math.min(9.0, Number((finalScore + potentialGain).toFixed(1)));
 
     var tierKey = 'mtn';
     var tierEn = 'MTN • AVERAGE TIER';
